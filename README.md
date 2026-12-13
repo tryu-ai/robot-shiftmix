@@ -1,5 +1,7 @@
 # ShiftMix · Which robot policy fits the work?
 
+**[Try the task mixer ↗](https://tryu-ai.github.io/robot-shiftmix/#en)** · [中文体验](https://tryu-ai.github.io/robot-shiftmix/#zh)
+
 Choose tasks. Change their frequency. Inspect every denominator. Compare one policy family with a two-family shortlist and a human fallback scenario. The demo uses **3,118 real SO-101 policy attempts** from Armnet. No account, backend, analytics, device connection or model download.
 
 [中文说明](README.zh.md) · [Open the single file](index.html) · [Sample CSV](data/armnet.csv) · [Methods and counterexample](METHOD.md)
@@ -39,3 +41,7 @@ Opening the app only requires a modern browser. Rebuilding it uses Python 3.11 o
 ## Source credit
 
 Praveen Selvaraj, Lorenzo Uttini and Ville Kuosmanen, [Rollout then Recycle](https://arxiv.org/abs/2611.03168). [ArmnetBench collection](https://huggingface.co/collections/armnet/armnetbench-v01), pooled labels and durations only. Separate simulation checks from Zheng Zhang et al., [WorldFailBench](https://huggingface.co/datasets/ACERobotics/WorldFailBench). The source data cards mark Apache 2.0. This repository includes modified, aggregated results, no source trajectories or weights. [License](LICENSE) · [Attribution](NOTICE).
+
+## Feedback
+
+If a decision is hard to represent, share a tiny invented task mix with success counts and totals. Never publish customer, site or robot logs. [Project issues](https://github.com/tryu-ai/robot-shiftmix/issues)

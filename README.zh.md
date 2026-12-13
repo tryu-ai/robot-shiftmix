@@ -1,5 +1,7 @@
 # ShiftMix · 换一批任务，第一名会换吗？
 
+**[在线试算任务组合 ↗](https://tryu-ai.github.io/robot-shiftmix/#zh)** · [English demo](https://tryu-ai.github.io/robot-shiftmix/#en)
+
 一个可以完全离线使用的机械臂试验比较工具。面向需要决定“下一轮复测哪几种方案”的产品经理、集成商、研发和开源团队。内置来自 Armnet 的 3,118 次策略试验。可换成本地汇总表，无需账号、显卡、机器人或上传数据。
 
 [English](README.md) · [单文件应用](index.html) · [示例表](data/armnet.csv) · [复算和方法](METHOD.md)
@@ -30,3 +32,7 @@
 不得根据示例直接采购、判断设备安全或承诺收益。按场景复测后再判断。若反馈问题，只需说明遇到的决策和缺少的字段，无需发送任何内部数据。
 
 本工具独立制作。原始公开数据、适用许可和汇总处理说明见 [NOTICE](NOTICE)。[3,718 条数据说明](https://arxiv.org/abs/2611.03168)含 600 次人工示范，已剔除。[WorldFailBench](https://huggingface.co/datasets/ACERobotics/WorldFailBench) 两个仿真套件与前者分开统计。
+
+## 反馈
+
+如果某种任务组合难以表达，可用几行虚构的成功数和总数说明。请勿上传客户信息、场地资料或机器人日志。 [项目反馈区](https://github.com/tryu-ai/robot-shiftmix/issues)

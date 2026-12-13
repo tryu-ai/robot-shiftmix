@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://tryu-ai.github.io/robot-shiftmix/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ShiftMix · Which robot policy fits the job?">
+<meta property="og:description" content="Change the task mix on 3,118 public robot attempts. Compare shortlists and see where evidence is missing.">
+<meta property="og:url" content="https://tryu-ai.github.io/robot-shiftmix/">
+<meta property="og:image" content="https://tryu-ai.github.io/robot-shiftmix/preview.png">
+<meta property="og:image:alt" content="ShiftMix · Which robot policy fits the job?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Change the task mix on 3,118 public robot attempts. Compare shortlists and see where evidence is missing.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'; connect-src 'none';object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>ShiftMix · 换个班次，模型换位 | Real robot trials</title>
@@ -55,7 +64,7 @@
 <button id="example" class="plain" data-cn="下载示例 CSV" data-en="Sample CSV"></button>
 <button id="restore" class="plain" data-cn="恢复公开示例" data-en="Restore demo"></button></div><p class="tiny" style="margin-top:10px" data-cn="离线计算 · 无账号 · 无追踪。刷新清除导入。导出前按敏感程度处理任务名。" data-en="Local only · No account · No analytics. Reload to discard imported data. Review sensitive labels before sharing."></p></section>
 </main>
-<footer><span>ShiftMix · <span data-cn="独立作品，未获基准作者背书" data-en="Independent tool, no endorsement"></span></span><span><a href="https://arxiv.org/abs/2611.03168" target="_blank" rel="noreferrer">ArmnetBench ↗</a><a href="https://huggingface.co/collections/armnet/armnetbench-v01" target="_blank" rel="noreferrer">Armnet · Apache 2.0 ↗</a></span></footer>
+<footer><span>ShiftMix · <span data-cn="独立作品，未获基准作者背书" data-en="Independent tool, no endorsement"></span></span><span><a href="https://arxiv.org/abs/2611.03168" target="_blank" rel="noreferrer">ArmnetBench ↗</a><a href="https://huggingface.co/collections/armnet/armnetbench-v01" target="_blank" rel="noreferrer">Armnet · Apache 2.0 ↗</a><a href="https://github.com/tryu-ai/robot-shiftmix" target="_blank" rel="noreferrer">GitHub ↗</a></span></footer>
 <dialog id="modal"><div class="row phead"><h2 data-cn="导入自己的试验" data-en="Use your own trials"></h2><button id="close" class="plain" data-cn="关闭" data-en="Close"></button></div>
 <p class="tiny" data-cn="本机读取 UTF-8 CSV。只需每个任务 × 策略的汇总，先除去人工示范。无需设备编号、视频、用户名或路径。" data-en="Read a UTF-8 CSV locally. One summary per task × policy. Remove demonstrations. No videos, IDs or paths needed."></p>
 <div class="tip"><code>task,policy,clean,partial,failed,total_seconds<br>Box,A,14,1,5,630<br>Box,B,18,0,2,820</code></div>
