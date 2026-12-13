@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'; connect-src 'none';object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ShiftMix · 换个班次，模型换位 | Real robot trials</title>
+<style>
+:root{--ink:#132d37;--ink2:#234751;--dim:#536a70;--b:#ccd8d4;--paper:#f4f5f0;--t:#064bd1;--accent:#f8e674;--mint:#8af2cd;--risk:#a64112;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--code:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}button,input,select{font:inherit;color:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer;background:none;border:none}button:hover,a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ed9526;outline-offset:2px}a{color:var(--t);text-underline-offset:3px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--sans);font-variant-numeric:tabular-nums}p{margin:0}header,main,footer{width:min(1220px,93%);margin:auto}header,.row,.switches,nav,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:21px 0;border-bottom:1px solid var(--b);justify-content:space-between}.word{font-size:23px;letter-spacing:-1.1px;line-height:1;display:flex;align-items:center;gap:9px}.word svg{width:31px;height:31px}.word small{font-size:10px;letter-spacing:.08em;margin-left:4px;font-family:var(--code);font-weight:600;color:var(--dim)}.plain,.btn{padding:7px 13px;border-radius:7px;border:1px solid #a9bbba;font-weight:600;background:#fcfdf9;font-size:13px}.btn{background:var(--t);color:white;border-color:var(--t)}.plain.active{background:var(--ink);color:white;border-color:var(--ink)}.plain:hover,.btn:hover{text-decoration:none;box-shadow:0 1px 3px #152b3844}#top{display:grid;grid-template-columns:1fr auto;gap:24px;margin:32px 0 24px;align-items:end}h1,h2,h3{font-weight:660;line-height:1.22;letter-spacing:-.035em;margin:0}h1{font-size:clamp(29px,3.4vw,50px);max-width:900px;margin-bottom:10px}h2{font-size:24px}h3{font-size:18px}p,.muted{color:var(--dim)}#dek{font-size:15px;max-width:52em}.headlineStat{border-left:1px solid var(--b);padding-left:25px;min-width:164px;text-align:right}.headlineStat b{font:500 36px var(--code);letter-spacing:-2px}.headlineStat span{display:block;font-size:12px;color:var(--dim)}.label{font:600 11px/1.3 var(--code);color:var(--t);letter-spacing:.09em;display:block;text-transform:uppercase;margin-bottom:10px}.switches{margin:0 0 18px}.switches em{font-size:13px;color:var(--dim);font-style:normal;margin-right:2px}.switches label,#partialLabel{margin-left:auto}.deck{display:grid;grid-template-columns:minmax(285px,36%) 1fr;gap:16px;align-items:start}.panel{background:#fff;border:1px solid #d1dcd8;border-radius:16px;padding:23px;min-width:0}.phead{justify-content:space-between;align-items:start;margin-bottom:12px}.phead p{font-size:13px}.desk{display:grid;gap:16px;min-width:0}.workline{display:grid;grid-template-columns:minmax(80px,1.1fr) minmax(58px,1fr) 61px;gap:11px;align-items:center;min-height:43px;border-bottom:1px solid #edf1ee}.workline:last-child{border-bottom:none}.workline label,.name{text-align:left;font-weight:560;overflow-wrap:anywhere;line-height:1.22}.workline label{font-size:13px;cursor:pointer}.workline label:hover{color:var(--t)}.workline small{font:10px var(--code);color:var(--dim)}input[type=range]{margin:0;width:100%;height:22px;background:transparent;accent-color:var(--t);cursor:ew-resize}input[type=number],select{min-width:0;border:1px solid #bfcecd;border-radius:6px;background:#fbfcfa;padding:5px;font-size:14px;text-align:right;width:100%}input[type=checkbox]{accent-color:var(--t);width:17px;height:17px;vertical-align:middle}label{font-size:13px}.group-title{font-size:11px;font-weight:620;letter-spacing:.06em;color:var(--dim);background:#f3f6f2;border-radius:5px;padding:3px 8px;margin-top:9px}.tiny{font-size:12px;line-height:1.55;color:var(--dim)}.diag{background:#133641;color:#f3f8f6;position:relative;overflow:hidden;isolation:isolate}.diag .label{color:var(--mint)}.diag p{color:#d7e6e3}.diag h2{font-size:clamp(25px,3vw,38px);overflow-wrap:anywhere;letter-spacing:-.035em}.diag .row{justify-content:space-between;gap:12px;align-items:baseline;margin:0 0 12px}.diag .value{color:var(--accent);font:500 clamp(33px,4.3vw,54px)/1.02 var(--code);letter-spacing:-.08em}.diag #note{font-size:14px;max-width:52em}.diag:before{content:"";background:repeating-linear-gradient(-58deg,transparent,transparent 12px,#b3e5df0b 13px,#b3e5df0b 14px);position:absolute;right:0;bottom:0;top:0;width:48%;z-index:-1}.score{display:grid;align-items:center;gap:14px;grid-template-columns:minmax(122px,26%) 1fr 77px;min-height:39px;width:100%;padding:2px 0;font-size:14px}.track{background:#eef2ef;height:15px;position:relative;overflow:hidden;border-radius:3px;display:block}.track i{display:block;background:#74939d;position:absolute;left:0;top:0;bottom:0}.score.best .track i{background:var(--t)}.score.best{color:var(--t)}.score b:last-child{text-align:right;font:600 15px var(--code);letter-spacing:-.04em}.score.selected .name:before{content:"› ";color:var(--t)}.score .name{padding:0}.score:hover .track{box-shadow:0 0 0 1px #849b9f}.score:hover{text-decoration:none}.score:hover .name{text-decoration:underline}.chart-caption{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin:0 0 3px}.tip{padding:10px 12px;line-height:1.55;font-size:13px;border-radius:7px;margin-top:12px;background:#edf4ff;color:#143963}.risk{padding:11px;background:#fff1e8;color:#863909;border-radius:7px;margin-top:9px;font-size:13px}.zero{margin:18px 0;font-weight:bold;color:#9b390a}.section{margin-top:18px}.scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}.matrix,table{border-collapse:separate;border-spacing:3px;text-align:right;width:100%;font:13px/1.35 var(--code);white-space:nowrap}th{font:600 12px/1.4 var(--sans);padding:7px;text-align:right;color:var(--dim);white-space:normal;min-width:78px;max-width:158px;overflow-wrap:anywhere}td{padding:9px 7px;border-radius:4px;background:#f3f6f4}th:first-child,td:first-child{position:sticky;left:0;text-align:left;z-index:1;background:#fff;font-family:var(--sans);min-width:114px;max-width:195px;white-space:normal;overflow-wrap:anywhere}td.hot{padding:0}td.hot button{display:block;width:100%;min-height:42px;text-align:right;padding:8px;font-weight:570}td.hot button:focus-visible{outline-offset:-3px}td.hot.chosen{box-shadow:inset 0 0 0 2px #ed8d23}td.hot span{font-size:10px}table .num{color:var(--t);font-weight:700}#detail{margin:16px 0 0;display:grid;grid-template-columns:1fr auto;gap:10px;background:#f1f5f0;padding:17px;border-radius:10px}#detail b{overflow-wrap:anywhere}#detail p{font-size:13px;margin-top:3px}#detail .mono{font:500 23px var(--code);letter-spacing:-.05em}.fields{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:end;margin-top:16px}.fields label{color:var(--dim)}.fields input{font:16px var(--code);padding:7px;margin-top:4px}.explain{font-size:13px;margin-top:14px}.explain p+p{margin-top:10px}summary{font-weight:650;cursor:pointer;font-size:16px}#costSummary{margin:16px 0}.tools{margin-top:8px}footer{font-size:12px;border-top:1px solid var(--b);margin-top:30px;padding:20px 0 45px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{margin-right:14px}dialog{width:min(535px,92%);border-radius:16px;border:1px solid var(--b);background:#fff;color:var(--ink);padding:22px}dialog::backdrop{background:#0f2e38a6}.drop{display:block;background:#eff5f4;border-radius:10px;margin-top:15px;padding:14px}input[type=file]{display:block;max-width:100%;margin-top:10px}code{overflow-wrap:anywhere}#msg{margin-top:8px;color:var(--risk)}[hidden]{display:none!important}
+@media(max-width:965px){.deck{grid-template-columns:minmax(275px,42%) 1fr}.panel{padding:17px}.score{grid-template-columns:minmax(88px,29%) 1fr 65px;gap:10px;font-size:13px}.score b:last-child{font-size:14px}.workline{gap:7px}.fields{grid-template-columns:repeat(3,1fr)}.headlineStat{display:none}#top{grid-template-columns:1fr}.workline label{font-size:12px}}
+@media(max-width:720px){header,main,footer{width:94%}header{padding:14px 0}.word{font-size:19px}.word small{display:none}.word svg{width:23px;height:23px}.btn,.plain{padding:7px 9px;font-size:12px}nav{gap:6px}#top{margin:20px 0 12px}#dek{font-size:13px}.deck{display:flex;flex-direction:column;gap:12px;align-items:stretch}.desk{order:-1;gap:12px}.panel{padding:15px;border-radius:12px}.switches{gap:7px;margin-bottom:12px}.switches em{display:none}#partialLabel{margin-left:0}.score{min-height:32px;grid-template-columns:minmax(95px,30%) 1fr 55px;font-size:12px;gap:7px}.score b:last-child{font-size:13px}.track{height:12px}.phead{margin-bottom:7px}.phead p{font-size:12px}h2{font-size:20px}.diag #note{font-size:13px}.diag .row{gap:6px}.diag .value{font-size:31px}.section{margin-top:12px}.fields{grid-template-columns:repeat(2,1fr)}#detail{grid-template-columns:1fr}#detail .mono{font-size:20px}td:first-child,th:first-child{min-width:87px;max-width:110px}.workline{grid-template-columns:minmax(86px,40%) 1fr 66px}input[type=number]{font-size:16px}footer{margin-top:16px}.workline label{font-size:13px}}
+@media(max-width:390px){.word{font-size:16px;gap:5px}.btn,.plain{padding:7px;font-size:11px}.panel{padding:13px}h1{font-size:26px}.diag h2{font-size:24px}.diag .value{font-size:27px}.workline{grid-template-columns:1.4fr 1fr 54px}.score{grid-template-columns:80px 1fr 48px}.score b:last-child{font-size:12px}}
+@media print{header,main,footer{width:100%}nav,.tools,.switches button,input[type=range],dialog,.skipPrint{display:none!important}.panel{break-inside:avoid;padding:12px}.diag{background:#fff;color:var(--ink)}.diag p,.diag .value,.diag .label{color:var(--ink)}.workline{grid-template-columns:1fr 64px;min-height:24px}.score{min-height:26px}.section{margin-top:20px}.scroll{overflow:visible}th,td,td:first-child,td.hot button,th:first-child{min-width:0;white-space:normal;padding:3px;font-size:10px}table{table-layout:fixed}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.deck{display:grid;grid-template-columns:35% 1fr}body{background:white}}
+.pair{display:grid;grid-template-columns:1fr auto 1fr auto;gap:18px;align-items:end}.pair select{display:block;text-align:left;padding:10px;font-size:15px}.pair span,.pair b{font:600 27px/42px var(--code);color:var(--t)}.pair div{min-width:0}.pair label{font-size:12px;color:var(--dim)}#pairjobs{overflow-wrap:anywhere}.matrix td{font-size:12px}.name{font-size:13px}.score .name{font-size:14px}.hot button{min-width:80px}
+@media(max-width:700px){.pair{grid-template-columns:1fr auto 1fr;gap:7px}.pair select{font-size:13px;padding:7px 3px}.pair b{grid-column:1/-1;line-height:1.2}.score .name{font-size:12px}td.hot button{min-width:78px}.name{font-size:13px}}
+</style></head>
+<body><header><strong class="word"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#124dcc"/><path stroke="#9ef6d7" stroke-width="3.4" fill="none" d="M6 23h6l8-14h6M6 9h5l3 5m4 4 3 5h5"/></svg>ShiftMix<small>ROBOT TRIALS / 01</small></strong>
+<nav><button class="plain" id="lang">English</button><button class="btn" id="enter" data-cn="导入实测表" data-en="Import data"></button></nav></header>
+<main><section id="top"><div><span class="label" id="stamp"></span>
+<h1 data-cn="换一批任务，第一名会换吗？" data-en="Does the winner change with the job?"></h1>
+<p id="dek"></p></div><div class="headlineStat"><b id="trialCount"></b><span data-cn="实测次数 · 不含人工示范" data-en="trials · demonstrations excluded" id="trialLabel"></span></div></section>
+<div id="presets" class="switches"></div>
+<div class="deck">
+<section class="panel"><div class="phead row"><div><span class="label" data-cn="01 / 班次" data-en="01 / WORKLOAD"></span><h2 data-cn="每项做几次？" data-en="Attempts per task"></h2></div>
+<button class="plain" id="equal" data-cn="均分" data-en="Equal"></button></div>
+<p class="tiny" data-cn="点任务名称，单独看这一项。输入 0 可去掉它。" data-en="Click a task name to isolate it. Set a count to 0 to exclude it."></p>
+<div id="tasks"></div><p id="sum" class="tip"></p></section>
+<div class="desk">
+<section class="panel diag" id="hero" aria-live="polite"><span class="label" id="heroTag"></span><div class="row"><h2 id="winner"></h2><b class="value" id="winRate"></b></div><p id="note"></p></section>
+<section class="panel"><div class="phead row"><div><span class="label" data-cn="02 / 选型" data-en="02 / SHORTLIST"></span><h2 id="barTitle"></h2></div><label id="partialLabel"><input id="partial" type="checkbox"> <span data-cn="完成但质量欠佳也算过" data-en="Accept imperfect finishes"></span></label></div>
+<div class="chart-caption"><span data-cn="按任务量加权 · 点策略看明细" data-en="Weighted by attempts · select for details"></span><span>0 – 100%</span></div>
+<div id="bars"></div><p class="tip" id="impact"></p><p class="tiny" style="margin-top:10px" id="benchNote"></p></section>
+</div></div>
+<section class="section panel" id="pairbox">
+<div class="phead row"><div><span class="label" data-cn="组合比较 / 样本内" data-en="PAIR EXPLORER / IN SAMPLE"></span>
+<h2 data-cn="如果只维护两类策略" data-en="What if you support just two families?"></h2></div><button class="plain" id="optPair" data-cn="找样本内最佳组合" data-en="Find best pair in sample"></button></div>
+<div class="pair"><div><label for="left" data-cn="候选一" data-en="First option"></label><select id="left"></select></div><span>+</span><div><label for="right" data-cn="候选二" data-en="Second option"></label><select id="right"></select></div><b id="combo"></b></div>
+<p class="tip" id="pairtag"></p><p class="tiny" style="margin-top:12px" id="pairjobs"></p>
+<details id="evidence" style="margin-top:18px"><summary data-cn="用不同的试验选型和计分，结果还一样吗？" data-en="Does the advantage survive a split?"></summary>
+<div class="explain"><p id="splitNote"></p><div class="scroll" id="splitTable"></div><p class="tiny" id="splitWarn"></p>
+<p data-cn="在两个独立仿真套件上，使用相同的每格 15 次选择预算，两类相对一类在 RoboTwin 上平均多 6.46 个百分点，在 LIBERO 上少 1.97 个百分点。后者都是同一策略的不同训练数据版本。候选差异、任务、试验条件都会影响结果。" data-en="With 15 selection trials per cell on two simulator suites, the mean pair minus single gap was +6.46 points on RoboTwin but −1.97 on LIBERO. The latter compares data variants of one policy. Candidate diversity, tasks and conditions all differ."></p>
+<p class="tiny"><a target="_blank" rel="noreferrer" href="https://huggingface.co/datasets/ACERobotics/WorldFailBench/tree/ea0776850e3b5322932e4f25c9dae67c300d1075">ACERobotics / WorldFailBench ↗</a> · RoboTwin 5,000 · LIBERO 1,500</p></div></details>
+</section>
+<section class="section panel" id="details"><div class="phead row"><div><span class="label" data-cn="03 / 证据" data-en="03 / EVIDENCE"></span><h2 data-cn="结果从哪里来？" data-en="Inspect the underlying trials"></h2></div><p data-cn="点任意格看分母。◆ 为该行最高值，含并列。" data-en="Select any cell. ◆ Row high, including ties."></p></div>
+<div class="scroll" tabindex="0" id="grid"></div><div id="detail"></div><p class="tiny" id="warning" style="margin-top:10px"></p></section>
+<section class="section panel"><div class="phead row"><div><span class="label" data-cn="04 / 可选 · 情景假设" data-en="04 / OPTIONAL SCENARIO"></span>
+<h2 data-cn="加上人工接管，还能省多少？" data-en="What if a person has to step in?"></h2></div><button id="resetCost" class="plain" data-cn="恢复示例" data-en="Reset example"></button></div>
+<p class="tiny" data-cn="以下数字全为假设，可换成同一种货币下的当地参数。一次未达标，一次人工接手并完成。只比较可变成本。" data-en="All inputs are examples. Use one currency. A person finishes every rejected attempt, once. Variable costs only."></p>
+<div class="fields" id="fields"></div>
+<div id="costSummary" class="tip"></div><div class="scroll" tabindex="0" id="costs"></div>
+<div class="explain" id="costNote"></div></section>
+<section class="section panel"><details id="method"><summary data-cn="口径、出处和使用限制" data-en="Method, sources and limits"></summary><div id="methodBody" class="explain"></div></details>
+<div class="tools"><button id="dump" class="btn" data-cn="导出班次结论" data-en="Save report"></button>
+<button id="print" class="plain" data-cn="打印" data-en="Print"></button>
+<button id="example" class="plain" data-cn="下载示例 CSV" data-en="Sample CSV"></button>
+<button id="restore" class="plain" data-cn="恢复公开示例" data-en="Restore demo"></button></div><p class="tiny" style="margin-top:10px" data-cn="离线计算 · 无账号 · 无追踪。刷新清除导入。导出前按敏感程度处理任务名。" data-en="Local only · No account · No analytics. Reload to discard imported data. Review sensitive labels before sharing."></p></section>
+</main>
+<footer><span>ShiftMix · <span data-cn="独立作品，未获基准作者背书" data-en="Independent tool, no endorsement"></span></span><span><a href="https://arxiv.org/abs/2611.03168" target="_blank" rel="noreferrer">ArmnetBench ↗</a><a href="https://huggingface.co/collections/armnet/armnetbench-v01" target="_blank" rel="noreferrer">Armnet · Apache 2.0 ↗</a></span></footer>
+<dialog id="modal"><div class="row phead"><h2 data-cn="导入自己的试验" data-en="Use your own trials"></h2><button id="close" class="plain" data-cn="关闭" data-en="Close"></button></div>
+<p class="tiny" data-cn="本机读取 UTF-8 CSV。只需每个任务 × 策略的汇总，先除去人工示范。无需设备编号、视频、用户名或路径。" data-en="Read a UTF-8 CSV locally. One summary per task × policy. Remove demonstrations. No videos, IDs or paths needed."></p>
+<div class="tip"><code>task,policy,clean,partial,failed,total_seconds<br>Box,A,14,1,5,630<br>Box,B,18,0,2,820</code></div>
+<p class="tiny" style="margin-top:10px" data-cn="分别填任务、策略、达标数、完成但质量欠佳数、失败数、全部尝试的总秒数（含失败，不含复位与接管）。各策略必须覆盖相同任务。每组至少一次，2–16 种策略，最多 32 项任务。严格按示例，名称不含逗号或引号。" data-en="Counts of clean, imperfect and failed attempts, plus total seconds for all attempts including failures, before resets and rescue. Complete grid only. 2–16 policies, up to 32 tasks, one or more trials per cell. No quotes or commas in names."></p>
+<label class="drop"><span data-cn="选择汇总 CSV · 350 KB 内" data-en="Select summary CSV · max 350 KB"></span><input id="file" type="file" accept=".csv,text/csv"></label>
+<p id="msg" role="alert"></p><button id="example2" class="plain" data-cn="下载示例 CSV" data-en="Download sample CSV"></button></dialog>
+<script>
+"use strict";
+// Rates are reweighted by workload, never by the number of benchmark repeats.
+const SM = (()=>{
+const header="task,policy,clean,partial,failed,total_seconds";
+const keys=["clean","partial","failed"];
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const count=r=>sum(keys.map(k=>r[k]));
+function parse(text){
+ if(typeof text!=="string"||text.length>350000)throw new Error("size");
+ const lines=text.replace(/^\uFEFF/,"").trim().split(/\r\n|\r|\n/);
+ if(lines.shift()!==header||!lines.length)throw new Error("header");
+ const seen=new Set(),tasks=new Set(),policies=new Set();
+ const rows=lines.map((line,i)=>{
+  const fail=()=>{throw new Error("row "+(i+2))};
+  const fields=line.split(",").map(s=>s.trim());
+  const [task,policy,...nums]=fields;
+  if(fields.length!==6||[task,policy].some(s=>!s||s.length>48||/^[=+@-]|[\u0000-\u001f"<>\u007f\u202a-\u202e\u2066-\u2069]/u.test(s)))fail();
+  const key=JSON.stringify([task,policy]);
+  if(seen.has(key))fail();seen.add(key);tasks.add(task);policies.add(policy);
+  if(nums.some((s,i)=>!(i===3?/^\d{1,11}(\.\d{1,4})?$/:/^\d{1,7}$/).test(s)))fail();
+  const [clean,partial,failed,total_seconds]=nums.map(Number);
+  if(clean+partial+failed<1||total_seconds<=0)fail();
+  return {task,policy,clean,partial,failed,total_seconds,variants:0};
+ });
+ if(policies.size<2||policies.size>16||tasks.size>32||tasks.size*policies.size!==rows.length)throw new Error("grid");
+ return {tasks:Object.fromEntries([...tasks].map(t=>[t,[t,t]])),rows};
+}
+function csv(d){return [header,...d.rows.map(r=>[r.task,r.policy,r.clean,r.partial,r.failed,r.total_seconds].join(","))].join("\n")+"\n"}
+function wilson(x,n){
+ if(!(n>0&&x>=0&&x<=n))throw Error("count");
+ const p=x/n,z=1.959963985,den=1+z*z/n;
+ const half=z/den*Math.sqrt(p*(1-p)/n+z*z/(4*n*n)),mid=(p+z*z/(2*n))/den;
+ return [Math.max(0,mid-half),Math.min(1,mid+half)];
+}
+function cell(r,credit=false){
+ const n=count(r),accepted=r.clean+(credit?r.partial:0);
+ return {...r,n,accepted,p:accepted/n,t:r.total_seconds/n,range:wilson(accepted,n)};
+}
+function evaluate(data,weights,cfg){
+ const {partial,wage,manual,rescue,reset,hourly}=cfg;
+ const rows=data.rows.map(r=>cell(r,partial));
+ const policies=[...new Set(rows.map(r=>r.policy))];
+ const tasks=Object.keys(data.tasks),N=sum(tasks.map(t=>weights[t]));
+ if(!Number.isFinite(N)||N<=0||tasks.some(t=>!Number.isInteger(weights[t])||weights[t]<0))throw Error("workload");
+ if([wage,manual,rescue,reset,hourly].some(x=>!Number.isFinite(x)||x<0))throw Error("inputs");
+ const comparison=policies.map(policy=>{
+  const entries=rows.filter(r=>r.policy===policy);
+  const take=f=>sum(entries.map(r=>f(r)*weights[r.task]));
+  const accepted=take(r=>r.p),miss=Math.max(0,N-accepted),human=miss*rescue,sec=take(r=>r.t)+N*reset+human;
+  const base=wage*manual*N/3600,backup=human*wage/3600,rent=hourly*sec/3600;
+  return {policy,entries,accepted,miss,N,p:accepted/N,sec,human,base,backup,rent,cost:backup+rent,save:base-backup-rent,ceiling:(base-backup)*3600/sec};
+ });
+ const best=Math.max(...comparison.map(v=>v.p)),tied=rows=>rows.filter(r=>Math.abs(r.p-Math.max(...rows.map(a=>a.p)))<1e-10);
+ const leaders=Object.fromEntries(tasks.map(k=>[k,tied(rows.filter(r=>r.task===k))]));
+ const ideal=sum(tasks.map(t=>leaders[t][0].p*weights[t]))/N;
+ comparison.sort((a,b)=>b.p-a.p||a.policy.localeCompare(b.policy,"en"));
+ return {comparison,N,best,ideal,leaders,top:tied(comparison)};
+}
+
+function selectPair(comparison,weights,first,second){
+ const one=comparison.find(r=>r.policy===first),two=comparison.find(r=>r.policy===second);
+ if(!one||!two||first===second)return null;
+ const right=new Map(two.entries.map(e=>[e.task,e.p])),groups=[[],[],[]];let total=0;
+ for(const a of one.entries){
+  const b=right.get(a.task);
+  total+=weights[a.task]*Math.max(a.p,b);
+  if(weights[a.task])groups[a.p===b?2:(a.p>b?0:1)].push(a.task);
+ }
+ return {first,second,p:total/one.N,groups};
+}
+function bestPair(comparison,weights){
+ let winner=null, count=0;
+ for(const [i,row] of comparison.entries())for(const other of comparison.slice(i+1)){
+  const pair=selectPair(comparison,weights,row.policy,other.policy);
+  if(!winner||pair.p>winner.p+1e-10){winner=pair;count=1}
+  else if(Math.abs(winner.p-pair.p)<=1e-10)count++;
+ }
+ return {...winner,count};
+}
+return {parse,csv,cell,count,wilson,evaluate,selectPair,bestPair};
+})();
+if(typeof module!=="undefined")module.exports=SM;
+
+const sample={"tasks":{"ring":["套环","Ring on peg"],"stack":["叠积木","Stack blocks"],"insert":["工具归位","Insert tool"],"remove":["取出工具","Remove tool"],"shelf":["眼药水上架","Bottle to shelf"],"basket":["眼药水入篮","Bottle to basket"],"clip":["线缆入夹","Clip cable"],"unclip":["线缆出夹","Unclip cable"],"door":["开粉色灯门","Open lamp door"],"transfer":["双臂传递方块","Pass cube"],"fold":["叠茶巾","Fold towel"],"candle":["放蜡烛并关门","Place candle"]},"rows":[{"task":"ring","policy":"π0.5","clean":14,"partial":0,"failed":16,"total_seconds":664.9,"variants":1},{"task":"ring","policy":"π0","clean":5,"partial":0,"failed":25,"total_seconds":793.85,"variants":1},{"task":"ring","policy":"GR00T N1.7","clean":18,"partial":0,"failed":12,"total_seconds":483.85,"variants":1},{"task":"ring","policy":"Diffusion Policy","clean":7,"partial":0,"failed":23,"total_seconds":651.75,"variants":1},{"task":"ring","policy":"ACT","clean":15,"partial":0,"failed":15,"total_seconds":536.9,"variants":1},{"task":"ring","policy":"SmolVLA","clean":17,"partial":0,"failed":28,"total_seconds":985.9,"variants":1},{"task":"ring","policy":"MolmoAct 2","clean":6,"partial":0,"failed":54,"total_seconds":1286.55,"variants":2},{"task":"stack","policy":"π0.5","clean":13,"partial":0,"failed":17,"total_seconds":668.9,"variants":1},{"task":"stack","policy":"π0","clean":10,"partial":0,"failed":20,"total_seconds":665.05,"variants":1},{"task":"stack","policy":"GR00T N1.7","clean":8,"partial":0,"failed":22,"total_seconds":596.6,"variants":1},{"task":"stack","policy":"Diffusion Policy","clean":0,"partial":0,"failed":30,"total_seconds":677.55,"variants":1},{"task":"stack","policy":"ACT","clean":0,"partial":0,"failed":30,"total_seconds":673.7,"variants":1},{"task":"stack","policy":"SmolVLA","clean":3,"partial":0,"failed":42,"total_seconds":983.4,"variants":1},{"task":"stack","policy":"MolmoAct 2","clean":3,"partial":0,"failed":57,"total_seconds":1191.6,"variants":2},{"task":"insert","policy":"π0.5","clean":16,"partial":3,"failed":11,"total_seconds":641.9,"variants":1},{"task":"insert","policy":"π0","clean":12,"partial":4,"failed":14,"total_seconds":724.1,"variants":1},{"task":"insert","policy":"GR00T N1.7","clean":5,"partial":10,"failed":15,"total_seconds":514.05,"variants":1},{"task":"insert","policy":"Diffusion Policy","clean":7,"partial":3,"failed":20,"total_seconds":582.9,"variants":1},{"task":"insert","policy":"ACT","clean":7,"partial":9,"failed":44,"total_seconds":1546.1,"variants":2},{"task":"insert","policy":"SmolVLA","clean":2,"partial":10,"failed":48,"total_seconds":1531.95,"variants":1},{"task":"insert","policy":"MolmoAct 2","clean":5,"partial":4,"failed":51,"total_seconds":1466.55,"variants":2},{"task":"remove","policy":"π0.5","clean":4,"partial":2,"failed":24,"total_seconds":954.15,"variants":1},{"task":"remove","policy":"π0","clean":3,"partial":1,"failed":26,"total_seconds":903.45,"variants":1},{"task":"remove","policy":"GR00T N1.7","clean":9,"partial":2,"failed":19,"total_seconds":502.65,"variants":1},{"task":"remove","policy":"Diffusion Policy","clean":19,"partial":0,"failed":11,"total_seconds":696.5,"variants":1},{"task":"remove","policy":"ACT","clean":8,"partial":0,"failed":22,"total_seconds":814.1,"variants":1},{"task":"remove","policy":"SmolVLA","clean":1,"partial":1,"failed":28,"total_seconds":1063.6,"variants":1},{"task":"remove","policy":"MolmoAct 2","clean":6,"partial":3,"failed":51,"total_seconds":1585.9,"variants":2},{"task":"shelf","policy":"π0.5","clean":21,"partial":0,"failed":9,"total_seconds":417.25,"variants":1},{"task":"shelf","policy":"π0","clean":22,"partial":0,"failed":7,"total_seconds":402.15,"variants":1},{"task":"shelf","policy":"GR00T N1.7","clean":13,"partial":0,"failed":17,"total_seconds":410.75,"variants":1},{"task":"shelf","policy":"Diffusion Policy","clean":5,"partial":0,"failed":25,"total_seconds":594.05,"variants":1},{"task":"shelf","policy":"ACT","clean":0,"partial":0,"failed":60,"total_seconds":1450.3,"variants":2},{"task":"shelf","policy":"SmolVLA","clean":4,"partial":0,"failed":56,"total_seconds":1309.85,"variants":1},{"task":"shelf","policy":"MolmoAct 2","clean":14,"partial":0,"failed":46,"total_seconds":1088.7,"variants":2},{"task":"basket","policy":"π0.5","clean":20,"partial":0,"failed":10,"total_seconds":425.0,"variants":1},{"task":"basket","policy":"π0","clean":21,"partial":0,"failed":9,"total_seconds":368.6,"variants":1},{"task":"basket","policy":"GR00T N1.7","clean":20,"partial":0,"failed":10,"total_seconds":345.2,"variants":1},{"task":"basket","policy":"Diffusion Policy","clean":13,"partial":0,"failed":17,"total_seconds":489.1,"variants":1},{"task":"basket","policy":"ACT","clean":19,"partial":0,"failed":11,"total_seconds":631.0,"variants":1},{"task":"basket","policy":"SmolVLA","clean":7,"partial":0,"failed":23,"total_seconds":582.95,"variants":1},{"task":"basket","policy":"MolmoAct 2","clean":20,"partial":0,"failed":40,"total_seconds":1054.85,"variants":2},{"task":"clip","policy":"π0.5","clean":0,"partial":0,"failed":30,"total_seconds":1441.0,"variants":1},{"task":"clip","policy":"π0","clean":0,"partial":0,"failed":30,"total_seconds":1604.1,"variants":1},{"task":"clip","policy":"GR00T N1.7","clean":0,"partial":0,"failed":30,"total_seconds":1225.35,"variants":1},{"task":"clip","policy":"Diffusion Policy","clean":0,"partial":0,"failed":30,"total_seconds":1352.05,"variants":1},{"task":"clip","policy":"ACT","clean":0,"partial":0,"failed":60,"total_seconds":2781.05,"variants":1},{"task":"clip","policy":"SmolVLA","clean":0,"partial":0,"failed":30,"total_seconds":1297.85,"variants":1},{"task":"clip","policy":"MolmoAct 2","clean":0,"partial":0,"failed":60,"total_seconds":1728.65,"variants":2},{"task":"unclip","policy":"π0.5","clean":21,"partial":0,"failed":9,"total_seconds":466.15,"variants":1},{"task":"unclip","policy":"π0","clean":14,"partial":0,"failed":16,"total_seconds":584.6,"variants":1},{"task":"unclip","policy":"GR00T N1.7","clean":10,"partial":0,"failed":20,"total_seconds":527.55,"variants":1},{"task":"unclip","policy":"Diffusion Policy","clean":2,"partial":0,"failed":28,"total_seconds":989.15,"variants":1},{"task":"unclip","policy":"ACT","clean":18,"partial":0,"failed":12,"total_seconds":438.65,"variants":1},{"task":"unclip","policy":"SmolVLA","clean":11,"partial":0,"failed":19,"total_seconds":890.7,"variants":1},{"task":"unclip","policy":"MolmoAct 2","clean":17,"partial":0,"failed":43,"total_seconds":1072.3,"variants":2},{"task":"door","policy":"π0.5","clean":7,"partial":0,"failed":23,"total_seconds":1177.65,"variants":1},{"task":"door","policy":"π0","clean":2,"partial":0,"failed":28,"total_seconds":661.5,"variants":1},{"task":"door","policy":"GR00T N1.7","clean":4,"partial":0,"failed":26,"total_seconds":495.7,"variants":1},{"task":"door","policy":"Diffusion Policy","clean":22,"partial":0,"failed":8,"total_seconds":407.8,"variants":1},{"task":"door","policy":"ACT","clean":0,"partial":0,"failed":30,"total_seconds":694.05,"variants":1},{"task":"door","policy":"SmolVLA","clean":9,"partial":0,"failed":21,"total_seconds":660.95,"variants":1},{"task":"door","policy":"MolmoAct 2","clean":10,"partial":0,"failed":50,"total_seconds":939.35,"variants":2},{"task":"transfer","policy":"π0.5","clean":25,"partial":0,"failed":4,"total_seconds":705.6,"variants":1},{"task":"transfer","policy":"π0","clean":14,"partial":0,"failed":16,"total_seconds":1089.95,"variants":1},{"task":"transfer","policy":"GR00T N1.7","clean":14,"partial":0,"failed":16,"total_seconds":767.15,"variants":1},{"task":"transfer","policy":"Diffusion Policy","clean":4,"partial":0,"failed":26,"total_seconds":973.55,"variants":1},{"task":"transfer","policy":"ACT","clean":0,"partial":0,"failed":30,"total_seconds":1185.65,"variants":1},{"task":"transfer","policy":"SmolVLA","clean":2,"partial":0,"failed":28,"total_seconds":1199.95,"variants":1},{"task":"transfer","policy":"MolmoAct 2","clean":4,"partial":0,"failed":56,"total_seconds":1869.0,"variants":2},{"task":"fold","policy":"π0.5","clean":21,"partial":8,"failed":1,"total_seconds":850.75,"variants":1},{"task":"fold","policy":"π0","clean":15,"partial":9,"failed":6,"total_seconds":997.85,"variants":1},{"task":"fold","policy":"GR00T N1.7","clean":4,"partial":1,"failed":25,"total_seconds":1163.9,"variants":1},{"task":"fold","policy":"Diffusion Policy","clean":15,"partial":2,"failed":13,"total_seconds":1157.95,"variants":1},{"task":"fold","policy":"ACT","clean":3,"partial":5,"failed":52,"total_seconds":2962.55,"variants":1},{"task":"fold","policy":"SmolVLA","clean":5,"partial":7,"failed":48,"total_seconds":2502.65,"variants":1},{"task":"fold","policy":"MolmoAct 2","clean":6,"partial":7,"failed":47,"total_seconds":1985.5,"variants":2},{"task":"candle","policy":"π0.5","clean":9,"partial":1,"failed":20,"total_seconds":1037.55,"variants":1},{"task":"candle","policy":"π0","clean":8,"partial":5,"failed":17,"total_seconds":973.95,"variants":1},{"task":"candle","policy":"GR00T N1.7","clean":1,"partial":0,"failed":29,"total_seconds":977.95,"variants":1},{"task":"candle","policy":"Diffusion Policy","clean":2,"partial":6,"failed":22,"total_seconds":1120.85,"variants":1},{"task":"candle","policy":"ACT","clean":0,"partial":0,"failed":30,"total_seconds":1015.4,"variants":1},{"task":"candle","policy":"SmolVLA","clean":2,"partial":2,"failed":26,"total_seconds":952.65,"variants":1},{"task":"candle","policy":"MolmoAct 2","clean":1,"partial":1,"failed":58,"total_seconds":2051.65,"variants":2}]};
+const simulation={"repeats":10000,"plan_sha256":"4f9814e1b4cfb3280285d30ea086b9f23e2e1490a23189668eed6a7214244bcd","input_sha256":"8890ff85791e0fec6329d48f63f9faa773f146b4bda2749a681f9fd6a96ee30a","numpy":"2.5.5","clean":[{"calibration_attempts_per_cell":3,"trials_for_selection":252,"trials_for_scoring":2866,"results":{"shared":{"held_pct":45.941955,"cal_pct":48.283056,"diff_pp":0.0,"p05_pp":0.0,"p95_pp":0.0,"positive_pct":0.0},"arm":{"held_pct":43.399529,"cal_pct":49.9,"diff_pp":-2.542426,"p05_pp":-12.298196,"p95_pp":6.540836,"positive_pct":8.58},"pair":{"held_pct":47.108078,"cal_pct":60.408889,"diff_pp":1.166122,"p05_pp":-7.989079,"p95_pp":8.641975,"positive_pct":56.0},"task":{"held_pct":46.56689,"cal_pct":68.751389,"diff_pp":0.624935,"p05_pp":-8.297721,"p95_pp":12.999423,"positive_pct":50.93},"margin20":{"held_pct":48.861833,"cal_pct":68.751389,"diff_pp":2.919878,"p05_pp":-4.717269,"p95_pp":12.219255,"positive_pct":72.54},"retrospectivePi05":{"held_pct":47.732045,"cal_pct":47.806111,"diff_pp":1.79009,"p05_pp":0.0,"p95_pp":14.541785,"positive_pct":11.27}}},{"calibration_attempts_per_cell":5,"trials_for_selection":420,"trials_for_scoring":2698,"results":{"shared":{"held_pct":46.980544,"cal_pct":47.861,"diff_pp":0.0,"p05_pp":0.0,"p95_pp":0.0,"positive_pct":0.0},"arm":{"held_pct":44.872869,"cal_pct":48.657333,"diff_pp":-2.107675,"p05_pp":-9.333333,"p95_pp":0.0,"positive_pct":3.75},"pair":{"held_pct":50.091951,"cal_pct":57.949333,"diff_pp":3.111407,"p05_pp":-6.333333,"p95_pp":8.666667,"positive_pct":72.05},"task":{"held_pct":49.543739,"cal_pct":64.626667,"diff_pp":2.563195,"p05_pp":-4.666667,"p95_pp":8.934028,"positive_pct":72.8},"margin20":{"held_pct":51.107799,"cal_pct":64.626667,"diff_pp":4.127255,"p05_pp":-2.333333,"p95_pp":9.25,"positive_pct":85.61},"retrospectivePi05":{"held_pct":47.739614,"cal_pct":47.738833,"diff_pp":0.759069,"p05_pp":0.0,"p95_pp":0.0,"positive_pct":4.65}}},{"calibration_attempts_per_cell":10,"trials_for_selection":840,"trials_for_scoring":2278,"results":{"shared":{"held_pct":47.67664,"cal_pct":47.760083,"diff_pp":0.0,"p05_pp":0.0,"p95_pp":0.0,"positive_pct":0.0},"arm":{"held_pct":46.790855,"cal_pct":47.87825,"diff_pp":-0.885785,"p05_pp":-9.320175,"p95_pp":0.0,"positive_pct":0.25},"pair":{"held_pct":53.977276,"cal_pct":56.400167,"diff_pp":6.300636,"p05_pp":-0.416667,"p95_pp":9.583333,"positive_pct":94.28},"task":{"held_pct":52.324421,"cal_pct":60.898917,"diff_pp":4.64778,"p05_pp":-0.570175,"p95_pp":9.057018,"positive_pct":92.54},"margin20":{"held_pct":54.178331,"cal_pct":59.74925,"diff_pp":6.501691,"p05_pp":2.083333,"p95_pp":9.473684,"positive_pct":98.66},"retrospectivePi05":{"held_pct":47.731342,"cal_pct":47.756083,"diff_pp":0.054702,"p05_pp":0.0,"p95_pp":0.0,"positive_pct":0.28}}},{"calibration_attempts_per_cell":15,"trials_for_selection":1260,"trials_for_scoring":1858,"results":{"shared":{"held_pct":47.731087,"cal_pct":47.745778,"diff_pp":0.0,"p05_pp":0.0,"p95_pp":0.0,"positive_pct":0.0},"arm":{"held_pct":47.556313,"cal_pct":47.755667,"diff_pp":-0.174774,"p05_pp":0.0,"p95_pp":0.0,"positive_pct":0.01},"pair":{"held_pct":55.467135,"cal_pct":56.113444,"diff_pp":7.736048,"p05_pp":3.888889,"p95_pp":10.555556,"positive_pct":99.35},"task":{"held_pct":53.185231,"cal_pct":59.466556,"diff_pp":5.454144,"p05_pp":-0.079365,"p95_pp":10.0,"positive_pct":94.56},"margin20":{"held_pct":55.083452,"cal_pct":57.951167,"diff_pp":7.352365,"p05_pp":3.888889,"p95_pp":10.0,"positive_pct":99.74},"retrospectivePi05":{"held_pct":47.733659,"cal_pct":47.745722,"diff_pp":0.002571,"p05_pp":0.0,"p95_pp":0.0,"positive_pct":0.01}}},{"calibration_attempts_per_cell":20,"trials_for_selection":1680,"trials_for_scoring":1438,"results":{"shared":{"held_pct":47.755435,"cal_pct":47.732542,"diff_pp":0.0,"p05_pp":0.0,"p95_pp":0.0,"positive_pct":0.0},"arm":{"held_pct":47.743454,"cal_pct":47.733,"diff_pp":-0.011981,"p05_pp":0.0,"p95_pp":0.0,"positive_pct":0.0},"pair":{"held_pct":55.946519,"cal_pct":56.077167,"diff_pp":8.191083,"p05_pp":5.0,"p95_pp":11.666667,"positive_pct":99.78},"task":{"held_pct":53.606261,"cal_pct":58.661542,"diff_pp":5.850826,"p05_pp":-0.277778,"p95_pp":11.481481,"positive_pct":93.48},"margin20":{"held_pct":55.375198,"cal_pct":57.0135,"diff_pp":7.619763,"p05_pp":3.703704,"p95_pp":10.833333,"positive_pct":99.66},"retrospectivePi05":{"held_pct":47.755435,"cal_pct":47.732542,"diff_pp":0.0,"p05_pp":0.0,"p95_pp":0.0,"positive_pct":0.0}}}],"inclusive":[{"calibration_attempts_per_cell":3,"trials_for_selection":252,"trials_for_scoring":2866,"results":{"shared":{"held_pct":49.715779,"cal_pct":52.106944,"diff_pp":0.0,"p05_pp":0.0,"p95_pp":0.0,"positive_pct":0.0},"arm":{"held_pct":47.292071,"cal_pct":54.051111,"diff_pp":-2.423708,"p05_pp":-11.692783,"p95_pp":5.519943,"positive_pct":9.35},"pair":{"held_pct":50.567781,"cal_pct":64.2925,"diff_pp":0.852002,"p05_pp":-8.00095,"p95_pp":8.903134,"positive_pct":51.61},"task":{"held_pct":50.687268,"cal_pct":72.754167,"diff_pp":0.97149,"p05_pp":-7.943782,"p95_pp":12.91548,"positive_pct":53.0},"margin20":{"held_pct":52.713653,"cal_pct":72.754167,"diff_pp":2.997874,"p05_pp":-4.62963,"p95_pp":12.345679,"positive_pct":72.74},"retrospectivePi05":{"held_pct":51.637193,"cal_pct":51.549167,"diff_pp":1.921414,"p05_pp":0.0,"p95_pp":13.010446,"positive_pct":13.38}}},{"calibration_attempts_per_cell":5,"trials_for_selection":420,"trials_for_scoring":2698,"results":{"shared":{"held_pct":50.786536,"cal_pct":51.777167,"diff_pp":0.0,"p05_pp":0.0,"p95_pp":0.0,"positive_pct":0.0},"arm":{"held_pct":48.521019,"cal_pct":52.802833,"diff_pp":-2.265517,"p05_pp":-8.0,"p95_pp":0.0,"positive_pct":4.25},"pair":{"held_pct":53.223621,"cal_pct":61.757,"diff_pp":2.437085,"p05_pp":-6.091225,"p95_pp":8.0,"positive_pct":66.2},"task":{"held_pct":53.529005,"cal_pct":68.713,"diff_pp":2.742469,"p05_pp":-4.333333,"p95_pp":9.666667,"positive_pct":74.39},"margin20":{"held_pct":54.79999,"cal_pct":68.713,"diff_pp":4.013453,"p05_pp":-2.333333,"p95_pp":9.340909,"positive_pct":85.51},"retrospectivePi05":{"held_pct":51.632635,"cal_pct":51.607667,"diff_pp":0.846099,"p05_pp":0.0,"p95_pp":13.375,"positive_pct":5.76}}},{"calibration_attempts_per_cell":10,"trials_for_selection":840,"trials_for_scoring":2278,"results":{"shared":{"held_pct":51.51066,"cal_pct":51.626333,"diff_pp":0.0,"p05_pp":0.0,"p95_pp":0.0,"positive_pct":0.0},"arm":{"held_pct":50.291342,"cal_pct":51.858917,"diff_pp":-1.219318,"p05_pp":-9.254386,"p95_pp":0.0,"positive_pct":0.58},"pair":{"held_pct":56.988163,"cal_pct":59.982417,"diff_pp":5.477503,"p05_pp":-2.916667,"p95_pp":8.75,"positive_pct":90.17},"task":{"held_pct":56.241215,"cal_pct":65.045083,"diff_pp":4.730555,"p05_pp":-0.504386,"p95_pp":9.057018,"positive_pct":92.89},"margin20":{"held_pct":57.415219,"cal_pct":63.818,"diff_pp":5.904559,"p05_pp":1.557018,"p95_pp":9.035088,"positive_pct":97.94},"retrospectivePi05":{"held_pct":51.635779,"cal_pct":51.61375,"diff_pp":0.125118,"p05_pp":0.0,"p95_pp":0.0,"positive_pct":0.71}}},{"calibration_attempts_per_cell":15,"trials_for_selection":1260,"trials_for_scoring":1858,"results":{"shared":{"held_pct":51.609841,"cal_pct":51.642167,"diff_pp":0.0,"p05_pp":0.0,"p95_pp":0.0,"positive_pct":0.0},"arm":{"held_pct":51.188111,"cal_pct":51.678667,"diff_pp":-0.42173,"p05_pp":0.0,"p95_pp":0.0,"positive_pct":0.01},"pair":{"held_pct":58.457286,"cal_pct":59.614167,"diff_pp":6.847444,"p05_pp":2.777778,"p95_pp":9.444444,"positive_pct":98.55},"task":{"held_pct":57.099177,"cal_pct":63.542056,"diff_pp":5.489336,"p05_pp":0.0,"p95_pp":10.0,"positive_pct":94.95},"margin20":{"held_pct":58.217426,"cal_pct":61.831,"diff_pp":6.607585,"p05_pp":2.777778,"p95_pp":9.444444,"positive_pct":99.35},"retrospectivePi05":{"held_pct":51.614349,"cal_pct":51.642111,"diff_pp":0.004508,"p05_pp":0.0,"p95_pp":0.0,"positive_pct":0.02}}},{"calibration_attempts_per_cell":20,"trials_for_selection":1680,"trials_for_scoring":1438,"results":{"shared":{"held_pct":51.637611,"cal_pct":51.623708,"diff_pp":0.0,"p05_pp":0.0,"p95_pp":0.0,"positive_pct":0.0},"arm":{"held_pct":51.579861,"cal_pct":51.625458,"diff_pp":-0.05775,"p05_pp":0.0,"p95_pp":0.0,"positive_pct":0.0},"pair":{"held_pct":58.811676,"cal_pct":59.482375,"diff_pp":7.174065,"p05_pp":3.333333,"p95_pp":10.833333,"positive_pct":99.47},"task":{"held_pct":57.591854,"cal_pct":62.774042,"diff_pp":5.954243,"p05_pp":-0.833333,"p95_pp":11.666667,"positive_pct":92.7},"margin20":{"held_pct":58.479354,"cal_pct":60.70975,"diff_pp":6.841743,"p05_pp":2.5,"p95_pp":10.833333,"positive_pct":99.22},"retrospectivePi05":{"held_pct":51.637611,"cal_pct":51.623708,"diff_pp":0.0,"p05_pp":0.0,"p95_pp":0.0,"positive_pct":0.0}}}]};
+const $=id=>document.getElementById(id);
+let data=sample, en=location.hash==="#en"||(!location.hash&&!navigator.language.toLowerCase().startsWith('zh')),weights={},preset='all',activeTask='door',activePolicy="Diffusion Policy";
+let result=null;
+const lang=(a,b)=>en?b:a;
+const pct=p=>(p*100).toFixed(1)+"%";
+const num=(v,n=1)=>v.toLocaleString(en?"en-US":"zh-CN",{maximumFractionDigits:n,minimumFractionDigits:n});
+const tname=t=>data.tasks[t][en?1:0];
+const ids=()=>Object.keys(data.tasks);
+const set=(id,s)=>$(id).textContent=s;
+const node=(tag,txt="",cl="")=>{const n=document.createElement(tag);n.textContent=txt;if(cl)n.className=cl;return n};
+function button(txt,callback,cl="plain"){
+ const b=node("button",txt,cl);b.type="button";b.onclick=callback;return b;
+}
+const fields=[
+ ["wage","人工每小时","Labor / hour",50],["manual","全人工每件秒数","Manual sec / unit",35],
+ ["rescue","每次接手秒数","Rescue sec / miss",60],["reset","每次复位秒数","Reset sec / try",5],
+ ["hourly","设备每小时","Machine / hour",10]];
+function settings(){
+ const entries=fields.map(([id])=>[id,$(id).value.trim()!==""&&$(id).validity.valid?$(id).valueAsNumber:NaN]);
+ return {partial:$("partial").checked,...Object.fromEntries(entries)};
+}
+function initFields(reset){
+ const vals=fields.map(([k,z,e,v])=>[k,lang(z,e),!reset&&$(k)?$(k).value:v]);
+ $("fields").replaceChildren();
+ for(const [k,s,v] of vals){
+  const label=node("label",s),input=node("input");
+  input.id=k;input.type="number";input.inputMode="decimal";input.value=v;input.min="0";input.max="1000000";input.step="any";input.required=true;
+  input.oninput=()=>draw();label.append(input);$("fields").append(label);
+ }
+}
+function presets(){
+ const options=[
+ ["all",lang("12 项均分","All 12")],
+ ["single",lang("仅单臂","Single arm")],
+ ["double",lang("仅双臂","Dual arm")],
+ ["door",lang("开灯门","Lamp door")],
+ ["removal",lang("开门＋取工具","Door + tools")],
+ ["transfer",lang("传递方块","Pass cube")],
+ ["clip",lang("线缆入夹","Clip cable")]];
+ const box=$("presets");box.hidden=data!==sample;box.replaceChildren(node("em",lang("试换班次","Try a mix")));
+ for(const [key,label] of options){
+  const b=button(label,()=>applyPreset(key),"plain"+(key===preset?" active":""));
+  b.setAttribute("aria-pressed",key===preset);b.dataset.key=key;box.append(b);
+ }
+}
+function applyPreset(key){
+ preset=key;
+ const isolated=ids().includes(key);
+ weights=Object.fromEntries(ids().map((k,i)=>[k,
+   key==="all"?10:key==="single"?(i<8?15:0):key==="double"?(i>=8?30:0):
+   key==="removal"?((k==="door"||k==="remove")?60:0):
+   isolated&&k===key?120:0]));
+ if(isolated)activeTask=key;
+ else if(!weights[activeTask])activeTask=ids().find(t=>weights[t]>0);
+ if(data===sample)activePolicy=(key==="transfer"||key==="double")?"π0.5":"Diffusion Policy";
+ controls();draw();
+}
+function controls(){
+ presets();
+ const box=$("tasks");box.replaceChildren();
+ ids().forEach((task,i)=>{
+  if(data===sample&&(i===0||i===8))box.append(node("div",i===0?lang("单臂 · SO-101","SO-101 / SINGLE ARM"):lang("双臂 · SO-101","SO-101 / TWO ARMS"),"group-title"));
+  const row=node("div","","workline");
+  const title=button(tname(task),()=>{weights=Object.fromEntries(ids().map(k=>[k,k===task?120:0]));activeTask=task;preset=task;controls();draw()},"name");
+  title.setAttribute("aria-label",lang("只看","Only ")+tname(task));
+  const a=node("input"),b=node("input");
+  for(const n of [a,b]){
+   n.type=n===a?"range":"number";n.max=n===a?Math.max(120,weights[task]):99999;n.min=0;n.step=1;n.value=weights[task];n.required=true;
+   n.setAttribute("aria-label",tname(task)+(n===a?lang("滑块"," slider"):lang("数量"," count")));n.dataset.k=i;
+  }
+  function update(n){
+   const value=n.valueAsNumber;
+   const ok=Number.isInteger(value)&&value>=0&&value<=99999;
+   weights[task]=ok?value:NaN;
+   if(ok&&n===b){a.max=Math.max(120,value);a.value=value}
+   if(n===a)b.value=value;
+   preset="custom";activeTask=task;presets();draw();
+  }
+  a.oninput=()=>update(a);b.oninput=()=>update(b);
+  row.append(title,a,b);box.append(row);
+ });
+}
+function paint(){
+ document.documentElement.lang=en?"en":"zh-CN";
+ document.title=lang("ShiftMix · 换一批任务，第一名会换吗？","ShiftMix · Does the winner change with the job?");
+ document.querySelectorAll("[data-cn]").forEach(el=>el.textContent=lang(el.dataset.cn,el.dataset.en));
+ set("lang",en?"中文":"English");
+ set("stamp",data===sample?"ARMNETBENCH V0.1    /    SO-101    /    2026":lang("自有汇总 · 仅本机","PRIVATE DATA / ON DEVICE"));
+ set("trialCount",num(data.rows.reduce((a,r)=>a+SM.count(r),0),0));
+ if(data!==sample)set("trialLabel",lang("表内尝试 · 来源未核验","input attempts · unverified"));
+ if(data===sample)set("dek",lang("七类策略，3,118 次真实机械臂试验。试试只做开门，或换成双臂传递方块。","Seven policy families. 3,118 real robot trials. Try opening a lamp door, then passing a cube."));
+ else set("dek",lang("正在使用你的汇总数据。只在当前页面内存中计算，刷新后清除。","Your summary stays in this tab. Reloading clears it."));
+ set("warning",lang("区间为单格成功率的 95% Wilson 参考区间。不同试次可能相关，重复比较会放大偶然差异。区间不覆盖换设备或换场景带来的误差。","95% Wilson intervals for individual cells. Trials may be dependent. Repeated comparisons and domain shifts are not covered."));
+ const m=$("methodBody");m.replaceChildren();
+ const para=(z,e)=>m.append(node("p",lang(z,e)));
+ para("每项先用达标次数除以尝试次数，再按你输入的任务量加权。初始示例对各任务等权。各策略可能在不同任务使用不同训练权重，排名用于缩小下一轮测试范围。","Compute accepted attempts divided by trials in each task, then weight by your workload. The demo starts with equal task weights. Policies can be trained separately per task. This screen is for shortlisting.");
+ para("公开示例由 Armnet 的 Praveen Selvaraj、Lorenzo Uttini、Ville Kuosmanen 等发布。按 2026 年 11 月数据说明的数据范围，从 SO-101 单臂和双臂的逐次元数据聚合。600 次人工示范全部剔除，余下严格达标 724、质量欠佳 106、失败 2,288。作者手动复位和判定停止。失败时间包含操作员判断，并非统一的生产节拍。","Public example derived from Armnet's two SO-101 episode metadata exports described by Praveen Selvaraj, Lorenzo Uttini and Ville Kuosmanen in November 2026. Excludes 600 demonstrations. 724 clean, 106 imperfect and 2,288 failed trials remain. Resets and stop times were manual. Recorded duration is not production cycle time.");
+ para("每项按策略家族合并，包含重复试验和早期版本，未挑最好一次。14 个任务与策略组合含多个权重仓库，其他组合也可能重复试验。不能拿来比较单一检查点、评估安全或直接下采购决定。","The demo pools sessions and checkpoints by family within each task. Fourteen cells have multiple checkpoint repository IDs. Others can also include repeated sessions. Do not use it for checkpoint claims, safety or purchase approval.");
+ const refs=node("p");for(const [txt,link] of [["Paper ↗","https://arxiv.org/abs/2611.03168"],["SO-101 ↗","https://huggingface.co/datasets/armnet/armnetbench_v01_lerobot_so101/tree/1db69c82b589c7172ee31a6b8f7ef58d1fc2c663"],["Bimanual ↗","https://huggingface.co/datasets/armnet/armnetbench_v01_lerobot_bimanual_so101/tree/c4841758bd3fd8a7144105930c16c9aa2b4e6920"],["Apache 2.0 ↗","https://www.apache.org/licenses/LICENSE-2.0"]]){
+  const a=node("a",txt);a.href=link;a.target="_blank";a.rel="noreferrer";refs.append(a,"   ");
+ }m.append(refs);
+ initFields(false);controls();draw();
+}
+function draw(){
+ const cfg=settings(),costBad=Object.values(cfg).some(Number.isNaN);
+ if(costBad)for(const k of fields)cfg[k[0]]=0;
+ let v;
+ try{v=SM.evaluate(data,weights,cfg)}catch{
+  result=null;$("pairbox").hidden=true;set("sum",lang("至少保留一次尝试，输入 0 至 99,999 的整数。","Enter whole counts from 0 to 99,999. Keep at least one attempt."));
+  set("heroTag",lang("等待数量","Waiting for counts"));set("winner","—");set("note",$("sum").textContent);
+  for(const i of ["winRate","impact","barTitle","bars","grid","detail","costs","costSummary","benchNote","costNote"])set(i,"");
+  $("dump").disabled=true;return;
+ }
+ result=v;$("dump").disabled=costBad;
+ const isGroup=v.top.length>1,lead=v.comparison[0],nTasks=ids().filter(t=>weights[t]>0).length;
+ const sole=nTasks===1;
+ set("sum",lang("合计 "+num(v.N,0)+" 次尝试，涉及 "+nTasks+" 项任务。",num(v.N,0)+" attempts over "+nTasks+(sole?" task.":" tasks.")));
+ set("heroTag",lang("本班次 · "+(cfg.partial?"宽松":"严格")+"验收 · 样本最高","HIGHEST OBSERVED   /   "+(cfg.partial?"WITH IMPERFECT":"CLEAN ONLY")));
+ set("winner",isGroup?lang(v.top.length+" 种策略并列",v.top.length+" policies tied"):lead.policy);
+ set("winRate",pct(v.best));
+ let text=lang("按这组比例重算，每 100 次约有 "+num(100*v.best)+" 次达标，另有 "+num(100*(1-v.best))+" 次需要处理。","Per 100 attempts at this mix, about "+num(100*v.best)+" meet the bar and "+num(100*(1-v.best))+" need follow-up.");
+ if(isGroup)text=v.best===0?lang("样本中没有一次达标。先复查任务和夹具，暂时无法从成绩挑出候选。","No accepted attempts in this sample. Revisit the setup before choosing a candidate."):v.top.map(v=>v.policy).join(" · ");
+ else if(sole){
+  const t=ids().find(t=>weights[t]>0),cell=r=>r.entries.find(a=>a.task===t);
+  const vs=data===sample&&lead.policy!=="π0.5"?v.comparison.find(a=>a.policy==="π0.5"):v.comparison[1];
+  text=tname(t)+" · "+lead.policy+" "+cell(lead).accepted+"/"+cell(lead).n+"  vs  "+vs.policy+" "+cell(vs).accepted+"/"+cell(vs).n+lang("。换场景需复测。",". Retest before transferring.");
+ }
+ set("note",text);
+ set("barTitle",lang("按达标率重排","Rank by acceptance"));
+ $("bars").replaceChildren();
+ for(const row of v.comparison){
+  const b=button("",()=>{activePolicy=row.policy;if(!weights[activeTask])activeTask=ids().find(k=>weights[k]);showCell();$("detail").scrollIntoView({block:"nearest"})},"score"+(v.top.includes(row)?" best":"")+(activePolicy===row.policy?" selected":""));
+  const track=node("span","","track"),fill=node("i");fill.style.width=(row.p*100)+"%";track.append(fill);
+  b.append(node("span",row.policy,"name"),track,node("b",pct(row.p)));$("bars").append(b);
+ }
+ const gap=Math.max(0,100*(v.ideal-v.best));
+ if(!sole)set("impact",lang("按事后各任务最高分拼起来为 "+pct(v.ideal)+"，比单一策略家族高 "+num(gap)+" 个百分点。这个差距含挑选偏差，实际换模型还要付切换成本。","Picking each task’s best observed score gives "+pct(v.ideal)+", a "+num(gap)+" point gap. This uses hindsight and omits switching costs."));
+ else set("impact",lang("重复拖动数量不会增加实测样本量。下表显示真实分母，切换任务可看到排序变化。","Changing workload does not create new evidence. Select a cell below for the actual sample size."));
+ set("benchNote",data===sample?lang("示例为按任务单独训练的策略家族，合并了不同试验批次和版本。只用于确定复测顺序。","Families trained by task, pooling sessions and versions. Shortlist for retesting only."):lang("自有数据。确保观察标准、地区、工序和停止条件可比。","Your own data. Check that tasks, environments and stop criteria are comparable."));
+ matrix(v);money(v,cfg,costBad);showPair(true);
+}
+function matrix(v){
+ const table=node("table"),head=node("tr");head.append(node("th",lang("任务 / 次数","Task / mix")));
+ table.setAttribute("aria-label",lang("逐任务达标率","Task acceptance rates"));
+ for(const row of v.comparison)head.append(node("th",row.policy));
+ table.append(head);
+ for(const [i,t] of ids().entries()){
+  const tr=node("tr"),tag=node("th",tname(t)+" · "+weights[t]);tag.scope="row";tr.append(tag);
+  for(const [j,r] of v.comparison.entries()){
+   const c=r.entries[i].task===t?r.entries[i]:r.entries.find(y=>y.task===t);
+   const isTop=v.leaders[t].some(a=>a.policy===r.policy)&&c.p>0;
+   const td=node("td","","hot");td.id="c-"+i+"-"+j;
+   td.style.background="hsl(203 64% "+(96-66*c.p)+"%)";td.style.color=c.p>=.65?"#fff":"#0a2836";
+   const b=button((isTop?"◆ ":"")+pct(c.p),()=>{activeTask=t;activePolicy=c.policy;showCell()},"");
+   b.setAttribute("aria-label",tname(t)+" "+c.policy+" "+c.accepted+"/"+c.n);b.title=c.accepted+" / "+c.n;
+   td.append(b);tr.append(td);
+  }
+  table.append(tr);
+ }
+ const scroll=$("grid"),left=scroll.scrollLeft;scroll.replaceChildren(table);scroll.scrollLeft=left;showCell();
+}
+function showCell(){
+ const list=result.comparison;const j=list.findIndex(r=>r.policy===activePolicy),i=ids().indexOf(activeTask);
+ document.querySelectorAll(".chosen").forEach(td=>td.classList.remove("chosen"));
+ $("c-"+i+"-"+j).classList.add("chosen");
+ document.querySelectorAll(".score").forEach((el,k)=>el.classList.toggle("selected",k===j));
+ const c=list[j].entries.find(x=>x.task===activeTask);
+ const cap=node("div");cap.append(node("b",tname(c.task)+" / "+c.policy));
+ const stats=lang("达标 "+c.clean+" · 质量欠佳 "+c.partial+" · 失败 "+c.failed+" · 每次平均记录 "+num(c.t)+" 秒",c.clean+" clean · "+c.partial+" imperfect · "+c.failed+" failed · "+num(c.t)+" s recorded per attempt");
+ cap.append(node("p",stats));
+ if(c.variants>1)cap.append(node("p",lang("本格包含 "+c.variants+" 个权重仓库。","This cell pools "+c.variants+" checkpoint repositories."),"risk"));
+ const interval=node("div");interval.append(node("div",c.accepted+"/"+c.n+" · "+pct(c.p),"mono"),node("p","95%  "+c.range.map(pct).join(" – ")));
+ $("detail").replaceChildren(cap,interval);
+}
+function money(v,c,invalid){
+ const box=$("costs");box.replaceChildren();
+ if(invalid){set("costSummary",lang("请把五项参数填为 0 至 1,000,000 的非负数。","Enter all five values between 0 and 1,000,000."));set("costNote","");return}
+ const sorted=[...v.comparison].sort((a,b)=>a.cost-b.cost);
+ const low=sorted[0];
+ set("costSummary",lang("纯人工费用 "+num(low.base,2)+"。假设成立时，试用成本最低的是 "+low.policy+"，"+(low.save>=0?"比人工少 ":"比人工多 ")+num(Math.abs(low.save),2)+"。","Manual cost "+num(low.base,2)+". Lowest modeled cost with "+low.policy+", "+num(Math.abs(low.save),2)+(low.save>=0?" below":" above")+" manual."));
+ const table=node("table"),h=node("tr");
+ const cols=en?["Policy","Rescues","Occupied h","Backup labor","Equipment","Combined","Max hourly rate"]:["策略","接管次数","占用小时","补救人工","设备费","合计","打平时设备时价"];
+ for(const title of cols)h.append(node("th",title));table.append(h);
+ for(const a of sorted){
+  const tr=node("tr");
+  const line=[a.policy,num(a.miss),num(a.sec/3600,3),num(a.backup,2),num(a.rent,2),num(a.cost,2),a.ceiling<0?lang("免费也亏","Below zero"):num(a.ceiling,2)];
+  line.forEach((x,i)=>tr.append(node("td",x,i===5?"num":"")));table.append(tr);
+ }
+ box.append(table);
+ const note=lang("假设每次尝试都占用设备，含复位和人工接管。打平时设备时价 =（纯人工总成本 − 补救人工成本）÷ 设备占用小时。用记录帧数 ÷ 20 估算公开样本时长，成功时截断，失败由操作者叫停，较早放弃可能会显得更便宜。","The machine stays occupied through resets and rescue. Break-even machine rate = (all-manual cost − rescue labor) / occupied hours. Public duration uses recorded frames / 20. Truncation on completion and manual stops mean giving up early can appear cheaper.");
+ const limits=lang("假设设备费已含算力、机器及常规运转，复位不占人工，每次接手必能完成。待机、集成、人员值守、报废、工序容量和停线损失未另计。有常驻人员时会高估节省额。","The machine rate includes compute, equipment and operations. Resets need no labor. A human can always recover. Idle time, integration, oversight, scrap, capacity and line stops are excluded. Continuous staffing overstates modeled savings.");
+ $("costNote").replaceChildren(node("p",note),node("p",limits));
+}
+function save(name,body,type="text/plain;charset=utf-8"){
+ const link=node("a");link.href=URL.createObjectURL(new Blob([body],{type}));link.download=name;
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),4000);
+}
+function report(){
+ if(!result||$("dump").disabled)return;
+ const c=settings(),v=result;
+ const lines=["ShiftMix / 01",data===sample?"ArmnetBench v0.1 • 3,118 policy rollouts • pooled by family • https://arxiv.org/abs/2611.03168":lang("用户自有汇总","User supplied aggregates"),"",
+ lang("按任务加权 · ","Workload-weighted · ")+(c.partial?lang("接受质量欠佳","including imperfect finishes"):lang("严格达标","clean only"))];
+ for(const t of ids())if(weights[t])lines.push(tname(t)+"  ×  "+weights[t]);
+ lines.push("",lang("成本参数（同一币种）","Cost assumptions (same currency)"));
+ for(const [id,z,e] of fields)lines.push(lang(z,e)+"  "+c[id]);
+ lines.push(lang("人工基准 ","Manual total ")+num(v.comparison[0].base,2),"",lang("策略 | 加权达标率 | 预期接管次数 | 假设费用合计","Policy | weighted acceptance | expected rescues | modeled variable cost"));
+ for(const r of v.comparison)lines.push([r.policy,pct(r.p),num(r.miss),num(r.cost,2)].join(" | "));
+ lines.push("",lang("本次选中任务原始计数","Observed counts for active tasks"),lang("任务 | 策略 | 达标 | 质量欠佳 | 失败 | 总秒数","Task | policy | clean | imperfect | failed | total seconds"));
+ for(const r of data.rows)if(weights[r.task])lines.push([tname(r.task),r.policy,r.clean,r.partial,r.failed,r.total_seconds].join(" | "));
+ lines.push("",$("benchNote").textContent,$("warning").textContent,...[...$("costNote").children].map(p=>p.textContent));
+ save("shiftmix-report.txt",lines.join("\n")+"\n");
+}
+$("enter").onclick=()=>{set("msg","");$("file").value="";$("modal").showModal()};
+$("close").onclick=()=>$("modal").close();
+$("file").onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  if(f.size>350000)throw Error("size");
+  const d=SM.parse(new TextDecoder("utf-8",{fatal:true}).decode(await f.arrayBuffer()));
+  if(!$("modal").open||e.target.files[0]!==f)return;
+  data=d;activePolicy=data.rows[0].policy;activeTask=data.rows[0].task;
+  $("partial").checked=false;$("modal").close();
+  weights=Object.fromEntries(ids().map(t=>[t,10]));preset="all";paint();
+ }catch(err){
+  const explain={size:lang("文件过大","File too large"),header:lang("首行必须与示例完全一致","Match sample header exactly"),grid:lang("至少两种策略，每种策略必须覆盖同样的任务，不能用缺行代表零分。","Use at least two policies with identical task coverage. Missing cells cannot count as zero.")};
+  set("msg",explain[err.message]||(err.message.startsWith("row ")?lang("请检查第 "+err.message.slice(4)+" 行，不能重复，次数和时长都需有效。","Check "+err.message+" for duplicates, numbers and duration."):lang("文件内容无法读取","Could not read this file.")));e.target.value="";
+ }
+};
+$("lang").onclick=()=>{en=!en;paint()};
+$("partial").onchange=()=>draw();
+$("resetCost").onclick=()=>{initFields(true);draw()};
+$("equal").onclick=()=>applyPreset("all");
+$("example2").onclick=$("example").onclick=()=>save("shiftmix-sample.csv",SM.csv(sample),"text/csv;charset=utf-8");
+$("dump").onclick=report;$("print").onclick=()=>window.print();
+function restore(){
+ data=sample;activeTask="door";activePolicy="Diffusion Policy";$("partial").checked=false;
+ weights=Object.fromEntries(ids().map(t=>[t,10]));preset="all";initFields(true);paint();
+}
+$("restore").onclick=restore;
+function showPair(optimize=false){
+ if(!result)return;
+ $("pairbox").hidden=false;
+ const rows=result.comparison;
+ let best=SM.bestPair(rows,weights);
+ if(optimize){
+  for(const key of ["left","right"]){
+   const pick=$(key);pick.replaceChildren();
+   for(const row of rows)pick.append(node("option",row.policy));
+   pick.value=key==="left"?best.first:best.second;
+  }
+ }
+ const pair=SM.selectPair(rows,weights,$("left").value,$("right").value);
+ set("pairjobs","");set("combo","—");
+ if(!pair){set("pairtag",lang("请选择两个不同的候选项。","Select two different options."));return}
+ const gap=100*(pair.p-result.best),same=Math.abs(pair.p-best.p)<1e-10&&best.count>1;
+ set("combo",pct(pair.p));
+ const sign=gap>1e-9?"+":"";
+ set("pairtag",lang("逐项取两者样本较高值，和全表最高的单类策略相比，达标率相差 "+sign+num(gap)+" 个百分点。"+(same?best.count+" 组并列。":"")+"这里只生成复测名单，未扣切换成本。","Keeping the higher observed rate on each task gives "+sign+num(gap)+" points vs the top single family. "+(same?best.count+" pairs tied. ":"")+"Retest the shortlist. Switching costs are excluded."));
+ set("pairjobs",pair.groups.map((ts,i)=>ts.length?[pair.first,pair.second,lang("相同","Ties")][i]+" → "+ts.map(tname).join(lang("、",", ")):"").filter(Boolean).join("    /    "));
+ $("evidence").hidden=data!==sample;
+ if(data!==sample)return;
+ const inclusive=$("partial").checked,record=simulation[inclusive?"inclusive":"clean"];
+ set("splitNote",lang("固定用公开示例的 12 项均分，不随上方数量改变。每格随机留出一部分做选择，以剩余试验打分。每行重分 10,000 次。组合在每次选择阶段重新挑，两类都允许按任务单独训练。","Fixed demo, 12 tasks equally weighted regardless of the sliders. Split each cell into selection and scoring trials. Re-select options for every split. Average over 10,000 splits per row. Each family can have task-specific training."));
+ const table=node("table"),h=node("tr");
+ for(const txt of (en?["Per cell","Trials to choose","One family","Best pair","Per task","Pair − one (pp)"]:["每格先试","用于选择","只选一类","先选两类","逐任务选","两类 − 一类（百分点）"]))h.append(node("th",txt));
+ table.append(h);
+ for(const rec of record){
+  const r=rec.results,tr=node("tr");
+  for(const val of [rec.calibration_attempts_per_cell,rec.trials_for_selection,...[r.shared,r.pair,r.task].map(x=>num(x.held_pct,2)+"%"),num(r.pair.diff_pp,2)])tr.append(node("td",val,rec.calibration_attempts_per_cell===15?"num":""));
+  table.append(tr);
+ }
+ $("splitTable").replaceChildren(table);
+ set("splitWarn",lang("同一批试验反复拆分，并非上万次新实测。跨场次可能相关，方法选择也能产生偏差。这里的两类会随每次重分改变，与上方手选的两类不同。","These are repeated partitions of existing data. Sessions may be correlated. Comparing rules adds selection bias. The pairs are reselected within each split, independent of the two dropdowns."));
+}
+$("optPair").onclick=()=>showPair(true);$("left").onchange=$("right").onchange=()=>showPair(false);
+restore();
+
+</script></body></html>

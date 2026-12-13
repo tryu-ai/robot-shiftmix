@@ -1,0 +1,85 @@
+task,policy,clean,partial,failed,total_seconds
+ring,π0.5,14,0,16,664.9
+ring,π0,5,0,25,793.85
+ring,GR00T N1.7,18,0,12,483.85
+ring,Diffusion Policy,7,0,23,651.75
+ring,ACT,15,0,15,536.9
+ring,SmolVLA,17,0,28,985.9
+ring,MolmoAct 2,6,0,54,1286.55
+stack,π0.5,13,0,17,668.9
+stack,π0,10,0,20,665.05
+stack,GR00T N1.7,8,0,22,596.6
+stack,Diffusion Policy,0,0,30,677.55
+stack,ACT,0,0,30,673.7
+stack,SmolVLA,3,0,42,983.4
+stack,MolmoAct 2,3,0,57,1191.6
+insert,π0.5,16,3,11,641.9
+insert,π0,12,4,14,724.1
+insert,GR00T N1.7,5,10,15,514.05
+insert,Diffusion Policy,7,3,20,582.9
+insert,ACT,7,9,44,1546.1
+insert,SmolVLA,2,10,48,1531.95
+insert,MolmoAct 2,5,4,51,1466.55
+remove,π0.5,4,2,24,954.15
+remove,π0,3,1,26,903.45
+remove,GR00T N1.7,9,2,19,502.65
+remove,Diffusion Policy,19,0,11,696.5
+remove,ACT,8,0,22,814.1
+remove,SmolVLA,1,1,28,1063.6
+remove,MolmoAct 2,6,3,51,1585.9
+shelf,π0.5,21,0,9,417.25
+shelf,π0,22,0,7,402.15
+shelf,GR00T N1.7,13,0,17,410.75
+shelf,Diffusion Policy,5,0,25,594.05
+shelf,ACT,0,0,60,1450.3
+shelf,SmolVLA,4,0,56,1309.85
+shelf,MolmoAct 2,14,0,46,1088.7
+basket,π0.5,20,0,10,425.0
+basket,π0,21,0,9,368.6
+basket,GR00T N1.7,20,0,10,345.2
+basket,Diffusion Policy,13,0,17,489.1
+basket,ACT,19,0,11,631.0
+basket,SmolVLA,7,0,23,582.95
+basket,MolmoAct 2,20,0,40,1054.85
+clip,π0.5,0,0,30,1441.0
+clip,π0,0,0,30,1604.1
+clip,GR00T N1.7,0,0,30,1225.35
+clip,Diffusion Policy,0,0,30,1352.05
+clip,ACT,0,0,60,2781.05
+clip,SmolVLA,0,0,30,1297.85
+clip,MolmoAct 2,0,0,60,1728.65
+unclip,π0.5,21,0,9,466.15
+unclip,π0,14,0,16,584.6
+unclip,GR00T N1.7,10,0,20,527.55
+unclip,Diffusion Policy,2,0,28,989.15
+unclip,ACT,18,0,12,438.65
+unclip,SmolVLA,11,0,19,890.7
+unclip,MolmoAct 2,17,0,43,1072.3
+door,π0.5,7,0,23,1177.65
+door,π0,2,0,28,661.5
+door,GR00T N1.7,4,0,26,495.7
+door,Diffusion Policy,22,0,8,407.8
+door,ACT,0,0,30,694.05
+door,SmolVLA,9,0,21,660.95
+door,MolmoAct 2,10,0,50,939.35
+transfer,π0.5,25,0,4,705.6
+transfer,π0,14,0,16,1089.95
+transfer,GR00T N1.7,14,0,16,767.15
+transfer,Diffusion Policy,4,0,26,973.55
+transfer,ACT,0,0,30,1185.65
+transfer,SmolVLA,2,0,28,1199.95
+transfer,MolmoAct 2,4,0,56,1869.0
+fold,π0.5,21,8,1,850.75
+fold,π0,15,9,6,997.85
+fold,GR00T N1.7,4,1,25,1163.9
+fold,Diffusion Policy,15,2,13,1157.95
+fold,ACT,3,5,52,2962.55
+fold,SmolVLA,5,7,48,2502.65
+fold,MolmoAct 2,6,7,47,1985.5
+candle,π0.5,9,1,20,1037.55
+candle,π0,8,5,17,973.95
+candle,GR00T N1.7,1,0,29,977.95
+candle,Diffusion Policy,2,6,22,1120.85
+candle,ACT,0,0,30,1015.4
+candle,SmolVLA,2,2,26,952.65
+candle,MolmoAct 2,1,1,58,2051.65

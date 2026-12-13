@@ -1,0 +1,810 @@
+{
+  "tasks": {
+    "ring": [
+      "套环",
+      "Ring on peg"
+    ],
+    "stack": [
+      "叠积木",
+      "Stack blocks"
+    ],
+    "insert": [
+      "工具归位",
+      "Insert tool"
+    ],
+    "remove": [
+      "取出工具",
+      "Remove tool"
+    ],
+    "shelf": [
+      "眼药水上架",
+      "Bottle to shelf"
+    ],
+    "basket": [
+      "眼药水入篮",
+      "Bottle to basket"
+    ],
+    "clip": [
+      "线缆入夹",
+      "Clip cable"
+    ],
+    "unclip": [
+      "线缆出夹",
+      "Unclip cable"
+    ],
+    "door": [
+      "开粉色灯门",
+      "Open lamp door"
+    ],
+    "transfer": [
+      "双臂传递方块",
+      "Pass cube"
+    ],
+    "fold": [
+      "叠茶巾",
+      "Fold towel"
+    ],
+    "candle": [
+      "放蜡烛并关门",
+      "Place candle"
+    ]
+  },
+  "rows": [
+    {
+      "task": "ring",
+      "policy": "π0.5",
+      "clean": 14,
+      "partial": 0,
+      "failed": 16,
+      "total_seconds": 664.9,
+      "variants": 1
+    },
+    {
+      "task": "ring",
+      "policy": "π0",
+      "clean": 5,
+      "partial": 0,
+      "failed": 25,
+      "total_seconds": 793.85,
+      "variants": 1
+    },
+    {
+      "task": "ring",
+      "policy": "GR00T N1.7",
+      "clean": 18,
+      "partial": 0,
+      "failed": 12,
+      "total_seconds": 483.85,
+      "variants": 1
+    },
+    {
+      "task": "ring",
+      "policy": "Diffusion Policy",
+      "clean": 7,
+      "partial": 0,
+      "failed": 23,
+      "total_seconds": 651.75,
+      "variants": 1
+    },
+    {
+      "task": "ring",
+      "policy": "ACT",
+      "clean": 15,
+      "partial": 0,
+      "failed": 15,
+      "total_seconds": 536.9,
+      "variants": 1
+    },
+    {
+      "task": "ring",
+      "policy": "SmolVLA",
+      "clean": 17,
+      "partial": 0,
+      "failed": 28,
+      "total_seconds": 985.9,
+      "variants": 1
+    },
+    {
+      "task": "ring",
+      "policy": "MolmoAct 2",
+      "clean": 6,
+      "partial": 0,
+      "failed": 54,
+      "total_seconds": 1286.55,
+      "variants": 2
+    },
+    {
+      "task": "stack",
+      "policy": "π0.5",
+      "clean": 13,
+      "partial": 0,
+      "failed": 17,
+      "total_seconds": 668.9,
+      "variants": 1
+    },
+    {
+      "task": "stack",
+      "policy": "π0",
+      "clean": 10,
+      "partial": 0,
+      "failed": 20,
+      "total_seconds": 665.05,
+      "variants": 1
+    },
+    {
+      "task": "stack",
+      "policy": "GR00T N1.7",
+      "clean": 8,
+      "partial": 0,
+      "failed": 22,
+      "total_seconds": 596.6,
+      "variants": 1
+    },
+    {
+      "task": "stack",
+      "policy": "Diffusion Policy",
+      "clean": 0,
+      "partial": 0,
+      "failed": 30,
+      "total_seconds": 677.55,
+      "variants": 1
+    },
+    {
+      "task": "stack",
+      "policy": "ACT",
+      "clean": 0,
+      "partial": 0,
+      "failed": 30,
+      "total_seconds": 673.7,
+      "variants": 1
+    },
+    {
+      "task": "stack",
+      "policy": "SmolVLA",
+      "clean": 3,
+      "partial": 0,
+      "failed": 42,
+      "total_seconds": 983.4,
+      "variants": 1
+    },
+    {
+      "task": "stack",
+      "policy": "MolmoAct 2",
+      "clean": 3,
+      "partial": 0,
+      "failed": 57,
+      "total_seconds": 1191.6,
+      "variants": 2
+    },
+    {
+      "task": "insert",
+      "policy": "π0.5",
+      "clean": 16,
+      "partial": 3,
+      "failed": 11,
+      "total_seconds": 641.9,
+      "variants": 1
+    },
+    {
+      "task": "insert",
+      "policy": "π0",
+      "clean": 12,
+      "partial": 4,
+      "failed": 14,
+      "total_seconds": 724.1,
+      "variants": 1
+    },
+    {
+      "task": "insert",
+      "policy": "GR00T N1.7",
+      "clean": 5,
+      "partial": 10,
+      "failed": 15,
+      "total_seconds": 514.05,
+      "variants": 1
+    },
+    {
+      "task": "insert",
+      "policy": "Diffusion Policy",
+      "clean": 7,
+      "partial": 3,
+      "failed": 20,
+      "total_seconds": 582.9,
+      "variants": 1
+    },
+    {
+      "task": "insert",
+      "policy": "ACT",
+      "clean": 7,
+      "partial": 9,
+      "failed": 44,
+      "total_seconds": 1546.1,
+      "variants": 2
+    },
+    {
+      "task": "insert",
+      "policy": "SmolVLA",
+      "clean": 2,
+      "partial": 10,
+      "failed": 48,
+      "total_seconds": 1531.95,
+      "variants": 1
+    },
+    {
+      "task": "insert",
+      "policy": "MolmoAct 2",
+      "clean": 5,
+      "partial": 4,
+      "failed": 51,
+      "total_seconds": 1466.55,
+      "variants": 2
+    },
+    {
+      "task": "remove",
+      "policy": "π0.5",
+      "clean": 4,
+      "partial": 2,
+      "failed": 24,
+      "total_seconds": 954.15,
+      "variants": 1
+    },
+    {
+      "task": "remove",
+      "policy": "π0",
+      "clean": 3,
+      "partial": 1,
+      "failed": 26,
+      "total_seconds": 903.45,
+      "variants": 1
+    },
+    {
+      "task": "remove",
+      "policy": "GR00T N1.7",
+      "clean": 9,
+      "partial": 2,
+      "failed": 19,
+      "total_seconds": 502.65,
+      "variants": 1
+    },
+    {
+      "task": "remove",
+      "policy": "Diffusion Policy",
+      "clean": 19,
+      "partial": 0,
+      "failed": 11,
+      "total_seconds": 696.5,
+      "variants": 1
+    },
+    {
+      "task": "remove",
+      "policy": "ACT",
+      "clean": 8,
+      "partial": 0,
+      "failed": 22,
+      "total_seconds": 814.1,
+      "variants": 1
+    },
+    {
+      "task": "remove",
+      "policy": "SmolVLA",
+      "clean": 1,
+      "partial": 1,
+      "failed": 28,
+      "total_seconds": 1063.6,
+      "variants": 1
+    },
+    {
+      "task": "remove",
+      "policy": "MolmoAct 2",
+      "clean": 6,
+      "partial": 3,
+      "failed": 51,
+      "total_seconds": 1585.9,
+      "variants": 2
+    },
+    {
+      "task": "shelf",
+      "policy": "π0.5",
+      "clean": 21,
+      "partial": 0,
+      "failed": 9,
+      "total_seconds": 417.25,
+      "variants": 1
+    },
+    {
+      "task": "shelf",
+      "policy": "π0",
+      "clean": 22,
+      "partial": 0,
+      "failed": 7,
+      "total_seconds": 402.15,
+      "variants": 1
+    },
+    {
+      "task": "shelf",
+      "policy": "GR00T N1.7",
+      "clean": 13,
+      "partial": 0,
+      "failed": 17,
+      "total_seconds": 410.75,
+      "variants": 1
+    },
+    {
+      "task": "shelf",
+      "policy": "Diffusion Policy",
+      "clean": 5,
+      "partial": 0,
+      "failed": 25,
+      "total_seconds": 594.05,
+      "variants": 1
+    },
+    {
+      "task": "shelf",
+      "policy": "ACT",
+      "clean": 0,
+      "partial": 0,
+      "failed": 60,
+      "total_seconds": 1450.3,
+      "variants": 2
+    },
+    {
+      "task": "shelf",
+      "policy": "SmolVLA",
+      "clean": 4,
+      "partial": 0,
+      "failed": 56,
+      "total_seconds": 1309.85,
+      "variants": 1
+    },
+    {
+      "task": "shelf",
+      "policy": "MolmoAct 2",
+      "clean": 14,
+      "partial": 0,
+      "failed": 46,
+      "total_seconds": 1088.7,
+      "variants": 2
+    },
+    {
+      "task": "basket",
+      "policy": "π0.5",
+      "clean": 20,
+      "partial": 0,
+      "failed": 10,
+      "total_seconds": 425.0,
+      "variants": 1
+    },
+    {
+      "task": "basket",
+      "policy": "π0",
+      "clean": 21,
+      "partial": 0,
+      "failed": 9,
+      "total_seconds": 368.6,
+      "variants": 1
+    },
+    {
+      "task": "basket",
+      "policy": "GR00T N1.7",
+      "clean": 20,
+      "partial": 0,
+      "failed": 10,
+      "total_seconds": 345.2,
+      "variants": 1
+    },
+    {
+      "task": "basket",
+      "policy": "Diffusion Policy",
+      "clean": 13,
+      "partial": 0,
+      "failed": 17,
+      "total_seconds": 489.1,
+      "variants": 1
+    },
+    {
+      "task": "basket",
+      "policy": "ACT",
+      "clean": 19,
+      "partial": 0,
+      "failed": 11,
+      "total_seconds": 631.0,
+      "variants": 1
+    },
+    {
+      "task": "basket",
+      "policy": "SmolVLA",
+      "clean": 7,
+      "partial": 0,
+      "failed": 23,
+      "total_seconds": 582.95,
+      "variants": 1
+    },
+    {
+      "task": "basket",
+      "policy": "MolmoAct 2",
+      "clean": 20,
+      "partial": 0,
+      "failed": 40,
+      "total_seconds": 1054.85,
+      "variants": 2
+    },
+    {
+      "task": "clip",
+      "policy": "π0.5",
+      "clean": 0,
+      "partial": 0,
+      "failed": 30,
+      "total_seconds": 1441.0,
+      "variants": 1
+    },
+    {
+      "task": "clip",
+      "policy": "π0",
+      "clean": 0,
+      "partial": 0,
+      "failed": 30,
+      "total_seconds": 1604.1,
+      "variants": 1
+    },
+    {
+      "task": "clip",
+      "policy": "GR00T N1.7",
+      "clean": 0,
+      "partial": 0,
+      "failed": 30,
+      "total_seconds": 1225.35,
+      "variants": 1
+    },
+    {
+      "task": "clip",
+      "policy": "Diffusion Policy",
+      "clean": 0,
+      "partial": 0,
+      "failed": 30,
+      "total_seconds": 1352.05,
+      "variants": 1
+    },
+    {
+      "task": "clip",
+      "policy": "ACT",
+      "clean": 0,
+      "partial": 0,
+      "failed": 60,
+      "total_seconds": 2781.05,
+      "variants": 1
+    },
+    {
+      "task": "clip",
+      "policy": "SmolVLA",
+      "clean": 0,
+      "partial": 0,
+      "failed": 30,
+      "total_seconds": 1297.85,
+      "variants": 1
+    },
+    {
+      "task": "clip",
+      "policy": "MolmoAct 2",
+      "clean": 0,
+      "partial": 0,
+      "failed": 60,
+      "total_seconds": 1728.65,
+      "variants": 2
+    },
+    {
+      "task": "unclip",
+      "policy": "π0.5",
+      "clean": 21,
+      "partial": 0,
+      "failed": 9,
+      "total_seconds": 466.15,
+      "variants": 1
+    },
+    {
+      "task": "unclip",
+      "policy": "π0",
+      "clean": 14,
+      "partial": 0,
+      "failed": 16,
+      "total_seconds": 584.6,
+      "variants": 1
+    },
+    {
+      "task": "unclip",
+      "policy": "GR00T N1.7",
+      "clean": 10,
+      "partial": 0,
+      "failed": 20,
+      "total_seconds": 527.55,
+      "variants": 1
+    },
+    {
+      "task": "unclip",
+      "policy": "Diffusion Policy",
+      "clean": 2,
+      "partial": 0,
+      "failed": 28,
+      "total_seconds": 989.15,
+      "variants": 1
+    },
+    {
+      "task": "unclip",
+      "policy": "ACT",
+      "clean": 18,
+      "partial": 0,
+      "failed": 12,
+      "total_seconds": 438.65,
+      "variants": 1
+    },
+    {
+      "task": "unclip",
+      "policy": "SmolVLA",
+      "clean": 11,
+      "partial": 0,
+      "failed": 19,
+      "total_seconds": 890.7,
+      "variants": 1
+    },
+    {
+      "task": "unclip",
+      "policy": "MolmoAct 2",
+      "clean": 17,
+      "partial": 0,
+      "failed": 43,
+      "total_seconds": 1072.3,
+      "variants": 2
+    },
+    {
+      "task": "door",
+      "policy": "π0.5",
+      "clean": 7,
+      "partial": 0,
+      "failed": 23,
+      "total_seconds": 1177.65,
+      "variants": 1
+    },
+    {
+      "task": "door",
+      "policy": "π0",
+      "clean": 2,
+      "partial": 0,
+      "failed": 28,
+      "total_seconds": 661.5,
+      "variants": 1
+    },
+    {
+      "task": "door",
+      "policy": "GR00T N1.7",
+      "clean": 4,
+      "partial": 0,
+      "failed": 26,
+      "total_seconds": 495.7,
+      "variants": 1
+    },
+    {
+      "task": "door",
+      "policy": "Diffusion Policy",
+      "clean": 22,
+      "partial": 0,
+      "failed": 8,
+      "total_seconds": 407.8,
+      "variants": 1
+    },
+    {
+      "task": "door",
+      "policy": "ACT",
+      "clean": 0,
+      "partial": 0,
+      "failed": 30,
+      "total_seconds": 694.05,
+      "variants": 1
+    },
+    {
+      "task": "door",
+      "policy": "SmolVLA",
+      "clean": 9,
+      "partial": 0,
+      "failed": 21,
+      "total_seconds": 660.95,
+      "variants": 1
+    },
+    {
+      "task": "door",
+      "policy": "MolmoAct 2",
+      "clean": 10,
+      "partial": 0,
+      "failed": 50,
+      "total_seconds": 939.35,
+      "variants": 2
+    },
+    {
+      "task": "transfer",
+      "policy": "π0.5",
+      "clean": 25,
+      "partial": 0,
+      "failed": 4,
+      "total_seconds": 705.6,
+      "variants": 1
+    },
+    {
+      "task": "transfer",
+      "policy": "π0",
+      "clean": 14,
+      "partial": 0,
+      "failed": 16,
+      "total_seconds": 1089.95,
+      "variants": 1
+    },
+    {
+      "task": "transfer",
+      "policy": "GR00T N1.7",
+      "clean": 14,
+      "partial": 0,
+      "failed": 16,
+      "total_seconds": 767.15,
+      "variants": 1
+    },
+    {
+      "task": "transfer",
+      "policy": "Diffusion Policy",
+      "clean": 4,
+      "partial": 0,
+      "failed": 26,
+      "total_seconds": 973.55,
+      "variants": 1
+    },
+    {
+      "task": "transfer",
+      "policy": "ACT",
+      "clean": 0,
+      "partial": 0,
+      "failed": 30,
+      "total_seconds": 1185.65,
+      "variants": 1
+    },
+    {
+      "task": "transfer",
+      "policy": "SmolVLA",
+      "clean": 2,
+      "partial": 0,
+      "failed": 28,
+      "total_seconds": 1199.95,
+      "variants": 1
+    },
+    {
+      "task": "transfer",
+      "policy": "MolmoAct 2",
+      "clean": 4,
+      "partial": 0,
+      "failed": 56,
+      "total_seconds": 1869.0,
+      "variants": 2
+    },
+    {
+      "task": "fold",
+      "policy": "π0.5",
+      "clean": 21,
+      "partial": 8,
+      "failed": 1,
+      "total_seconds": 850.75,
+      "variants": 1
+    },
+    {
+      "task": "fold",
+      "policy": "π0",
+      "clean": 15,
+      "partial": 9,
+      "failed": 6,
+      "total_seconds": 997.85,
+      "variants": 1
+    },
+    {
+      "task": "fold",
+      "policy": "GR00T N1.7",
+      "clean": 4,
+      "partial": 1,
+      "failed": 25,
+      "total_seconds": 1163.9,
+      "variants": 1
+    },
+    {
+      "task": "fold",
+      "policy": "Diffusion Policy",
+      "clean": 15,
+      "partial": 2,
+      "failed": 13,
+      "total_seconds": 1157.95,
+      "variants": 1
+    },
+    {
+      "task": "fold",
+      "policy": "ACT",
+      "clean": 3,
+      "partial": 5,
+      "failed": 52,
+      "total_seconds": 2962.55,
+      "variants": 1
+    },
+    {
+      "task": "fold",
+      "policy": "SmolVLA",
+      "clean": 5,
+      "partial": 7,
+      "failed": 48,
+      "total_seconds": 2502.65,
+      "variants": 1
+    },
+    {
+      "task": "fold",
+      "policy": "MolmoAct 2",
+      "clean": 6,
+      "partial": 7,
+      "failed": 47,
+      "total_seconds": 1985.5,
+      "variants": 2
+    },
+    {
+      "task": "candle",
+      "policy": "π0.5",
+      "clean": 9,
+      "partial": 1,
+      "failed": 20,
+      "total_seconds": 1037.55,
+      "variants": 1
+    },
+    {
+      "task": "candle",
+      "policy": "π0",
+      "clean": 8,
+      "partial": 5,
+      "failed": 17,
+      "total_seconds": 973.95,
+      "variants": 1
+    },
+    {
+      "task": "candle",
+      "policy": "GR00T N1.7",
+      "clean": 1,
+      "partial": 0,
+      "failed": 29,
+      "total_seconds": 977.95,
+      "variants": 1
+    },
+    {
+      "task": "candle",
+      "policy": "Diffusion Policy",
+      "clean": 2,
+      "partial": 6,
+      "failed": 22,
+      "total_seconds": 1120.85,
+      "variants": 1
+    },
+    {
+      "task": "candle",
+      "policy": "ACT",
+      "clean": 0,
+      "partial": 0,
+      "failed": 30,
+      "total_seconds": 1015.4,
+      "variants": 1
+    },
+    {
+      "task": "candle",
+      "policy": "SmolVLA",
+      "clean": 2,
+      "partial": 2,
+      "failed": 26,
+      "total_seconds": 952.65,
+      "variants": 1
+    },
+    {
+      "task": "candle",
+      "policy": "MolmoAct 2",
+      "clean": 1,
+      "partial": 1,
+      "failed": 58,
+      "total_seconds": 2051.65,
+      "variants": 2
+    }
+  ]
+}

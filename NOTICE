@@ -1,0 +1,13 @@
+ShiftMix
+Independent analysis and application, 2026. AI assistance used for development and analysis.
+Distributed under Apache License 2.0. No endorsement by any platform, institution, model or dataset creator.
+
+ArmnetBench v0.1 by Armnet. Praveen Selvaraj, Lorenzo Uttini, Ville Kuosmanen.
+https://arxiv.org/abs/2611.03168
+https://huggingface.co/datasets/armnet/armnetbench_v01_lerobot_so101/tree/1db69c82b589c7172ee31a6b8f7ef58d1fc2c663
+https://huggingface.co/datasets/armnet/armnetbench_v01_lerobot_bimanual_so101/tree/c4841758bd3fd8a7144105930c16c9aa2b4e6920
+Modified. Dropped demonstrations, grouped by family and task, shortened labels, converted frame totals to recorded seconds and computed summary statistics. No videos or raw logs included.
+
+WorldFailBench by ACERobotics. Zheng Zhang, Xiaoyang Tang, Shuaiqi Cheng, Jiakai Huang, Zhongbo Wu, Ziyi Zhang, Yuan Si, Zeyu Liu, Weibo Gao, Shunyu Liu, Shan You, Fei Wang, Xiaogang Wang, Dacheng Tao.
+https://huggingface.co/datasets/ACERobotics/WorldFailBench/tree/ea0776850e3b5322932e4f25c9dae67c300d1075
+Modified. Sampled the standard RoboTwin and LIBERO outcome splits to form aggregate comparisons. No images, videos, boundaries or episode records included.
