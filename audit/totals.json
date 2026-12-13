@@ -1,0 +1,100 @@
+{
+  "task_family_counts": {
+    "30": 61,
+    "29": 2,
+    "60": 19,
+    "45": 2
+  },
+  "strict": {
+    "pairs": 42,
+    "reversed": 0,
+    "10": {
+      "no / no": 21,
+      "yes / yes": 14,
+      "yes / no": 7
+    },
+    "pool_changes_10_relative": 1,
+    "pool_changes_10_points": 1,
+    "5": {
+      "no / no": 21,
+      "yes / yes": 18,
+      "yes / no": 3
+    },
+    "pool_changes_5_relative": 1,
+    "pool_changes_5_points": 1,
+    "disagreements": [
+      [
+        "GR00T N1.7",
+        "π0"
+      ],
+      [
+        "Diffusion Policy",
+        "π0"
+      ],
+      [
+        "Diffusion Policy",
+        "GR00T N1.7"
+      ],
+      [
+        "ACT",
+        "Diffusion Policy"
+      ],
+      [
+        "SmolVLA",
+        "ACT"
+      ],
+      [
+        "MolmoAct 2",
+        "ACT"
+      ],
+      [
+        "MolmoAct 2",
+        "SmolVLA"
+      ]
+    ]
+  },
+  "including_suboptimal": {
+    "pairs": 42,
+    "reversed": 0,
+    "10": {
+      "no / no": 21,
+      "yes / yes": 15,
+      "yes / no": 6
+    },
+    "pool_changes_10_relative": 1,
+    "pool_changes_10_points": 1,
+    "5": {
+      "no / no": 21,
+      "yes / yes": 18,
+      "yes / no": 3
+    },
+    "pool_changes_5_relative": 1,
+    "pool_changes_5_points": 1,
+    "disagreements": [
+      [
+        "GR00T N1.7",
+        "π0"
+      ],
+      [
+        "Diffusion Policy",
+        "GR00T N1.7"
+      ],
+      [
+        "ACT",
+        "Diffusion Policy"
+      ],
+      [
+        "SmolVLA",
+        "ACT"
+      ],
+      [
+        "MolmoAct 2",
+        "ACT"
+      ],
+      [
+        "MolmoAct 2",
+        "SmolVLA"
+      ]
+    ]
+  }
+}

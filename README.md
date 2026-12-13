@@ -4,6 +4,8 @@
 
 Choose tasks. Change their frequency. Inspect every denominator. Compare one policy family with a two-family shortlist and a human fallback scenario. The demo uses **3,118 real SO-101 policy attempts** from Armnet. No account, backend, analytics, device connection or model download.
 
+**[Did it improve by 10%?](https://tryu-ai.github.io/robot-shiftmix/audit/#en)** Seven of 42 directed comparisons clear a 10% relative requirement and miss a 10-point one. Compare both units, check task weights and flag unresolved counts in a local CSV. [All outcomes and methods](audit/README.md)
+
 [中文说明](README.zh.md) · [Open the single file](index.html) · [Sample CSV](data/armnet.csv) · [Methods and counterexample](METHOD.md)
 
 ![Equal task mix in ShiftMix](preview.png)

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Compare a relative lift with percentage points, check task weighting and flag missing outcomes. Local CSV or 3,118 public robot trials.">
+<meta property="og:title" content="Did it improve by 10%? · ShiftMix">
+<meta property="og:description" content="Same 3,118 robot attempts. Seven of 42 comparisons answer differently under a ten-point rule. Check your own anonymized table.">
+<link rel="icon" href="data:,">
+<title>Did it improve by 10%? · ShiftMix</title>
+<style>__CSS__</style>
+</head>
+<body><header><div class="wrap row"><a id="home" href="../index.html#en" class="word"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><rect width="32" height="32" fill="#124dcc" rx="8"/><path stroke="#9ef6d7" stroke-width="3.4" fill="none" d="M6 23h6l8-14h6M6 9h5l3 5m4 4 3 5h5"/></svg>ShiftMix</a><nav><a href="https://github.com/tryu-ai/robot-shiftmix/tree/main/audit" data-en="Method ↗" data-zh="方法 ↗"></a><button id="lang"></button></nav></div></header>
+<main class="wrap">
+<div class="head"><div class="eyebrow" data-zh="交报告之前　/　成功率复核" data-en="Before sign-off　/　Success rates"></div>
+<h1 id="title"></h1><p id="lead"></p></div>
+<div id="sources" role="group" aria-label="Data">
+<button id="real" data-en="3,118 trials" data-zh="3,118 次真机试验"></button><button id="clean" data-en="72% → 80%" data-zh="72% → 80%"></button><button id="unclear" data-en="2 outcomes missing" data-zh="缺 2 次结果"></button><button id="own" data-en="Local CSV" data-zh="本地 CSV"></button>
+</div>
+<section id="importer" hidden class="panel">
+<h2 data-en="Two versions. One row per task." data-zh="两版并排，每项任务一行"></h2>
+<p data-en="Only include authorized anonymous counts. Both arms must use the same task definition. Replace names with numeric task codes. Nothing is sent off the page." data-zh="只用有权使用的匿名统计，两组使用同一任务定义。以数字代号替换名称。数字只在本页内处理。"></p>
+<div class="buttons"><button id="pick" class="primary" data-en="Choose CSV" data-zh="选择 CSV"></button><input id="file" type="file" accept=".csv,text/csv" hidden>
+<button id="sample" data-en="Get example" data-zh="下载样例"></button><button id="forget" data-en="Clear" data-zh="清除"></button></div>
+<details><summary data-en="Format and denominator" data-zh="格式和分母"></summary>
+<code>task,weight,base_pass,base_fail,base_unknown,new_pass,new_fail,new_unknown</code>
+<p data-en="Each row needs a unique positive task code and a positive common weight. Each version needs a positive total of successes, failures and unresolved outcomes. Unknown means a trial in the denominator whose result is missing. Do not treat invalid trials, missing tasks or work that was never run as observed failures. Use the planned task count and minimum to flag gaps." data-zh="每行需有唯一正整数任务代号和共同正整数权重。两边成功、失败、未知的合计分别大于零。未知指纳入分母但结果待确认的尝试。无效、不曾进行或整个缺失的任务不能填成已观察的失败。用计划任务数和每项最低次数另查缺口。"></p>
+<p data-en="UTF-8, 1–300 tasks, 80 kB maximum. Eight nonnegative integer cells from 0 to 1,000,000. Use the exact header. No extra columns, quotes or names." data-zh="UTF-8，1 至 300 项，最大 80 kB。各列为 0 至 1,000,000 的整数。严格使用表头，不加引号、其他列或任务名称。"></p>
+</details><div id="status" role="status"></div></section>
+<div id="work">
+<section id="family" class="family">
+<label><span data-en="Baseline" data-zh="基线"></span><select id="base"></select></label>
+<button id="swap" data-en="Swap ⇄" data-zh="互换 ⇄"></button>
+<label><span data-en="Candidate" data-zh="比较对象"></span><select id="next"></select></label>
+<label><span data-en="Success" data-zh="成功条件"></span><select id="condition"><option value="0" data-en="Strict" data-zh="严格成功"></option><option value="1" data-en="Include suboptimal" data-zh="包含次优"></option></select></label>
+</section>
+<section class="hero">
+<div><span class="label" id="scheme"></span><div id="score"></div><p id="mix"></p></div>
+<div id="change"></div>
+</section>
+<div class="grid">
+<section class="panel controls">
+<div class="row"><h2 data-en="Set the rule" data-zh="复核条件"></h2><button id="reset" class="plain" data-en="Reset" data-zh="重置"></button></div>
+<label><span data-en="Aggregation" data-zh="汇总方式"></span>
+<select id="method">
+<option value="equal" data-en="Equal weight per task" data-zh="任务等权"></option>
+<option value="pooled" data-en="Pool each side’s trials" data-zh="各自汇总全部尝试"></option>
+<option value="weighted" id="custom" data-en="Use CSV weights" data-zh="按 CSV 共同权重"></option></select></label>
+<label><span data-en="Increase unit" data-zh="约定的提升单位"></span><select id="unit"><option value="review" data-en="Compare both" data-zh="两种都看"></option><option value="relative" data-en="Relative percent" data-zh="相对百分比"></option><option value="points" data-en="Percentage points" data-zh="百分点"></option></select></label>
+<div class="two">
+<label><span data-en="Min. increase" data-zh="最少提升"></span><input id="lift" inputmode="decimal" maxlength="6" value="10" autocomplete="off"></label>
+<label><span data-en="Min. final rate (%)" data-zh="新版本下限 (%)"></span><input id="floor" inputmode="decimal" maxlength="6" value="0" autocomplete="off"></label>
+<label><span data-en="Planned tasks" data-zh="计划任务数"></span><input id="expected" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+<label><span data-en="Min. per arm × task" data-zh="每版每项至少几次"></span><input id="minimum" inputmode="numeric" maxlength="7" value="1" autocomplete="off"></label>
+</div>
+<p class="fine" data-en="Limits are inclusive. Set the improvement and final rate between 0 and 100 with up to 2 decimals. Counts use positive integers. Confirm the rules before you compare." data-zh="门槛含等号。提升与下限输入 0 至 100，最多两位小数。数量填正整数。应在执行前确定规则。"></p>
+</section>
+<section class="panel verdict" aria-live="polite">
+<div class="eyebrow" id="stamp"></div><h2 id="decision"></h2><p id="why"></p>
+<div id="reports"></div><p id="pool"></p>
+<div class="buttons"><button id="save" class="primary" data-en="Export counts" data-zh="导出复核数字"></button><button id="print" data-en="Print summary" data-zh="打印摘要"></button></div>
+<p class="fine" id="warning"></p></section>
+</div>
+<div id="printRules"></div>
+<details class="panel detail"><summary id="rawLabel"></summary>
+<p class="fine" data-en="Each cell shows known successes / resolved outcomes, then the unresolved count. The calculation includes unresolved trials at their best and worst values. Under pooling, a side's trial count determines that side's weight." data-zh="每格显示成功次数 / 已知结果次数，另列未知次数。计算上下界时将未知记录全部纳入。各自汇总时，每边按自己的尝试数加权。"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Counts"><table><thead><tr><th data-en="Task" data-zh="任务"></th><th data-en="Baseline" data-zh="基线"></th><th data-en="Candidate" data-zh="比较对象"></th><th data-en="Weight" data-zh="权重"></th></tr></thead><tbody id="raw"></tbody></table></div></details>
+</div>
+<section id="explore" class="panel">
+<div class="eyebrow" data-en="All 42 directions · fixed check" data-zh="全部 42 个方向 · 固定口径"></div>
+<h2 id="nPairs"></h2><p id="whyPairs"></p><div id="options"></div>
+<p class="fine" data-en="Pick a pair to load the fixed example. A click resets to equal task weights, strict success, 10 for the increase and zero for the absolute floor. Opposite directions use the same data." data-zh="点任意一组载入固定例子。会重置为任务等权、严格成功、提升 10、绝对下限 0。正反方向共用数据。"></p>
+</section>
+<section class="notes">
+<div><h2 data-zh="先统一分母" data-en="Check the denominator"></h2><p data-zh="相对提升率 =（新 − 旧）÷ 旧。百分点变化 = 新旧比例之差乘 100。基线可以为零时不判断相对提升。阈值比较用精确分数，显示两位小数。样本量、任务分布和多次复测都会影响解释。" data-en="Relative lift is the change divided by the baseline. A percentage-point change is 100 times the difference in rates. If the baseline can be zero, relative lift is left undefined. Tests use exact fractions, displays show two decimals. Check sample counts and task mix before interpreting a difference."></p></div>
+<div><h2 data-zh="还有哪些没检查" data-en="What counts cannot verify"></h2><p data-zh="这里只查数字及完整性。版本、任务、顺序、前置条件、排除规则与证明材料仍需核实。没有置信度或因果推断，不能替代现场复核、正式验收或认证。" data-en="This is a numerical check. Independently verify identities, versions, ordering, conditions, exclusions and evidence. No statistical confidence, causal claim, certification or formal acceptance is implied."></p></div>
+</section>
+</main><footer><div class="wrap"><a href="https://arxiv.org/abs/2611.03168">ArmnetBench v0.1</a> · <a href="https://github.com/tryu-ai/robot-shiftmix/blob/main/NOTICE" data-en="Attribution and changes" data-zh="来源和改动"></a> · <span data-en="Independent · AI-assisted" data-zh="独立制作 · AI 辅助"></span></div></footer>
+<script>const FIXTURE=__FIXTURE__;
+__RULES__
+__APP__</script></body></html>

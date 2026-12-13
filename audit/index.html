@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Compare a relative lift with percentage points, check task weighting and flag missing outcomes. Local CSV or 3,118 public robot trials.">
+<meta property="og:title" content="Did it improve by 10%? · ShiftMix">
+<meta property="og:description" content="Same 3,118 robot attempts. Seven of 42 comparisons answer differently under a ten-point rule. Check your own anonymized table.">
+<link rel="icon" href="data:,">
+<title>Did it improve by 10%? · ShiftMix</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#132d37;--dim:#4b636c;--line:#d4dedb;--paper:#f4f5f0;--blue:#124dcc;--mint:#8af2cd;--warm:#fae776;--risk:#933914}
+[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wrap{width:92%;max-width:1120px;margin:auto}header{border-bottom:1px solid var(--line);padding:14px 0}a{color:var(--blue);text-underline-offset:4px}.word{display:inline-flex;gap:10px;align-items:center;font-weight:740;font-size:21px;letter-spacing:-.04em;text-decoration:none;color:var(--ink)}
+button,input,select{font:inherit;color:inherit;max-width:100%;min-width:0;border:1px solid #b9cacb;border-radius:9px;background:white;padding:9px 13px;min-height:42px;font-size:15px}button,select,summary{cursor:pointer}
+button{font-weight:630}button:not(:disabled):hover{background:#e3ecff;border-color:var(--blue);color:#003891}button:disabled{opacity:.45;cursor:default}.plain{background:none;border:none;color:var(--blue);font-size:14px;padding:5px}.primary,button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+input:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ec8543;outline-offset:3px}
+.row,.buttons,nav,#sources,#options{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.row{justify-content:space-between}nav{font-size:14px;gap:22px}.head{padding-top:36px}.eyebrow,.label{color:var(--blue);font-size:13px;letter-spacing:.07em;font-weight:710;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.2vw,56px);line-height:1.12;letter-spacing:-.04em;margin:10px 0 14px}h2{line-height:1.3;font-size:24px;letter-spacing:-.025em}p{color:var(--dim);text-wrap:pretty;margin-top:10px}#lead{max-width:900px;font-size:17px}
+#sources{padding:22px 0}#sources button{border-radius:30px;padding:9px 17px}
+.family{display:grid;grid-template-columns:1fr auto 1fr 35%;gap:14px;align-items:end;padding-bottom:20px}
+label{display:block;font-size:14px;font-weight:610}label>span{display:block;margin-bottom:6px}label>input,label>select{width:100%;font-weight:500;min-height:44px}.family button{min-height:44px;white-space:nowrap}
+.hero{background:#142f3a;border-radius:20px;display:grid;grid-template-columns:51% 1fr;gap:5%;color:#fff;padding:33px 36px;margin-bottom:18px;align-items:center}
+.hero p{color:#ccdae1;font-size:14px}.hero .label{color:var(--mint)}
+#score{font-size:clamp(32px,4.1vw,54px);line-height:1.14;font-weight:695;margin:13px 0 0;letter-spacing:-.047em}
+#score.range{font-size:clamp(26px,3.1vw,39px)}#change{display:grid;gap:12px;border-left:1px solid #335765;padding-left:28px}
+.figure{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.figure span{color:#e1edf3;font-size:15px}.figure b{font-weight:675;font-size:clamp(25px,3vw,38px);line-height:1.2;color:var(--warm);letter-spacing:-.025em;text-align:right}
+.figure b.compact{font-size:clamp(20px,2vw,28px)}.figure:last-child b{color:#a3eada}
+.grid{display:grid;grid-template-columns:minmax(0,37%) minmax(0,1fr);gap:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;min-width:0}
+.controls>label,.two{margin-top:13px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two label{display:flex;flex-direction:column;justify-content:space-between}.controls input{font-size:17px;font-weight:620}
+.fine{font-size:13px}.controls .fine{margin-top:18px}
+.buttons{margin-top:18px}.verdict h2,#explore h2{margin-top:8px;font-size:clamp(23px,2.4vw,31px)}
+#reports{display:grid;gap:10px;margin:18px 0 12px}
+.item{background:#f3f6f7;border-radius:12px;padding:13px 15px}.item b{font-size:16px}.item small{font-weight:700;font-size:13px;padding:3px 9px;border-radius:5px}.item p{font-size:14px;margin-top:5px}.met{background:#d6f5e6;color:#105432}.miss{background:#ffebdd;color:var(--risk)}.uncertain,.undefined{background:#fff3c6;color:#733d09}.hold{background:#e2eaf8;color:#214a85}
+#pool{font-size:14px;color:var(--ink)}#why{font-size:15px}#status{color:var(--risk);margin-top:12px;font-weight:620}#status.ok{color:var(--dim)}
+.detail,#explore{margin:18px 0 0}.detail summary{font-weight:670;font-size:17px}
+code{display:block;padding:12px;font-size:13px;background:#f0f4ed;margin-top:10px;overflow-wrap:anywhere}.scroll{overflow:auto;max-height:480px;margin-top:12px}
+table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:15px;text-align:right}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:#edf2f5;text-align:right}th:first-child,td:first-child{text-align:left}
+tr.low td{background:#fff5df}#options{margin-top:16px}#options button{font-size:14px}#importer{margin-bottom:18px}#importer details{margin-top:15px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:30px 0}.notes h2{font-size:19px}.notes p{font-size:14px}
+footer{padding:20px 0;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
+#printRules{display:none}
+@media(max-width:915px){.grid{grid-template-columns:1fr}.family{grid-template-columns:1fr auto 1fr}.family label:last-child{grid-column:1/-1}.controls .two{grid-template-columns:repeat(4,1fr)}#change{padding-left:18px}.hero{padding:27px 24px}.figure{flex-direction:column;gap:2px}.figure b{text-align:left}.panel{padding:22px}}
+@media(max-width:650px){.wrap{width:93%}body{font-size:15px}#lead{font-size:15px}.head{padding-top:23px}.hero{grid-template-columns:1fr;gap:18px;padding:22px;border-radius:17px}#change{padding:16px 0 0;border-top:1px solid #335765;border-left:none;gap:8px}.figure{flex-direction:row;gap:9px}.figure b{text-align:right}#score{font-size:clamp(29px,7.9vw,40px)}
+nav{gap:10px}#sources{gap:7px;padding:16px 0}#sources button{font-size:14px;padding:8px 12px}.family{gap:10px;grid-template-columns:1fr 1fr;align-items:end}.family label:first-child{grid-column:1/2}.family button{grid-area:2/1/3/2;padding:6px;font-size:14px}
+.family label:last-child{grid-column:2/3}.family label:last-child span{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}.family select{font-size:14px;padding:6px}.controls .two{grid-template-columns:1fr 1fr}
+.notes{grid-template-columns:1fr;gap:20px}.panel{padding:18px}.word{font-size:19px}.item{padding:13px}#reports{gap:9px}.row{gap:6px}.grid{gap:13px}.controls .fine{margin-top:14px}}
+@media(max-width:370px){.word{font-size:17px;gap:6px}.word svg{width:24px}nav{gap:8px;font-size:13px}button{font-size:14px;padding:8px 11px}.hero,.panel{padding:15px}.figure span{font-size:13px}#options button{font-size:13px}.two{gap:10px}}
+@media print{body{color:#111;background:#fff;font-size:12px}header,#importer,.family,.controls,.detail,#sources,#explore,.buttons,nav,#lead{display:none!important}#printRules{display:block;margin-top:14px}.hero,.grid,.notes{display:block}.hero,.panel{padding:12px 0;background:#fff;border:0;border-radius:0}.hero *,#change *{color:var(--ink)!important}#change{border:none;padding:5px 0}.figure b,.figure b.compact{font-size:18px}#score,h1,.verdict h2{font-size:23px}.head{padding:0}.hero,.notes{margin:0}.item{border:1px solid #ccc;padding:6px 10px}.notes h2{font-size:14px;margin-top:12px}.notes p,.fine,.hero p,#why{font-size:12px}.item small{border:1px solid #bbb}.wrap{width:100%}footer{font-size:11px;padding:10px 0}}
+
+.item .precision{font-weight:700;color:var(--risk);font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body><header><div class="wrap row"><a id="home" href="../index.html#en" class="word"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><rect width="32" height="32" fill="#124dcc" rx="8"/><path stroke="#9ef6d7" stroke-width="3.4" fill="none" d="M6 23h6l8-14h6M6 9h5l3 5m4 4 3 5h5"/></svg>ShiftMix</a><nav><a href="https://github.com/tryu-ai/robot-shiftmix/tree/main/audit" data-en="Method ↗" data-zh="方法 ↗"></a><button id="lang"></button></nav></div></header>
+<main class="wrap">
+<div class="head"><div class="eyebrow" data-zh="交报告之前　/　成功率复核" data-en="Before sign-off　/　Success rates"></div>
+<h1 id="title"></h1><p id="lead"></p></div>
+<div id="sources" role="group" aria-label="Data">
+<button id="real" data-en="3,118 trials" data-zh="3,118 次真机试验"></button><button id="clean" data-en="72% → 80%" data-zh="72% → 80%"></button><button id="unclear" data-en="2 outcomes missing" data-zh="缺 2 次结果"></button><button id="own" data-en="Local CSV" data-zh="本地 CSV"></button>
+</div>
+<section id="importer" hidden class="panel">
+<h2 data-en="Two versions. One row per task." data-zh="两版并排，每项任务一行"></h2>
+<p data-en="Only include authorized anonymous counts. Both arms must use the same task definition. Replace names with numeric task codes. Nothing is sent off the page." data-zh="只用有权使用的匿名统计，两组使用同一任务定义。以数字代号替换名称。数字只在本页内处理。"></p>
+<div class="buttons"><button id="pick" class="primary" data-en="Choose CSV" data-zh="选择 CSV"></button><input id="file" type="file" accept=".csv,text/csv" hidden>
+<button id="sample" data-en="Get example" data-zh="下载样例"></button><button id="forget" data-en="Clear" data-zh="清除"></button></div>
+<details><summary data-en="Format and denominator" data-zh="格式和分母"></summary>
+<code>task,weight,base_pass,base_fail,base_unknown,new_pass,new_fail,new_unknown</code>
+<p data-en="Each row needs a unique positive task code and a positive common weight. Each version needs a positive total of successes, failures and unresolved outcomes. Unknown means a trial in the denominator whose result is missing. Do not treat invalid trials, missing tasks or work that was never run as observed failures. Use the planned task count and minimum to flag gaps." data-zh="每行需有唯一正整数任务代号和共同正整数权重。两边成功、失败、未知的合计分别大于零。未知指纳入分母但结果待确认的尝试。无效、不曾进行或整个缺失的任务不能填成已观察的失败。用计划任务数和每项最低次数另查缺口。"></p>
+<p data-en="UTF-8, 1–300 tasks, 80 kB maximum. Eight nonnegative integer cells from 0 to 1,000,000. Use the exact header. No extra columns, quotes or names." data-zh="UTF-8，1 至 300 项，最大 80 kB。各列为 0 至 1,000,000 的整数。严格使用表头，不加引号、其他列或任务名称。"></p>
+</details><div id="status" role="status"></div></section>
+<div id="work">
+<section id="family" class="family">
+<label><span data-en="Baseline" data-zh="基线"></span><select id="base"></select></label>
+<button id="swap" data-en="Swap ⇄" data-zh="互换 ⇄"></button>
+<label><span data-en="Candidate" data-zh="比较对象"></span><select id="next"></select></label>
+<label><span data-en="Success" data-zh="成功条件"></span><select id="condition"><option value="0" data-en="Strict" data-zh="严格成功"></option><option value="1" data-en="Include suboptimal" data-zh="包含次优"></option></select></label>
+</section>
+<section class="hero">
+<div><span class="label" id="scheme"></span><div id="score"></div><p id="mix"></p></div>
+<div id="change"></div>
+</section>
+<div class="grid">
+<section class="panel controls">
+<div class="row"><h2 data-en="Set the rule" data-zh="复核条件"></h2><button id="reset" class="plain" data-en="Reset" data-zh="重置"></button></div>
+<label><span data-en="Aggregation" data-zh="汇总方式"></span>
+<select id="method">
+<option value="equal" data-en="Equal weight per task" data-zh="任务等权"></option>
+<option value="pooled" data-en="Pool each side’s trials" data-zh="各自汇总全部尝试"></option>
+<option value="weighted" id="custom" data-en="Use CSV weights" data-zh="按 CSV 共同权重"></option></select></label>
+<label><span data-en="Increase unit" data-zh="约定的提升单位"></span><select id="unit"><option value="review" data-en="Compare both" data-zh="两种都看"></option><option value="relative" data-en="Relative percent" data-zh="相对百分比"></option><option value="points" data-en="Percentage points" data-zh="百分点"></option></select></label>
+<div class="two">
+<label><span data-en="Min. increase" data-zh="最少提升"></span><input id="lift" inputmode="decimal" maxlength="6" value="10" autocomplete="off"></label>
+<label><span data-en="Min. final rate (%)" data-zh="新版本下限 (%)"></span><input id="floor" inputmode="decimal" maxlength="6" value="0" autocomplete="off"></label>
+<label><span data-en="Planned tasks" data-zh="计划任务数"></span><input id="expected" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+<label><span data-en="Min. per arm × task" data-zh="每版每项至少几次"></span><input id="minimum" inputmode="numeric" maxlength="7" value="1" autocomplete="off"></label>
+</div>
+<p class="fine" data-en="Limits are inclusive. Set the improvement and final rate between 0 and 100 with up to 2 decimals. Counts use positive integers. Confirm the rules before you compare." data-zh="门槛含等号。提升与下限输入 0 至 100，最多两位小数。数量填正整数。应在执行前确定规则。"></p>
+</section>
+<section class="panel verdict" aria-live="polite">
+<div class="eyebrow" id="stamp"></div><h2 id="decision"></h2><p id="why"></p>
+<div id="reports"></div><p id="pool"></p>
+<div class="buttons"><button id="save" class="primary" data-en="Export counts" data-zh="导出复核数字"></button><button id="print" data-en="Print summary" data-zh="打印摘要"></button></div>
+<p class="fine" id="warning"></p></section>
+</div>
+<div id="printRules"></div>
+<details class="panel detail"><summary id="rawLabel"></summary>
+<p class="fine" data-en="Each cell shows known successes / resolved outcomes, then the unresolved count. The calculation includes unresolved trials at their best and worst values. Under pooling, a side's trial count determines that side's weight." data-zh="每格显示成功次数 / 已知结果次数，另列未知次数。计算上下界时将未知记录全部纳入。各自汇总时，每边按自己的尝试数加权。"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Counts"><table><thead><tr><th data-en="Task" data-zh="任务"></th><th data-en="Baseline" data-zh="基线"></th><th data-en="Candidate" data-zh="比较对象"></th><th data-en="Weight" data-zh="权重"></th></tr></thead><tbody id="raw"></tbody></table></div></details>
+</div>
+<section id="explore" class="panel">
+<div class="eyebrow" data-en="All 42 directions · fixed check" data-zh="全部 42 个方向 · 固定口径"></div>
+<h2 id="nPairs"></h2><p id="whyPairs"></p><div id="options"></div>
+<p class="fine" data-en="Pick a pair to load the fixed example. A click resets to equal task weights, strict success, 10 for the increase and zero for the absolute floor. Opposite directions use the same data." data-zh="点任意一组载入固定例子。会重置为任务等权、严格成功、提升 10、绝对下限 0。正反方向共用数据。"></p>
+</section>
+<section class="notes">
+<div><h2 data-zh="先统一分母" data-en="Check the denominator"></h2><p data-zh="相对提升率 =（新 − 旧）÷ 旧。百分点变化 = 新旧比例之差乘 100。基线可以为零时不判断相对提升。阈值比较用精确分数，显示两位小数。样本量、任务分布和多次复测都会影响解释。" data-en="Relative lift is the change divided by the baseline. A percentage-point change is 100 times the difference in rates. If the baseline can be zero, relative lift is left undefined. Tests use exact fractions, displays show two decimals. Check sample counts and task mix before interpreting a difference."></p></div>
+<div><h2 data-zh="还有哪些没检查" data-en="What counts cannot verify"></h2><p data-zh="这里只查数字及完整性。版本、任务、顺序、前置条件、排除规则与证明材料仍需核实。没有置信度或因果推断，不能替代现场复核、正式验收或认证。" data-en="This is a numerical check. Independently verify identities, versions, ordering, conditions, exclusions and evidence. No statistical confidence, causal claim, certification or formal acceptance is implied."></p></div>
+</section>
+</main><footer><div class="wrap"><a href="https://arxiv.org/abs/2611.03168">ArmnetBench v0.1</a> · <a href="https://github.com/tryu-ai/robot-shiftmix/blob/main/NOTICE" data-en="Attribution and changes" data-zh="来源和改动"></a> · <span data-en="Independent · AI-assisted" data-zh="独立制作 · AI 辅助"></span></div></footer>
+<script>const FIXTURE={"counts":{"π0.5":{"ring":[14,0,16],"stack":[13,0,17],"insert":[16,3,11],"remove":[4,2,24],"shelf":[21,0,9],"basket":[20,0,10],"clip":[0,0,30],"unclip":[21,0,9],"door":[7,0,23],"transfer":[25,0,4],"fold":[21,8,1],"candle":[9,1,20]},"π0":{"ring":[5,0,25],"stack":[10,0,20],"insert":[12,4,14],"remove":[3,1,26],"shelf":[22,0,7],"basket":[21,0,9],"clip":[0,0,30],"unclip":[14,0,16],"door":[2,0,28],"transfer":[14,0,16],"fold":[15,9,6],"candle":[8,5,17]},"GR00T N1.7":{"ring":[18,0,12],"stack":[8,0,22],"insert":[5,10,15],"remove":[9,2,19],"shelf":[13,0,17],"basket":[20,0,10],"clip":[0,0,30],"unclip":[10,0,20],"door":[4,0,26],"transfer":[14,0,16],"fold":[4,1,25],"candle":[1,0,29]},"Diffusion Policy":{"ring":[7,0,23],"stack":[0,0,30],"insert":[7,3,20],"remove":[19,0,11],"shelf":[5,0,25],"basket":[13,0,17],"clip":[0,0,30],"unclip":[2,0,28],"door":[22,0,8],"transfer":[4,0,26],"fold":[15,2,13],"candle":[2,6,22]},"ACT":{"ring":[15,0,15],"stack":[0,0,30],"insert":[7,9,44],"remove":[8,0,22],"shelf":[0,0,60],"basket":[19,0,11],"clip":[0,0,60],"unclip":[18,0,12],"door":[0,0,30],"transfer":[0,0,30],"fold":[3,5,52],"candle":[0,0,30]},"SmolVLA":{"ring":[17,0,28],"stack":[3,0,42],"insert":[2,10,48],"remove":[1,1,28],"shelf":[4,0,56],"basket":[7,0,23],"clip":[0,0,30],"unclip":[11,0,19],"door":[9,0,21],"transfer":[2,0,28],"fold":[5,7,48],"candle":[2,2,26]},"MolmoAct 2":{"ring":[6,0,54],"stack":[3,0,57],"insert":[5,4,51],"remove":[6,3,51],"shelf":[14,0,46],"basket":[20,0,40],"clip":[0,0,60],"unclip":[17,0,43],"door":[10,0,50],"transfer":[4,0,56],"fold":[6,7,47],"candle":[1,1,58]}},"first":["GR00T N1.7","π0"]};
+'use strict';
+const Audit=(()=>{
+// A rate is [numerator,denominator]. All decisions are evaluated with integers.
+const F=(n,d=1)=>{let x=BigInt(n),y=BigInt(d);if(y<=0n)throw Error('bad denominator');
+ let a=x<0n?-x:x,b=y;while(b){[a,b]=[b,a%b]}return [x/a,y/a]};
+const add=([a,b],[c,d])=>F(a*d+b*c,b*d),diff=([a,b],[c,d])=>F(a*d-b*c,b*d);
+const mul=([a,b],[c,d])=>F(a*c,b*d),cmp=([a,b],[c,d])=>a*d>=b*c;
+const percent=(q,d=2)=>{if(q===null)return '—';let [a,b]=q;const k=10n**BigInt(d);
+ const z=((a<0n?-a:a)*200n*k+b)/(2n*b);return (a<0n&&z>0n?'−':'')+(z/k).toString()+(d?'.'+(z%k).toString().padStart(d,'0'):'')};
+const same=(q,r)=>q[0]===r[0]&&q[1]===r[1];
+const header='task,weight,base_pass,base_fail,base_unknown,new_pass,new_fail,new_unknown';
+const specimen=header+'\n1,1,36,14,0,40,10,0\n2,1,36,14,0,40,10,0\n';
+const incomplete=header+'\n1,1,36,14,0,40,10,0\n2,1,36,14,0,39,9,2\n';
+function parse(raw){
+ if(typeof raw!=='string'||raw.length>80000)return {error:'size'};
+ const s=raw.replace(/^\uFEFF/,'').replaceAll('\r\n','\n').replace(/\n$/,'').split('\n');
+ if(s.shift()!==header)return {error:'header'};
+ if(s.length<1||s.length>300)return {error:'size'};
+ const seen=new Set(),rows=[];
+ for(let i=0;i<s.length;i++){
+  const line=i+2,v=s[i].split(',');
+  if(v.length!==8||v.some(x=>!/^(?:0|[1-9]\d{0,5}|1000000)$/.test(x)))return {error:'fields',line};
+  const a=v.map(Number);
+  if(!a[0]||!a[1]||seen.has(a[0]))return {error:'id',line};
+  if(a[2]+a[3]+a[4]===0||a[5]+a[6]+a[7]===0)return {error:'missing',line};
+  seen.add(a[0]);rows.push(a);
+ }
+ return {rows}
+}
+function rates(rows,which){
+ if(!rows.length||!['weighted','equal','pooled'].includes(which))throw Error('empty table or invalid aggregation');
+ const side=index=>{
+  let w=0,lo=F(0),hi=F(0),valid=0,unknown=0;
+  for(const r of rows){
+   const seen=r[index]+r[index+1],u=r[index+2],n=seen+u;
+   if(!n||!r[1])throw Error('no denominator');
+   const weight=which==='pooled'?n:which==='equal'?1:r[1];
+   w+=weight;valid+=seen;unknown+=u;
+   lo=add(lo,F(r[index]*weight,n));hi=add(hi,F((r[index]+u)*weight,n));
+  }
+  return {lo:mul(lo,F(1,w)),hi:mul(hi,F(1,w)),valid,unknown}
+ };
+ return {a:side(2),b:side(5)};
+}
+function threshold(x){
+ if(typeof x!=='string'||!/^(?:0|[1-9]\d?|100)(?:\.\d\d?)?$/.test(x))return null;
+ const [whole,part='']=x.split('.'),v=Number(whole)*100+Number(part.padEnd(2,'0'));
+ return v>10000?null:F(v,10000);
+}
+function relative(b,a){return a[0]===0n?null:mul(diff(b,a),[a[1],a[0]])}
+function rule(rates,unit,increase,floor){
+ const {a,b}=rates;
+ if(!['relative','points'].includes(unit)||!increase||!floor)throw Error('Incomplete rule');
+ const rel=unit==='relative';
+ const required=a=>rel?mul(a,add(F(1),increase)):add(a,increase);
+ const needMin=required(a.lo),needMax=required(a.hi);
+ const lower=rel?relative(b.lo,a.hi):diff(b.lo,a.hi);
+ const upper=rel?relative(b.hi,a.lo):diff(b.hi,a.lo);
+ const worst=cmp(b.lo,needMax)&&cmp(b.lo,floor);
+ const best=cmp(b.hi,needMin)&&cmp(b.hi,floor);
+ const status=rel&&!a.lo[0]?'undefined':worst?'met':!best?'miss':'uncertain';
+ return {lower,upper,needMin,needMax,status}
+}
+function evaluate(rows,method,inc,floor,minimum,count){
+ const v=rates(rows,method);
+ const lacking=rows.filter(r=>r[2]+r[3]<minimum||r[5]+r[6]<minimum);
+ const unknown=v.a.unknown+v.b.unknown;
+ const coverage=count!==rows.length;
+ const hold=coverage||lacking.length>0||unknown>0;
+ const relative=rule(v,'relative',inc,floor),points=rule(v,'points',inc,floor);
+ return {v,relative,points,lacking,unknown,coverage,hold}
+}
+return {F,add,diff,mul,cmp,same,percent,parse,threshold,evaluate,rule,rates,relative,header,specimen,incomplete};
+})();
+if(typeof module!=='undefined')module.exports=Audit;
+
+'use strict';
+const $=k=>document.getElementById(k),put=(k,v)=>$(k).textContent=v;
+const C=Audit,policies=Object.keys(FIXTURE.counts),tasks=Object.keys(FIXTURE.counts[policies[0]]);
+const node=(tag,value='',cls='')=>{const e=document.createElement(tag);e.textContent=value;e.className=cls;return e};
+let zh=location.hash==='#zh'||location.hash!=='#en'&&navigator.language.startsWith('zh');
+let source='real',epoch=0,file=null,fault=null,latest=null;
+const say=(a,b)=>zh?b:a;
+const num=n=>n.toLocaleString('en-US');
+const states={met:['Meets both','两项均满足'],miss:['Below a limit','未达到门槛'],undefined:['Zero baseline','基线可能为零'],uncertain:['Depends on missing results','取决于缺测'],hold:['Hold','待补齐']};
+const info={
+ size:['Use 1–300 rows, up to 80 kB.','1 至 300 行，最多 80 kB。'],header:['Use the sample header.','表头请与样例一致。'],fields:['Eight integer fields per row. No names, signs or blanks.','每行 8 个非负整数，不含名称、符号或空值。'],
+ id:['Use unique positive task codes and positive weights.','任务代号不可重复，代号与权重必须大于零。'],
+ missing:['Each arm needs at least one recorded or unresolved trial.','每一边至少需要一次有记录或待确认的尝试。'],
+ read:['Check file encoding.','请使用 UTF-8。']
+};
+function label(code){return say(...states[code])}
+function range(a,b,unit='%',places=2){
+ if(!a||!b)return '—';
+ return C.percent(a,places)+(C.same(a,b)?'':('–'+C.percent(b,places)))+unit
+}
+function pick(k){return $(k).selectedOptions[0].textContent}
+function arm(task,p,partial){
+ const [ok,mid,fail]=FIXTURE.counts[p][task];
+ return [ok+(partial?mid:0),fail+(partial?0:mid),0]
+}
+function taskRows(a,b,partial=false){return tasks.map((task,i)=>[i+1,1,...arm(task,a,partial),...arm(task,b,partial)])}
+function getRows(){
+ if(source==='real')return taskRows($('base').value,$('next').value,$('condition').value==='1');
+ if(source==='own')return file;
+ return C.parse(source==='clean'?C.specimen:C.incomplete).rows
+}
+function resetCriteria(){
+ $('custom').disabled=source!=='own';$('method').value=source==='own'?'weighted':'equal';$('unit').value='review';
+ $('lift').value='10';$('floor').value=source==='clean'||source==='unclear'?'80':'0';
+ $('expected').value=source==='own'?'':String(getRows()?.length||'');
+ $('minimum').value=source==='clean'||source==='unclear'?'50':'1'
+}
+function choose(which,match){
+ source=which;epoch++;file=null;fault=null;$('file').value='';
+ if(which==='real'){
+  const [a,b]=match||FIXTURE.first;
+  $('base').value=a;$('next').value=b;$('condition').value='0'
+ }
+ resetCriteria();translate()
+}
+function translate(){
+ document.documentElement.lang=say('en','zh-Hans');document.title=say('Did it improve by 10%?','提升了 10% 吗？')+' · ShiftMix';
+ document.querySelectorAll('[data-zh]').forEach(n=>n.textContent=zh?n.dataset.zh:n.dataset.en);
+ $('home').href='../index.html'+say('#en','#zh');put('lang',say('中文','English'));
+ for(const n of $('sources').children)n.setAttribute('aria-pressed',String(n.id===source));
+ $('importer').hidden=source!=='own';$('family').hidden=$('explore').hidden=source!=='real';
+ put('title',say('Did it improve by 10%?','成功率，提升了 10% 吗？'));
+ put('lead',source==='real'?say('Same numbers, two different decisions. Compare seven policy families across 12 tasks from ArmnetBench, or bring your own counts.','同一批数字，换个单位就可能改变结论。用 ArmnetBench 的七个策略家族、十二项任务试算，或带入自己的统计。'):source==='own'?say('Set the planned task count independently. Check missing outcomes, the denominator and the unit before signing off.','独立填写计划任务数，再检查缺测、分母与提升单位。'):say('Fictional counts. Both tasks started at 72%. Try an 80% floor and a minimum of 50 known outcomes per side.','以下是虚构数字。两项任务的基线均为 72%。试试要求新版本至少 80%，每项每版至少 50 次已知结果。'));
+ put('nPairs',say('7 comparisons change their verdict','7 组比较会改判'));
+ put('whyPairs',say('Of 42 directions, 14 clear both 10% relative and 10 percentage points. 21 clear neither. These seven clear only the relative target. Two different units are valid for different questions. Set yours before running the tests.','42 个方向中，14 组同时满足相对提升 10% 和增加 10 个百分点，21 组两者都达不到。以下 7 组只满足相对提升。两种单位适用的场景不同，测试前就应写清楚。'));
+ put('warning',source==='real'?say('Families pool checkpoints and sessions. A numerical difference is not proof of an upgrade.','同一策略家族可能包含不同版本和场次。指标差异不能证明升级效果。'):say('The export contains aggregate counts and settings only. Print and save privately.','导出只有汇总数字和条件。请妥善保存打印件和文件。'));
+ render()
+}
+function clearReport(){
+ latest=null;$('work').hidden=true;
+ for(const k of ['raw','decision','score','mix','reports','change','printRules','why','pool','scheme','stamp','rawLabel'])$(k).replaceChildren()
+}
+function inputInt(id,max){
+ const t=$(id).value;
+ if(!/^[1-9]\d{0,6}$/.test(t)||Number(t)>max)return null;
+ return Number(t)
+}
+function reportsRow(name,r,minimum,hold,measured){
+ const block=node('div','','item'),head=node('div','','row');
+ head.append(node('b',name),node('small',label(r.status),r.status));
+ const floors=[r.needMin,r.needMax].map(x=>C.cmp(x,minimum)?x:minimum);
+ const text=r.status==='undefined'?say('A percentage change needs a nonzero baseline.','相对提升要求旧版本的成功率不为零。'):
+ say('Candidate needs '+range(...floors)+' including the floor.','计入绝对下限后，比较对象需达到 '+range(...floors)+'。');
+ block.append(head,node('p',text+(hold?say(' Diagnostic only.',' 仅供排查。'):'')));
+ const edges=[[measured.lo,floors[1]],[measured.hi,floors[0]]];
+ const edge=edges.find(([v,t])=>!C.same(v,t)&&C.percent(v)===C.percent(t));
+ if(edge){
+  let places=4;
+  while(places<10&&C.percent(edge[0],places)===C.percent(edge[1],places))places+=2;
+  const sign=C.cmp(edge[0],edge[1])?' > ':' < ';
+  const read=(q)=>C.percent(q,places)+'%';
+  const detail=read(edge[0])!==read(edge[1])?read(edge[0])+sign+read(edge[1]):say('exact value','精确值')+sign+say('threshold','门槛');
+  block.append(node('p',say('Rounding hides this difference. ','四舍五入会隐藏差异。')+detail,'precision'))
+ }
+ return block
+}
+function table(rows,minimum){
+ const raw=$('raw');raw.replaceChildren();
+ const unknown=rows.filter(r=>r[4]+r[7]).map(r=>r[0]);
+ const col=(x,a)=>x[a]+' / '+(x[a]+x[a+1])+(x[a+2]?say(' · '+x[a+2]+' pending',' · 未知 '+x[a+2]):'');
+ for(const r of rows){
+  const title=source==='real'?tasks[r[0]-1]:String(r[0]);
+  const low=r[4]+r[7]||r[2]+r[3]<minimum||r[5]+r[6]<minimum;
+  const line=node('tr','',low?'low':'');
+  const w=$('method').value==='pooled'?say('By attempts','按次数'):$('method').value==='equal'?1:r[1];
+  for(const text of [title,col(r,2),col(r,5),w])line.append(node('td',text));
+  raw.append(line)
+ }
+ put('rawLabel',say('Inspect all '+rows.length+' tasks','查看 '+rows.length+' 项任务的分母')+(unknown.length?say(' · '+unknown.length+' unresolved',' · '+unknown.length+' 项待确认'):''))
+}
+function render(){
+ const rows=getRows();
+ if(source==='own'){
+  $('status').className=fault?'':'ok';
+  put('status',fault?((fault.line?say('Row '+fault.line+'. ','第 '+fault.line+' 行。'):'')+say(...info[fault.error])+say(' Nothing loaded.',' 未载入任何数据。')):file?say('Read '+file.length+' task rows. Set the planned number separately.','已读 '+file.length+' 行。请独立填写计划任务数。'):'')
+ }
+ if(!rows){clearReport();return}
+ $('work').hidden=false;
+ const method=$('method').value,increase=C.threshold($('lift').value),floor=C.threshold($('floor').value);
+ const minimum=inputInt('minimum',1000000),count=inputInt('expected',300);
+ const same=source==='real'&&$('base').value===$('next').value;
+ const complete=increase&&floor&&minimum&&count&&!same;
+ const zero=C.F(0);
+ const r=C.evaluate(rows,method,increase||zero,floor||zero,minimum||1,count||rows.length);
+ const {a,b}=r.v;
+ const name=source==='real'?$('base').value+' → '+$('next').value+' · '+pick('condition'):source==='own'?say('Local CSV','本地 CSV'):say('Fictional example','虚构样例');
+ put('scheme',name+' · '+pick('method'));
+ const bounded=!C.same(a.lo,a.hi)||!C.same(b.lo,b.hi);
+ $('score').className=bounded?'range':'';
+ const shown=q=>range(q.lo,q.hi,'%',!C.same(q.lo,q.hi)&&C.percent(q.lo)===C.percent(q.hi)?5:2);
+ put('score',shown(a)+' → '+shown(b));
+ put('mix',say(rows.length+' tasks · '+num(a.valid)+' and '+num(b.valid)+' resolved · '+num(r.unknown)+' unresolved',rows.length+' 项任务 · 两边已知结果 '+num(a.valid)+' 和 '+num(b.valid)+' 次 · 未知 '+num(r.unknown)+' 次'));
+ const change=$('change');change.replaceChildren();
+ for(const [tag,m,unit] of [[say('Relative lift','相对提升'),r.relative,'%'],[say('Change in points','增加百分点'),r.points,say(' pp','')]]){
+  const value=m.status==='undefined'?'—':range(m.lower,m.upper,unit);
+  const row=node('div','','figure');row.append(node('span',tag),node('b',value,value.length>10?'compact':''));change.append(row)
+ }
+ table(rows,minimum||0);
+ $('save').disabled=$('print').disabled=!complete;
+ const reports=$('reports');reports.replaceChildren();latest=null;put('pool','');put('printRules','');
+ if(!complete){
+  put('stamp',say('Check settings','待补充条件'));
+  put('decision',same?say('Choose different families','选择两个不同的家族'):say('Confirm the plan','先核对试验计划'));
+  put('why',same?say('The two selected families are identical.','当前两侧选的是同一个策略家族。'):say('Enter the planned task count (1–300), minimum resolved per task per side (1–1,000,000), rate and increase limits.','填写计划任务数（1 至 300）、每侧每项已知结果最低次数（1 至 1,000,000）以及有效的提升和下限。'));
+  return
+ }
+ const unit=$('unit').value,diff=r.relative.status!==r.points.status;
+ put('stamp',say('Numerical check · ','数字核对 · ')+pick('unit'));
+ let check='',note='';
+ if(r.hold){
+  check=say('Hold for evidence','资料未齐，暂缓判断');
+  const parts=[];
+  if(r.coverage)parts.push(say('Planned '+count+' tasks, found '+rows.length+'.','计划 '+count+' 项，实际 '+rows.length+' 项。'));
+  if(r.lacking.length)parts.push(say('Below minimum on '+r.lacking.length+' tasks.','有 '+r.lacking.length+' 项未满最低次数。'));
+  if(r.unknown)parts.push(say('Resolve '+r.unknown+' outcomes. Bounds include them all.','还有 '+r.unknown+' 次结果待确认。上下界均已计入。'));
+  note=parts.join(' ')+say(' Check the task table below.',' 可展开下方分母表复核。')
+ }else if(unit==='review'){
+  check=diff?say('The unit changes the answer','换一个单位，结论就变了'):say('Both rules agree here','当前两种规则结论一致');
+  if(r.relative.status==='undefined')check=say('Relative lift is undefined','相对提升无法定义');
+  note=say('The relative rule scales the baseline. The point rule adds a fixed change. Both also check the minimum final rate.','相对门槛按基线比例增加。百分点门槛直接加到旧值。两者都检查新版本下限。')
+ }else{
+  check=label(r[unit].status);
+  note=say('Only the selected unit and the final floor determine this result. The other line is a sensitivity check.','只按选定单位和绝对下限核对。另一个单位供对照。')
+ }
+ put('decision',check);put('why',note);
+ reports.append(reportsRow(say('Relative','相对提升')+' ≥ '+$('lift').value+'%',r.relative,floor,r.hold,b),reportsRow(say('Points','百分点')+' ≥ '+$('lift').value,r.points,floor,r.hold,b));
+ const contrast=method==='pooled'?'equal':'pooled',alt=C.evaluate(rows,contrast,increase,floor,minimum,count);
+ const flip=['relative','points'].filter(k=>alt[k].status!==r[k].status);
+ const detail=flip.map(k=>k==='relative'?say('relative','相对'):say('points','百分点')).join(say(' & ','、'));
+ put('pool',say(contrast==='pooled'?'Pooling each side':'Equal task weight',contrast==='pooled'?'改按各自次数汇总':'改成任务等权')+' · '+range(alt.v.a.lo,alt.v.a.hi)+' → '+range(alt.v.b.lo,alt.v.b.hi)+(flip.length?say(' · Different under '+detail+'.',' · '+detail+'判断有变化。'):say(' · Same numerical verdicts.',' · 数字结论一致。')));
+ put('printRules',say('Minimum final rate ','绝对下限 ')+$('floor').value+'% · '+say('Tasks ','计划任务 ')+count+' · '+say('Minimum per side per task ','每版每项至少 ')+minimum+' · '+pick('unit'));
+ latest={r,method,unit,count,minimum,rows:rows.length};
+}
+
+function download(name,text){
+ const a=node('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('save').onclick=()=>{
+ if(!latest)return;
+ const {r,method,unit,count,minimum,rows}=latest;
+ const dec=q=>C.percent(q,6);
+ const h='source,baseline,candidate,success,aggregation,unit,lift,floor_pct,expected,observed_tasks,min_known,undersampled_tasks,base_known,new_known,pending,base_min_pct,base_max_pct,new_min_pct,new_max_pct,relative_check,points_check,coverage';
+ const lab=source==='real';
+ const x=[source,lab?$('base').value:'A',lab?$('next').value:'B',lab?($('condition').value==='1'?'with_partial':'strict'):'as_given',method,unit,$('lift').value,$('floor').value,count,rows,minimum,r.lacking.length,r.v.a.valid,r.v.b.valid,r.unknown,dec(r.v.a.lo),dec(r.v.a.hi),dec(r.v.b.lo),dec(r.v.b.hi),r.relative.status,r.points.status,r.hold?'hold':'counts_complete'];
+ download('comparison',h+'\n'+x.join(',')+'\n')
+};
+$('print').onclick=()=>{if(latest)window.print()};
+for(const p of policies)for(const sel of ['base','next'])$(sel).add(new Option(p,p));
+const delta=C.threshold('10'),none=C.F(0);
+for(const a of policies)for(const b of policies)if(a!==b){
+ const s=C.evaluate(taskRows(a,b),'equal',delta,none,1,12);
+ if(s.relative.status===s.points.status)continue;
+ const key=node('button',a+' → '+b);
+ key.onclick=()=>{choose('real',[a,b]);$('family').scrollIntoView({block:'start'})};$('options').append(key)
+}
+for(const k of ['base','next','condition','unit','lift','floor','method','expected','minimum'])$(k).addEventListener('input',render);
+$('swap').onclick=()=>{const a=$('base').value;$('base').value=$('next').value;$('next').value=a;render()};
+$('reset').onclick=()=>{resetCriteria();render()};
+$('sample').onclick=()=>download('two-versions',C.incomplete);
+$('forget').onclick=()=>choose('own');
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ const f=$('file').files[0];if(!f)return;
+ const token=++epoch;file=fault=null;$('file').value='';clearReport();put('status','');
+ let out;
+ try{out=f.size>80000?{error:'size'}:C.parse(new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer()))}
+ catch{out={error:'read'}}
+ if(token!==epoch||source!=='own')return;
+ if(out.error)fault=out;else file=out.rows;
+ resetCriteria();render()
+};
+for(const button of $('sources').children)button.onclick=()=>{if(source!==button.id)choose(button.id)};
+$('lang').onclick=()=>{zh=!zh;location.hash=say('en','zh');translate()};
+window.onhashchange=()=>{if(['#zh','#en'].includes(location.hash)){zh=location.hash==='#zh';translate()}};
+choose('real');
+</script></body></html>

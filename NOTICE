@@ -11,3 +11,7 @@ Modified. Dropped demonstrations, grouped by family and task, shortened labels, 
 WorldFailBench by ACERobotics. Zheng Zhang, Xiaoyang Tang, Shuaiqi Cheng, Jiakai Huang, Zhongbo Wu, Ziyi Zhang, Yuan Si, Zeyu Liu, Weibo Gao, Shunyu Liu, Shan You, Fei Wang, Xiaogang Wang, Dacheng Tao.
 https://huggingface.co/datasets/ACERobotics/WorldFailBench/tree/ea0776850e3b5322932e4f25c9dae67c300d1075
 Modified. Sampled the standard RoboTwin and LIBERO outcome splits to form aggregate comparisons. No images, videos, boundaries or episode records included.
+
+The audit section reuses the ArmnetBench aggregate counts above to compare
+relative and percentage-point tests. It adds exact arithmetic, paired tables,
+task-weight and missing-outcome checks. All private CSV examples are fictional.

@@ -1,0 +1,85 @@
+partial,base,candidate,equal_base,equal_candidate,equal_direction,equal_5_relative,equal_5_points,equal_10_relative,equal_10_points,pool_base,pool_candidate,pool_direction,pool_5_relative,pool_5_points,pool_10_relative,pool_10_points
+0,π0.5,π0,623/1305,919/2610,-1,no,no,no,no,171/359,126/359,-1,no,no,no,no
+0,π0.5,GR00T N1.7,623/1305,53/180,-1,no,no,no,no,171/359,53/180,-1,no,no,no,no
+0,π0.5,Diffusion Policy,623/1305,4/15,-1,no,no,no,no,171/359,4/15,-1,no,no,no,no
+0,π0.5,ACT,623/1305,13/72,-1,no,no,no,no,171/359,7/48,-1,no,no,no,no
+0,π0.5,SmolVLA,623/1305,61/432,-1,no,no,no,no,171/359,21/160,-1,no,no,no,no
+0,π0.5,MolmoAct 2,623/1305,23/180,-1,no,no,no,no,171/359,23/180,-1,no,no,no,no
+0,π0,π0.5,919/2610,623/1305,1,yes,yes,yes,yes,126/359,171/359,1,yes,yes,yes,yes
+0,π0,GR00T N1.7,919/2610,53/180,-1,no,no,no,no,126/359,53/180,-1,no,no,no,no
+0,π0,Diffusion Policy,919/2610,4/15,-1,no,no,no,no,126/359,4/15,-1,no,no,no,no
+0,π0,ACT,919/2610,13/72,-1,no,no,no,no,126/359,7/48,-1,no,no,no,no
+0,π0,SmolVLA,919/2610,61/432,-1,no,no,no,no,126/359,21/160,-1,no,no,no,no
+0,π0,MolmoAct 2,919/2610,23/180,-1,no,no,no,no,126/359,23/180,-1,no,no,no,no
+0,GR00T N1.7,π0.5,53/180,623/1305,1,yes,yes,yes,yes,53/180,171/359,1,yes,yes,yes,yes
+0,GR00T N1.7,π0,53/180,919/2610,1,yes,yes,yes,no,53/180,126/359,1,yes,yes,yes,no
+0,GR00T N1.7,Diffusion Policy,53/180,4/15,-1,no,no,no,no,53/180,4/15,-1,no,no,no,no
+0,GR00T N1.7,ACT,53/180,13/72,-1,no,no,no,no,53/180,7/48,-1,no,no,no,no
+0,GR00T N1.7,SmolVLA,53/180,61/432,-1,no,no,no,no,53/180,21/160,-1,no,no,no,no
+0,GR00T N1.7,MolmoAct 2,53/180,23/180,-1,no,no,no,no,53/180,23/180,-1,no,no,no,no
+0,Diffusion Policy,π0.5,4/15,623/1305,1,yes,yes,yes,yes,4/15,171/359,1,yes,yes,yes,yes
+0,Diffusion Policy,π0,4/15,919/2610,1,yes,yes,yes,no,4/15,126/359,1,yes,yes,yes,no
+0,Diffusion Policy,GR00T N1.7,4/15,53/180,1,yes,no,yes,no,4/15,53/180,1,yes,no,yes,no
+0,Diffusion Policy,ACT,4/15,13/72,-1,no,no,no,no,4/15,7/48,-1,no,no,no,no
+0,Diffusion Policy,SmolVLA,4/15,61/432,-1,no,no,no,no,4/15,21/160,-1,no,no,no,no
+0,Diffusion Policy,MolmoAct 2,4/15,23/180,-1,no,no,no,no,4/15,23/180,-1,no,no,no,no
+0,ACT,π0.5,13/72,623/1305,1,yes,yes,yes,yes,7/48,171/359,1,yes,yes,yes,yes
+0,ACT,π0,13/72,919/2610,1,yes,yes,yes,yes,7/48,126/359,1,yes,yes,yes,yes
+0,ACT,GR00T N1.7,13/72,53/180,1,yes,yes,yes,yes,7/48,53/180,1,yes,yes,yes,yes
+0,ACT,Diffusion Policy,13/72,4/15,1,yes,yes,yes,no,7/48,4/15,1,yes,yes,yes,yes
+0,ACT,SmolVLA,13/72,61/432,-1,no,no,no,no,7/48,21/160,-1,no,no,no,no
+0,ACT,MolmoAct 2,13/72,23/180,-1,no,no,no,no,7/48,23/180,-1,no,no,no,no
+0,SmolVLA,π0.5,61/432,623/1305,1,yes,yes,yes,yes,21/160,171/359,1,yes,yes,yes,yes
+0,SmolVLA,π0,61/432,919/2610,1,yes,yes,yes,yes,21/160,126/359,1,yes,yes,yes,yes
+0,SmolVLA,GR00T N1.7,61/432,53/180,1,yes,yes,yes,yes,21/160,53/180,1,yes,yes,yes,yes
+0,SmolVLA,Diffusion Policy,61/432,4/15,1,yes,yes,yes,yes,21/160,4/15,1,yes,yes,yes,yes
+0,SmolVLA,ACT,61/432,13/72,1,yes,no,yes,no,21/160,7/48,1,yes,no,yes,no
+0,SmolVLA,MolmoAct 2,61/432,23/180,-1,no,no,no,no,21/160,23/180,-1,no,no,no,no
+0,MolmoAct 2,π0.5,23/180,623/1305,1,yes,yes,yes,yes,23/180,171/359,1,yes,yes,yes,yes
+0,MolmoAct 2,π0,23/180,919/2610,1,yes,yes,yes,yes,23/180,126/359,1,yes,yes,yes,yes
+0,MolmoAct 2,GR00T N1.7,23/180,53/180,1,yes,yes,yes,yes,23/180,53/180,1,yes,yes,yes,yes
+0,MolmoAct 2,Diffusion Policy,23/180,4/15,1,yes,yes,yes,yes,23/180,4/15,1,yes,yes,yes,yes
+0,MolmoAct 2,ACT,23/180,13/72,1,yes,yes,yes,no,23/180,7/48,1,yes,no,yes,no
+0,MolmoAct 2,SmolVLA,23/180,61/432,1,yes,no,yes,no,23/180,21/160,1,no,no,no,no
+1,π0.5,π0,539/1044,1409/3480,-1,no,no,no,no,185/359,145/359,-1,no,no,no,no
+1,π0.5,GR00T N1.7,539/1044,119/360,-1,no,no,no,no,185/359,119/360,-1,no,no,no,no
+1,π0.5,Diffusion Policy,539/1044,107/360,-1,no,no,no,no,185/359,107/360,-1,no,no,no,no
+1,π0.5,ACT,539/1044,1/5,-1,no,no,no,no,185/359,7/40,-1,no,no,no,no
+1,π0.5,SmolVLA,539/1044,187/1080,-1,no,no,no,no,185/359,83/480,-1,no,no,no,no
+1,π0.5,MolmoAct 2,539/1044,107/720,-1,no,no,no,no,185/359,107/720,-1,no,no,no,no
+1,π0,π0.5,1409/3480,539/1044,1,yes,yes,yes,yes,145/359,185/359,1,yes,yes,yes,yes
+1,π0,GR00T N1.7,1409/3480,119/360,-1,no,no,no,no,145/359,119/360,-1,no,no,no,no
+1,π0,Diffusion Policy,1409/3480,107/360,-1,no,no,no,no,145/359,107/360,-1,no,no,no,no
+1,π0,ACT,1409/3480,1/5,-1,no,no,no,no,145/359,7/40,-1,no,no,no,no
+1,π0,SmolVLA,1409/3480,187/1080,-1,no,no,no,no,145/359,83/480,-1,no,no,no,no
+1,π0,MolmoAct 2,1409/3480,107/720,-1,no,no,no,no,145/359,107/720,-1,no,no,no,no
+1,GR00T N1.7,π0.5,119/360,539/1044,1,yes,yes,yes,yes,119/360,185/359,1,yes,yes,yes,yes
+1,GR00T N1.7,π0,119/360,1409/3480,1,yes,yes,yes,no,119/360,145/359,1,yes,yes,yes,no
+1,GR00T N1.7,Diffusion Policy,119/360,107/360,-1,no,no,no,no,119/360,107/360,-1,no,no,no,no
+1,GR00T N1.7,ACT,119/360,1/5,-1,no,no,no,no,119/360,7/40,-1,no,no,no,no
+1,GR00T N1.7,SmolVLA,119/360,187/1080,-1,no,no,no,no,119/360,83/480,-1,no,no,no,no
+1,GR00T N1.7,MolmoAct 2,119/360,107/720,-1,no,no,no,no,119/360,107/720,-1,no,no,no,no
+1,Diffusion Policy,π0.5,107/360,539/1044,1,yes,yes,yes,yes,107/360,185/359,1,yes,yes,yes,yes
+1,Diffusion Policy,π0,107/360,1409/3480,1,yes,yes,yes,yes,107/360,145/359,1,yes,yes,yes,yes
+1,Diffusion Policy,GR00T N1.7,107/360,119/360,1,yes,no,yes,no,107/360,119/360,1,yes,no,yes,no
+1,Diffusion Policy,ACT,107/360,1/5,-1,no,no,no,no,107/360,7/40,-1,no,no,no,no
+1,Diffusion Policy,SmolVLA,107/360,187/1080,-1,no,no,no,no,107/360,83/480,-1,no,no,no,no
+1,Diffusion Policy,MolmoAct 2,107/360,107/720,-1,no,no,no,no,107/360,107/720,-1,no,no,no,no
+1,ACT,π0.5,1/5,539/1044,1,yes,yes,yes,yes,7/40,185/359,1,yes,yes,yes,yes
+1,ACT,π0,1/5,1409/3480,1,yes,yes,yes,yes,7/40,145/359,1,yes,yes,yes,yes
+1,ACT,GR00T N1.7,1/5,119/360,1,yes,yes,yes,yes,7/40,119/360,1,yes,yes,yes,yes
+1,ACT,Diffusion Policy,1/5,107/360,1,yes,yes,yes,no,7/40,107/360,1,yes,yes,yes,yes
+1,ACT,SmolVLA,1/5,187/1080,-1,no,no,no,no,7/40,83/480,-1,no,no,no,no
+1,ACT,MolmoAct 2,1/5,107/720,-1,no,no,no,no,7/40,107/720,-1,no,no,no,no
+1,SmolVLA,π0.5,187/1080,539/1044,1,yes,yes,yes,yes,83/480,185/359,1,yes,yes,yes,yes
+1,SmolVLA,π0,187/1080,1409/3480,1,yes,yes,yes,yes,83/480,145/359,1,yes,yes,yes,yes
+1,SmolVLA,GR00T N1.7,187/1080,119/360,1,yes,yes,yes,yes,83/480,119/360,1,yes,yes,yes,yes
+1,SmolVLA,Diffusion Policy,187/1080,107/360,1,yes,yes,yes,yes,83/480,107/360,1,yes,yes,yes,yes
+1,SmolVLA,ACT,187/1080,1/5,1,yes,no,yes,no,83/480,7/40,1,no,no,no,no
+1,SmolVLA,MolmoAct 2,187/1080,107/720,-1,no,no,no,no,83/480,107/720,-1,no,no,no,no
+1,MolmoAct 2,π0.5,107/720,539/1044,1,yes,yes,yes,yes,107/720,185/359,1,yes,yes,yes,yes
+1,MolmoAct 2,π0,107/720,1409/3480,1,yes,yes,yes,yes,107/720,145/359,1,yes,yes,yes,yes
+1,MolmoAct 2,GR00T N1.7,107/720,119/360,1,yes,yes,yes,yes,107/720,119/360,1,yes,yes,yes,yes
+1,MolmoAct 2,Diffusion Policy,107/720,107/360,1,yes,yes,yes,yes,107/720,107/360,1,yes,yes,yes,yes
+1,MolmoAct 2,ACT,107/720,1/5,1,yes,yes,yes,no,107/720,7/40,1,yes,no,yes,no
+1,MolmoAct 2,SmolVLA,107/720,187/1080,1,yes,no,yes,no,107/720,83/480,1,yes,no,yes,no

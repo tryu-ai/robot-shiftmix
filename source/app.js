@@ -81,6 +81,8 @@ function controls(){
  });
 }
 function paint(){
+ $("audit").href="audit/index.html"+(en?"#en":"#zh");
+ $("audit").hidden=data!==sample;
  document.documentElement.lang=en?"en":"zh-CN";
  document.title=lang("ShiftMix · 换一批任务，第一名会换吗？","ShiftMix · Does the winner change with the job?");
  document.querySelectorAll("[data-cn]").forEach(el=>el.textContent=lang(el.dataset.cn,el.dataset.en));
