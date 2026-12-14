@@ -1,0 +1,2848 @@
+<!doctype html>
+<html lang="zh-Hans" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-v9FOFPRd77Mm79/+EtrXEpkrqk8xNoSj51Esyo5IEr8='; connect-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>五次全成，十分钟内呢？ · ShiftMix</title>
+<meta name="description" content="同一批真机装配试验。换个计时点，五次成功能变成四次、三次。拖动时限，或在本机检查自己的 CSV。">
+<link rel="canonical" href="https://tryu-ai.github.io/robot-shiftmix/clock/zh/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tryu-ai.github.io/robot-shiftmix/clock/zh/">
+<link rel="alternate" hreflang="en" href="https://tryu-ai.github.io/robot-shiftmix/clock/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='7' fill='%23183438'/%3E%3Ccircle cx='15' cy='16' r='9' fill='none' stroke='%23e5fb87' stroke-width='3'/%3E%3Cpath stroke='%23e5fb87' stroke-width='2.5' d='M12 3h6m-3 7v6h5'/%3E%3C/svg%3E">
+<meta property="og:title" content="五次全成，十分钟内呢？ · ShiftMix">
+<meta property="og:description" content="同一批真机装配试验。换个计时点，五次成功能变成四次、三次。拖动时限，或在本机检查自己的 CSV。">
+<meta property="og:url" content="https://tryu-ai.github.io/robot-shiftmix/clock/zh/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tryu-ai.github.io/robot-shiftmix/clock/cover-zh.png">
+<meta property="og:image:alt" content="同一批真机装配试验。换个计时点，五次成功能变成四次、三次。拖动时限，或在本机检查自己的 CSV。">
+<meta name="twitter:card" content="summary_large_image">
+<style>/* SPDX-License-Identifier: Apache-2.0 */
+:root {
+  --ink: #152f32;
+  --muted: #526666;
+  --page: #f6f6ef;
+  --line: #d2dad4;
+  --a: #155d53;
+  --b: #b1411c;
+  --orange: #ff9365;
+  --green: #dff683;
+  --dark: #163437;
+  --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+  font:
+    16px/1.52 system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  background: var(--page);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ol {
+  margin: 0;
+}
+body {
+  overflow-wrap: anywhere;
+}
+a {
+  color: #155c59;
+  text-underline-offset: 0.23em;
+  font-weight: 620;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+main,
+.bar,
+footer {
+  width: min(1120px, 92%);
+  margin-inline: auto;
+}
+button,
+textarea,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+  background: white;
+  border: 1px solid #9faeaa;
+  border-radius: 9px;
+  padding: 9px 14px;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+button {
+  font-weight: 620;
+  font-size: 0.92rem;
+  letter-spacing: -0.01em;
+}
+button:hover,
+select:hover {
+  border-color: #416764;
+  background: #edf1e9;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button.text,
+nav button,
+.point {
+  border: 0;
+  background: none;
+  color: var(--a);
+  padding: 6px 1px;
+}
+button.text:hover,
+.point:hover,
+nav button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+button.primary {
+  background: var(--green);
+  color: #122c24;
+  border: 1px solid #a8be5a;
+}
+button.primary:hover {
+  background: #c8e85b;
+}
+button.ghost {
+  background: #ffffffab;
+  border: 1px solid #a0b1ac;
+}
+button.ghost:hover {
+  background: #f9fcf6;
+  border-color: #536760;
+}
+:focus-visible {
+  outline: 3px solid #206dc6;
+  outline-offset: 3px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.bar,
+.logo,
+nav,
+.rack,
+.mode,
+.top,
+.timer,
+#shortcuts,
+.bottom,
+.metricHead,
+.tally,
+.callout,
+.ruleline,
+.team h3,
+.rowname,
+.stamp,
+.ownhead,
+.tools,
+.tools > div,
+#jump,
+.overline,
+.bottom label,
+#sourceControl label,
+.sources {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bar,
+.rack,
+.top,
+.bottom,
+.callout,
+.ruleline,
+.ownhead,
+.tools {
+  justify-content: space-between;
+}
+.bar {
+  min-height: 68px;
+  border-bottom: 1px solid #cbd5cc;
+  flex-wrap: wrap;
+}
+.logo {
+  font-weight: 790;
+  font-size: 1.32rem;
+  color: var(--ink);
+  text-decoration: none;
+  gap: 9px;
+  letter-spacing: -0.04em;
+}
+nav {
+  gap: 23px;
+}
+nav button,
+nav a {
+  font-size: 0.92rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+.intro {
+  padding: 36px 0 30px;
+}
+.overline,
+.number {
+  font: 650 0.82rem/1.45 var(--mono);
+  letter-spacing: 0.07em;
+  color: var(--a);
+}
+.overline i {
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  background: var(--a);
+}
+h1 {
+  font-size: clamp(2.32rem, 5.5vw, 4.55rem);
+  letter-spacing: -0.059em;
+  line-height: 1.08;
+  font-weight: 780;
+  margin: 10px 0 13px;
+  text-wrap: balance;
+}
+h1:lang(zh-Hans) {
+  font-size: clamp(2.15rem, 5.1vw, 4.2rem);
+  letter-spacing: -0.028em;
+}
+.intro p {
+  color: #43585b;
+  font-size: 1.14rem;
+  max-width: 850px;
+  text-wrap: pretty;
+}
+h2 {
+  font-size: 1.32rem;
+  line-height: 1.29;
+  letter-spacing: -0.023em;
+}
+h3 {
+  font-size: 1.06rem;
+  line-height: 1.32;
+}
+h2:lang(zh-Hans),
+h3:lang(zh-Hans) {
+  letter-spacing: 0;
+}
+.rack {
+  margin-bottom: 13px;
+  flex-wrap: wrap;
+}
+.mode {
+  border: 1px solid #cdd7cd;
+  border-radius: 12px;
+  padding: 3px;
+  gap: 1px;
+  background: #eaede4;
+}
+.mode button {
+  background: none;
+  border: 0;
+  border-radius: 9px;
+  padding: 9px 18px;
+  color: var(--muted);
+}
+.mode button[aria-pressed="true"] {
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 1px 5px #20352116;
+}
+.rack a {
+  font-size: 0.88rem;
+}
+#match {
+  background: white;
+  border-radius: 21px;
+  box-shadow:
+    0 6px 30px #1c373409,
+    0 0 0 1px #cdd7cf;
+  --pad: clamp(16px, 2.5vw, 32px);
+  scroll-margin: 12px;
+}
+.pickers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 18px;
+  padding: 19px var(--pad);
+  align-items: center;
+}
+.pickers.one {
+  grid-template-columns: 1fr;
+}
+.pickers label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pickers select {
+  width: 100%;
+  font-weight: 620;
+  border-color: #bdc9c6;
+  padding: 9px 30px 9px 11px;
+  text-overflow: ellipsis;
+}
+.who {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--a);
+  color: white;
+  font: 700 0.93rem var(--mono);
+}
+.who.other {
+  background: var(--b);
+}
+#swap {
+  padding: 4px 10px;
+  color: var(--a);
+  background: none;
+  font-size: 1.25rem;
+  border: 0;
+}
+#swap:hover {
+  background: #f0f4ed;
+}
+.bench {
+  padding: 23px var(--pad) 19px;
+  background: var(--dark);
+  color: white;
+}
+.bench :focus-visible {
+  outline-color: #9ddcfe;
+}
+.top,
+.bottom,
+#shortcuts,
+.timer,
+.callout,
+#jump {
+  flex-wrap: wrap;
+}
+.timer {
+  gap: 14px;
+  font-weight: 650;
+}
+#timer {
+  color: var(--green);
+  font: 700 clamp(2rem, 4vw, 2.82rem) / 1 var(--mono);
+  letter-spacing: -0.045em;
+}
+#shortcuts {
+  gap: 8px;
+}
+.preset,
+.slider button,
+.bottom input {
+  background: #1f4345;
+  border: 1px solid #57817c;
+  color: #f8fffc;
+  font: 600 0.91rem/1.3 var(--mono);
+  padding: 8px 13px;
+}
+.preset:hover,
+.slider button:hover {
+  background: #315d59;
+  border-color: #a3c4bb;
+}
+.preset[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--green);
+  border-color: var(--green);
+}
+.slider {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  gap: 16px;
+  align-items: center;
+  margin: 15px 0 7px;
+}
+.slider button {
+  padding: 0;
+  font-size: 1.3rem;
+  display: grid;
+  place-items: center;
+  min-height: 38px;
+}
+.slider div {
+  display: flex;
+}
+#range {
+  appearance: none;
+  border: 0;
+  background: linear-gradient(to bottom, transparent calc(50% - 3px), transparent calc(50% + 3px));
+  width: 100%;
+  height: 39px;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  --rail: linear-gradient(90deg, var(--green) 0 var(--pct), #53706f var(--pct) 100%);
+}
+#range::-webkit-slider-runnable-track {
+  height: 7px;
+  background: var(--rail);
+  border-radius: 10px;
+}
+#range::-moz-range-track {
+  height: 7px;
+  background: var(--rail);
+  border-radius: 10px;
+}
+#range::-webkit-slider-thumb {
+  appearance: none;
+  width: 23px;
+  height: 23px;
+  background: white;
+  border: 4px solid var(--green);
+  border-radius: 50%;
+  margin-top: -8px;
+  box-shadow: 0 0 0 3px #173333;
+}
+#range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: white;
+  border: 4px solid var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #173333;
+}
+.bottom {
+  gap: 8px 20px;
+  font-size: 0.85rem;
+  color: #c3d8d3;
+}
+.bottom label {
+  gap: 8px;
+}
+.bottom input {
+  width: 98px;
+  padding: 5px 9px;
+  color: white;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+#cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 22px 0 14px;
+}
+.metric {
+  border-radius: 13px;
+  padding: 18px 21px 14px;
+  color: var(--ink);
+  background: #fcfdf9;
+}
+.metricHead {
+  gap: 9px;
+}
+.number {
+  font-size: 0.82rem;
+  color: #536663;
+}
+.metricHead h2 {
+  font-size: 1.13rem;
+}
+.fraction {
+  margin: 14px 0;
+}
+.tally {
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 7px;
+}
+.tally strong {
+  font: 700 1.82rem/1.1 var(--mono);
+  letter-spacing: -0.055em;
+}
+.tally.tight strong {
+  font-size: clamp(1rem, 1.7vw, 1.38rem);
+}
+.track {
+  display: flex;
+  gap: 4px;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: #dfe5df;
+  flex: 1;
+}
+.track .aa {
+  background: var(--a);
+}
+.track .bb {
+  background: var(--b);
+}
+.track .maybe {
+  background: repeating-linear-gradient(135deg, #f7d477 0 3px, #805820 3px 5px);
+}
+.continuous {
+  gap: 0;
+  background: #dfe5df;
+}
+.continuous i {
+  flex: none;
+}
+.gap {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #425258;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  line-height: 1.33;
+}
+.gap[data-state="1"] {
+  color: var(--a);
+}
+.gap[data-state="-1"] {
+  color: var(--b);
+}
+.gap[data-state="unknown"] {
+  color: #86561c;
+}
+#readout {
+  font-size: 0.88rem;
+  color: #e2eee7;
+  line-height: 1.5;
+}
+.callout {
+  padding: 21px var(--pad) 13px;
+  gap: 14px;
+}
+.callout > div:first-child {
+  flex: 1 1 440px;
+}
+.callout p {
+  margin-top: 6px;
+  font-size: 0.97rem;
+}
+#fine {
+  color: var(--muted);
+  padding: 2px var(--pad) 21px;
+  font-size: 0.87rem;
+}
+.bodybox {
+  padding: 38px 3px 34px;
+  scroll-margin: 10px;
+}
+.bodybox + .bodybox {
+  border-top: 1px solid #c5d2c9;
+}
+.bodybox > h2,
+.ruleline h2 {
+  font-size: clamp(1.46rem, 2.6vw, 2.06rem);
+  letter-spacing: -0.038em;
+}
+.bodybox > p,
+#import p,
+dialog p {
+  max-width: 90ch;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-top: 10px;
+}
+#events {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(450px, 100%), 1fr));
+  gap: 24px;
+  margin: 20px 0 12px;
+}
+#filters {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+#filters button {
+  font-size: 0.91rem;
+  padding: 8px 12px;
+}
+#filters button[aria-pressed="true"] {
+  color: white;
+  background: var(--a);
+  border-color: var(--a);
+}
+#why {
+  color: var(--ink);
+  font-size: 0.94rem;
+}
+#events tr[data-split] > * {
+  background: #f0f8db;
+}
+#events tr[data-split] th {
+  box-shadow: inset 3px 0 var(--a);
+}
+.team {
+  min-width: 0;
+}
+.team h3 {
+  margin-bottom: 10px;
+}
+.team h3 span {
+  min-width: 0;
+}
+table {
+  border: 1px solid #ced9d1;
+  background: white;
+  border-radius: 12px;
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  text-align: left;
+  overflow: hidden;
+}
+th,
+td {
+  padding: 11px 13px;
+  font-weight: 600;
+}
+thead th {
+  font-size: 0.83rem;
+  color: #415755;
+  background: #edf1e9;
+  vertical-align: bottom;
+}
+tbody th,
+td {
+  border-top: 1px solid #dfe6e0;
+}
+td,
+.rowname {
+  font: 600 0.92rem/1.4 var(--mono);
+}
+#events td {
+  padding: 6px 10px;
+}
+#events th:first-child {
+  width: 24%;
+}
+.stamp {
+  gap: 5px;
+}
+.stamp .flag {
+  font-weight: 720;
+}
+.stamp[data-score="yes"] {
+  color: var(--a);
+}
+.stamp[data-score="no"] {
+  color: #9d3d1f;
+}
+.stamp[data-score="maybe"] {
+  color: #805611;
+}
+.point {
+  font-family: var(--mono);
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+.point:focus-visible {
+  outline-color: #2538a0;
+}
+.rowname {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rowname small {
+  font: 480 0.8rem system-ui;
+  color: var(--muted);
+}
+#flip {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+#small,
+.muted,
+.team > p {
+  font-size: 0.87rem;
+}
+#study h2 {
+  margin-top: 9px;
+  text-wrap: balance;
+}
+#benchmarks {
+  margin-top: 18px;
+}
+#benchmarks th:first-child {
+  width: 36%;
+}
+#benchmarks td,
+#benchmarks thead th:not(:first-child) {
+  text-align: center;
+}
+#benchmarks td {
+  font-size: 1.13rem;
+}
+#benchmarks td:nth-child(3),
+#benchmarks thead th:nth-child(3) {
+  background: #e4f4c3;
+  color: #234931;
+}
+#benchmarks tbody th {
+  font-size: 0.94rem;
+}
+#contrast {
+  color: var(--ink);
+  font-weight: 600;
+  margin-top: 16px;
+}
+ol {
+  padding-left: 24px;
+  margin-top: 16px;
+  max-width: 89ch;
+}
+ol li + li {
+  margin-top: 11px;
+}
+#sourceControl {
+  margin: 16px 0;
+}
+#sourceControl input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--a);
+  flex: none;
+}
+summary {
+  padding: 9px 0;
+  cursor: pointer;
+  font-weight: 630;
+}
+details {
+  border-top: 1px solid #cad7d0;
+}
+details p {
+  margin: 2px 0 17px;
+  color: var(--muted);
+  max-width: 91ch;
+  line-height: 1.58;
+  font-size: 0.94rem;
+}
+.sources {
+  flex-wrap: wrap;
+  gap: 9px 23px;
+  padding-top: 9px;
+}
+footer {
+  border-top: 1px solid #c2d1c5;
+  font-size: 0.86rem;
+  color: #496060;
+  padding: 22px 0 42px;
+}
+footer div {
+  max-width: 100ch;
+}
+#import {
+  background: white;
+  padding: 21px 24px;
+  border-radius: 14px;
+  border: 1px solid #ccd8ce;
+  margin-bottom: 18px;
+}
+.ownhead {
+  align-items: start;
+}
+.ownhead .text {
+  flex: none;
+}
+#import details {
+  margin-top: 12px;
+}
+textarea,
+pre {
+  font: 0.91rem/1.5 var(--mono);
+  color: #17373b;
+  border: 1px solid #adbcb5;
+  padding: 14px;
+  width: 100%;
+  border-radius: 11px;
+  background: #f8faf6;
+}
+textarea {
+  resize: vertical;
+  display: block;
+  margin: 6px 0 14px;
+  min-height: 100px;
+}
+textarea::placeholder {
+  color: #596965;
+}
+#first,
+.tools,
+.tools > div,
+.ownhead,
+.ruleline {
+  flex-wrap: wrap;
+}
+.ownhead > div:first-child {
+  flex: 1 1 400px;
+}
+#error {
+  color: #873716 !important;
+  background: #fff1db;
+  border-left: 4px solid #a43f19;
+  padding: 12px;
+}
+dialog {
+  border: 1px solid #c4cec8;
+  border-radius: 18px;
+  max-height: 90dvh;
+  overflow: auto;
+  width: min(640px, 94vw);
+  padding: 24px;
+  color: var(--ink);
+}
+dialog::backdrop {
+  background: #162929ad;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 42dvh;
+  overflow: auto;
+  font-size: 0.85rem;
+}
+@media (max-width: 920px) {
+  #cards {
+    gap: 10px;
+  }
+  .metric {
+    padding: 15px;
+  }
+  .metricHead h2 {
+    font-size: 1.01rem;
+  }
+  .tally strong {
+    font-size: 1.58rem;
+  }
+  #events {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 720px) {
+  .bar {
+    min-height: 56px;
+  }
+  .logo {
+    font-size: 1.09rem;
+    gap: 6px;
+  }
+  .logo svg {
+    width: 26px;
+    height: 31px;
+  }
+  nav {
+    gap: 15px;
+  }
+  nav a,
+  nav button {
+    font-size: 0.85rem;
+  }
+  .intro {
+    padding: 24px 0 20px;
+  }
+  h1,
+  h1:lang(zh-Hans) {
+    font-size: clamp(1.84rem, 7.6vw, 2.75rem);
+    margin: 9px 0;
+  }
+  .intro p {
+    font-size: 0.97rem;
+  }
+  .overline {
+    font-size: 0.74rem;
+    gap: 9px;
+  }
+  .rack {
+    gap: 6px 12px;
+  }
+  .rack a {
+    font-size: 0.81rem;
+  }
+  .mode button {
+    font-size: 0.89rem;
+    padding: 8px 13px;
+  }
+  .pickers {
+    grid-template-columns: minmax(0, 1fr) 35px;
+    gap: 8px;
+    padding: 13px var(--pad);
+  }
+  .pickers label {
+    gap: 8px;
+  }
+  .pickers select {
+    font-size: 1rem;
+    padding-block: 8px;
+  }
+  #swap {
+    grid-area: 1/2/3/3;
+    padding: 6px;
+    font-size: 1.22rem;
+    transform: rotate(90deg);
+  }
+  .bench {
+    padding-top: 16px;
+  }
+  .timer {
+    gap: 12px;
+  }
+  .top {
+    gap: 10px;
+  }
+  #shortcuts {
+    gap: 6px;
+  }
+  .preset {
+    font-size: 0.85rem;
+    padding: 7px 11px;
+  }
+  .bottom {
+    font-size: 0.79rem;
+  }
+  #cards {
+    gap: 8px;
+    margin: 14px 0 11px;
+  }
+  .metric {
+    padding: 11px;
+    border-radius: 10px;
+  }
+  .metricHead .number {
+    display: none;
+  }
+  .metricHead h2 {
+    font-size: 0.92rem;
+  }
+  .metricHead {
+    min-height: 2.3em;
+    align-items: flex-start;
+  }
+  .metricHead:lang(zh-Hans) {
+    min-height: 0;
+  }
+  .fraction {
+    margin: 11px 0;
+  }
+  .tally {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .tally strong {
+    font-size: 1.32rem;
+  }
+  .track {
+    height: 7px;
+    gap: 3px;
+  }
+  .track.continuous {
+    gap: 0;
+  }
+  .tally .who {
+    width: 19px;
+    height: 19px;
+    border-radius: 5px;
+    font-size: 0.76rem;
+  }
+  .gap {
+    font-size: 0.83rem;
+  }
+  #readout,
+  .callout p,
+  #fine,
+  #small {
+    font-size: 0.85rem;
+  }
+  .callout h2 {
+    font-size: 1.12rem;
+  }
+  .bodybox {
+    padding: 26px 0;
+  }
+  .bodybox > p,
+  .bodybox ol,
+  #import p {
+    font-size: 0.92rem;
+  }
+  #events {
+    margin-top: 12px;
+  }
+  th,
+  td,
+  #events td {
+    padding: 9px 6px;
+    font-size: 0.81rem;
+  }
+  .stamp {
+    gap: 4px;
+  }
+  .rowname {
+    gap: 2px 6px;
+  }
+  #benchmarks th:first-child {
+    width: 36%;
+  }
+  #benchmarks td,
+  #benchmarks tbody th {
+    font-size: 0.83rem;
+  }
+  #benchmarks thead th:not(:first-child) {
+    padding-inline: 2px;
+  }
+  #import,
+  dialog {
+    padding: 16px;
+  }
+  textarea {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 510px) {
+  main,
+  .bar,
+  footer {
+    width: 94%;
+  }
+  nav {
+    gap: 10px;
+  }
+  .bar {
+    gap: 0 5px;
+  }
+  .logo {
+    font-size: 1rem;
+  }
+  .intro p {
+    font-size: 0.94rem;
+  }
+  h1:lang(zh-Hans) {
+    font-size: clamp(1.6rem, 6.88vw, 2.06rem);
+  }
+  .rack a {
+    display: none;
+  }
+  .mode {
+    width: 100%;
+  }
+  .mode button {
+    flex: 1;
+  }
+  #match {
+    --pad: 12px;
+    border-radius: 15px;
+  }
+  .slider {
+    gap: 11px;
+    margin: 9px 0 6px;
+  }
+  .top {
+    display: block;
+  }
+  .timer {
+    justify-content: space-between;
+  }
+  #shortcuts {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-top: 13px;
+    gap: 5px;
+  }
+  #shortcuts .preset {
+    padding: 9px 3px;
+    font-size: clamp(0.74rem, 3.1vw, 0.88rem);
+    word-break: break-all;
+  }
+  #shortcuts:has(:nth-child(4):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .bottom {
+    gap: 9px;
+  }
+  .bottom label {
+    gap: 5px;
+  }
+  .bottom input {
+    width: 86px;
+    padding: 5px 7px;
+  }
+  .bottom > span {
+    flex: 1;
+    text-align: right;
+    text-wrap: balance;
+  }
+  #cards {
+    gap: 6px;
+  }
+  .metric {
+    padding: 10px 9px;
+  }
+  .metricHead h2 {
+    font-size: 0.87rem;
+  }
+  .tally strong {
+    font-size: 1.2rem;
+  }
+  .gap {
+    padding-top: 7px;
+    font-size: 0.76rem;
+  }
+  .tally:is(.tight) strong {
+    font-size: 0.9rem;
+  }
+  .callout {
+    padding-top: 16px;
+  }
+  .team h3 {
+    font-size: 0.98rem;
+  }
+  .ruleline {
+    gap: 7px;
+  }
+  .bodybox > h2,
+  .ruleline h2 {
+    font-size: 1.33rem;
+  }
+  .point {
+    font-size: 0.82rem;
+  }
+  .tools > div,
+  .tools {
+    gap: 9px;
+  }
+  .tools button {
+    font-size: 0.87rem;
+  }
+  #filters button {
+    font-size: 0.81rem;
+    padding: 7px;
+  }
+}
+@media (max-width: 380px) {
+  nav a,
+  nav button {
+    font-size: 0.78rem;
+  }
+  #cards {
+    gap: 5px;
+  }
+  .metric {
+    padding: 9px 7px;
+  }
+  .tally {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .tally strong {
+    font-size: 1.12rem;
+  }
+  .metricHead h2 {
+    font-size: 0.82rem;
+  }
+  .stamp {
+    flex-direction: column;
+    gap: 0;
+  }
+  .rowname {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #jump {
+    gap: 6px;
+  }
+  #jump button {
+    font-size: 0.83rem;
+    padding: 8px;
+  }
+}
+@media print {
+  header,
+  .rack,
+  #import,
+  #swap,
+  .slider,
+  #shortcuts,
+  .bottom,
+  #jump,
+  #flip,
+  #how,
+  #export,
+  #study {
+    display: none;
+  }
+  body {
+    background: white;
+  }
+  #match,
+  .bench,
+  .metric {
+    box-shadow: none;
+    color: #111;
+    background: white;
+  }
+  #readout,
+  #timer {
+    color: #111;
+  }
+  tr,
+  .metric,
+  .team {
+    break-inside: avoid;
+  }
+}
+
+#mix h2 {
+  margin-top: 8px;
+  text-wrap: balance;
+}
+#mixTable {
+  margin: 16px 0 19px;
+}
+#mixTable tbody tr:last-child > * {
+  background: #e8eee8;
+}
+#weightSlider {
+  display: grid;
+  grid-template-columns: minmax(170px, auto) minmax(60px, 1fr) max-content;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0 19px;
+}
+#weightSlider label {
+  font-weight: 690;
+  max-width: 28em;
+}
+#share {
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  accent-color: var(--a);
+  padding: 0;
+  cursor: pointer;
+}
+#beforeAfter {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.mixResult {
+  border-radius: 13px;
+  background: white;
+  padding: 18px 21px;
+  border: 1px solid #ced9d1;
+  display: flex;
+  gap: 6px;
+  flex-direction: column;
+}
+.mixResult:last-child {
+  background: #193c3c;
+  color: #f4ffdd;
+  border-color: #193c3c;
+}
+.mixResult small {
+  font-size: 0.93rem;
+}
+.mixResult b {
+  font-size: clamp(1.03rem, 2.2vw, 1.5rem);
+  word-spacing: 0.09em;
+  letter-spacing: -0.02em;
+}
+.mixResult strong {
+  font-size: 1.03rem;
+}
+#extension {
+  padding: 13px 16px;
+  border-left: 3px solid var(--a);
+  color: var(--ink);
+  background: #e9efe5;
+  margin-top: 17px;
+  font-size: 0.95rem;
+}
+.armCode {
+  flex-basis: 100%;
+  font-weight: 600;
+}
+@media (max-width: 720px) {
+  #weightSlider {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 5px 13px;
+    padding-bottom: 12px;
+  }
+  #weightSlider label {
+    grid-column: 1/-1;
+  }
+  #beforeAfter {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .mixResult {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 12px;
+    gap: 6px;
+  }
+  .mixResult small {
+    grid-column: 1/-1;
+  }
+  .mixResult strong,
+  .mixResult b {
+    font-size: 1rem;
+  }
+  #extension,
+  .mixResult small {
+    font-size: 0.89rem;
+  }
+}
+@media print {
+  #weightSlider input,
+  #weightSlider button {
+    display: none;
+  }
+  .mixResult:last-child {
+    background: white;
+    color: black;
+  }
+}
+</style>
+</head>
+<body spellcheck="false">
+<header><div class="bar">
+<a class="logo" id="back" href="https://tryu-ai.github.io/robot-shiftmix/">
+<svg width="32" height="36" viewBox="0 0 32 36" aria-hidden="true"><circle cx="16" cy="20" r="13" stroke="currentColor" stroke-width="3" fill="none"/><path d="M11 2h10M16 2v5M26 10l3-3M16 11v9l6 3" stroke="currentColor" stroke-width="3" fill="none"/></svg>ShiftMix</a>
+<nav><button id="lang" type="button"></button><a id="offline" href="index.html" download="shiftmix-clock.html"><span data-t="9">离线版</span> ↓</a><a href="https://github.com/tryu-ai/robot-shiftmix/tree/main/clock" target="_blank" rel="noreferrer noopener">GitHub ↗</a></nav>
+</div></header>
+<main>
+<noscript>JavaScript is required. 请启用本地 JavaScript。</noscript>
+<section class="intro">
+<div class="overline"><i></i><span id="eyebrow"></span></div>
+<h1 id="hero"></h1>
+<p id="lead"></p>
+</section>
+<div class="rack">
+<div class="mode" role="group" data-aria="0" aria-label="选择数据">
+<button id="paper" type="button"><span data-t="10">真机试验</span></button>
+<button id="mine" type="button"><span data-t="11">我的 CSV</span></button>
+</div>
+<a id="method" href="#how"><span data-t="12">这些时间从哪里来？</span> ↓</a>
+</div>
+<div id="import" hidden>
+<div class="ownhead"><div><h2><span data-t="13">一次试验写一行</span></h2><p><span data-t="14">用代号分组。按同一起点填写经过的秒数，最终成功记 1，失败记 0，不知道记 ?。缺失的试验也请保留占位行。</span></p></div>
+<button class="text" type="button" id="example"><span data-t="15">下载格式样例</span> ↓</button></div>
+<p><span data-t="16">可在末尾加第六列 stratum，逐行写下工位、左右臂或难度代号。最多 8 类。选择两组后，可以在同一构成下比较按时结束且成功的比例。</span></p>
+<details><summary><span data-t="17">字段、上限和使用边界</span></summary><p><span data-t="18">按下方五列输入。first_s、last_s 和 end_s 分别记录首次报告、末次报告和流程结束的用时。没有合适的事件就用 ? 代替。每组用相同任务、相同起止规则，每行代表一次独立试验。最多 32 组、2 万行、2 MiB，秒数上限 604800，最多六位小数。UTF-8 英文逗号或制表符分隔，不含引号和空行。组名限 40 个字符，可用字母、汉字、数字及部分标点。</span></p></details>
+<label class="sr" for="paste"><span data-t="19">试验 CSV</span></label>
+<textarea id="paste" autocapitalize="off" autocorrect="off" autocomplete="off" rows="5" placeholder="group,success,first_s,last_s,end_s&#10;A,1,590,637,660&#10;A,0,480,490,502&#10;B,1,450,460,499&#10;B,?,?,?,?" maxlength="2097153"></textarea>
+<div class="tools"><div><button class="primary" type="button" id="apply"><span data-t="20">计算</span></button>
+<button class="ghost" type="button" id="choose"><span data-t="21">打开文件</span></button>
+<input type="file" id="file" accept=".csv,.tsv,.txt,text/plain,text/csv" hidden>
+<button class="text" type="button" id="fill"><span data-t="22">填入示例</span></button></div>
+<button class="text" type="button" id="clear"><span data-t="23">清空</span></button></div>
+<p class="muted"><span data-t="24">仅在本机处理。切回真机试验会清除这栏输入与结果。请勿输入身份、机密或原始日志。</span></p>
+<p id="error" role="alert" hidden></p>
+</div>
+<div id="work">
+<div id="match">
+<div class="pickers">
+<label><b class="who">A</b><select id="left" data-aria="1" aria-label="甲组"></select></label>
+<button type="button" id="swap" data-aria="2" aria-label="交换甲乙">⇄</button>
+<label id="rightLabel"><b class="who other">B</b><select id="right" data-aria="3" aria-label="乙组"></select></label>
+</div>
+<div class="bench">
+<div class="top">
+<div class="timer"><span><span data-t="25">时限</span></span><output id="timer" for="range"></output></div>
+<div id="shortcuts"></div>
+</div>
+<div class="slider">
+<button id="minus" type="button" data-aria="4" aria-label="减一秒">−</button>
+<div><input id="range" type="range" min="0" step="1" value="600" max="1000" data-aria="5" aria-label="时限，单位秒"></div>
+<button id="plus" type="button" data-aria="6" aria-label="加一秒">+</button>
+</div>
+<div class="bottom"><label><span data-t="26">精确到秒</span> <input id="seconds" type="number" min="0" max="604800" step="1" inputmode="numeric" value="600"></label><span><span data-t="27">含截止时刻，最终失败均不计入</span></span></div>
+<div id="cards"></div>
+<p id="verbal" class="sr" role="status"></p>
+<div id="readout"></div>
+</div>
+<div class="callout">
+<div><h2 id="rangeQuestion"><span data-t="28">换个计时点，谁在前？</span></h2><p id="guide"></p></div>
+<div id="jump"></div>
+</div>
+<p id="fine"></p>
+</div>
+<section class="bodybox" id="mix" hidden>
+<div class="overline" id="mixClock"></div>
+<h2 id="mixTitle"></h2>
+<p id="mixContext"></p>
+<div id="mixTable"></div>
+<div id="reweight">
+<div id="weightSlider"><label for="share" id="shareLabel"></label>
+<input type="range" id="share" min="0" max="100" step="1" value="50">
+<button class="ghost" type="button" id="even"><span data-t="29">各一半</span></button></div>
+<div id="beforeAfter" role="status"></div>
+</div>
+<p id="mixLimit"></p>
+<p id="extension" hidden><span data-t="30">固定看十分钟的案例。再查作者补跑的 15 条记录。每档合并到 10 次，只看 10 分钟内会话是否结束，左右臂各占一半时，high 为 40%，medium 约为 58.3%。这个例子的先后变化消失了。补跑没有同口径的人工成功标签，不能据此计算按时成功。</span> <a href="https://github.com/tryu-ai/robot-shiftmix/tree/main/clock/study#extra" rel="noreferrer noopener" target="_blank"><span data-t="31">检查全部记录</span> ↗</a></p>
+</section>
+<section class="bodybox" id="rows">
+<div class="ruleline"><h2><span data-t="32">逐次核对</span></h2>
+<button class="text" type="button" id="export"><span data-t="33">预览汇总</span> ↗</button></div>
+<p id="sourceLine"></p>
+<div id="filters" role="group" data-aria="7" aria-label="筛查记录">
+<button id="allRows" type="button"></button>
+<button id="splitRows" type="button"></button>
+<button id="openRows" type="button"></button>
+</div>
+<p id="why"></p>
+<div id="events"></div>
+<div id="flip"><button id="prior" type="button" class="ghost"><span data-t="34">上一页</span></button><button id="more" type="button" class="ghost"><span data-t="35">下一页</span></button></div>
+<p id="small"></p>
+</section>
+</div>
+<section class="bodybox" id="study">
+<div class="overline">AGENT AS POLICY　/　2026</div>
+<h2><span data-t="36">五组全拿满分，按时结束的各有几次？</span></h2>
+<p><span data-t="37">作者选入数据集的双对装配模型对比记录有 37 条。下表仅看各有 5 次且全部成功的五组，把这批记录换上同样的时限。计时取整个会话。</span></p>
+<div id="benchmarks"></div>
+<p id="contrast"></p>
+<p><span data-t="38">这是小样本描述。组别间的机械臂侧别、工具、运行环境和推理设置可能不同。没有测定真实工厂产能，也无法单独归因于模型。</span></p>
+</section>
+<section id="how" class="bodybox">
+<h2><span data-t="39">这些时间从哪里来？</span></h2>
+<p><span data-t="40">每次试验最终是否成功，沿用来源给出的结果。把结束后才知道的标签放回三个时间点做对照，不能证明当时已经知道结果或实物动作已经完成。</span></p>
+<ol>
+<li><span data-t="41">首次报告。原脚本识别的最后一次运动之后，首个符合条件的报告写入请求对应的时刻。Codex 取创建时间或事件时间，Opus 取写入所在轮次的起始时间。</span></li>
+<li><span data-t="42">末次报告。同一规则下最后一次符合条件的报告写入时刻。它可能反映后续补充或更正。</span></li>
+<li><span data-t="43">会话结束。数据集记录的整个会话用时。这一项包含报告之外的时间。</span></li>
+</ol>
+<p><span data-t="44">默认都从数据集给出的会话起点计时。报告原表另有任务起点，二者最多相差 2.63 秒。切换起点后重算前两列，第三列固定。</span></p>
+<div id="sourceControl"><label><input id="taskOrigin" type="checkbox"> <span data-t="45">前两列改用原表任务起点</span></label></div>
+<details><summary><span data-t="46">缺失记录怎样计分？</span></summary>
+<p><span data-t="47">有 6 组、30 条能同时匹配到报告时间与会话用时。另外两组分别只公开了 4 条和 3 条会话，报告表没有对应行。按每组 5 条保留缺失位置。范围下限只数确认满足条件的记录，上限把不能排除的情况也包括在内。各列独立计算，不用另一列推断事件一定发生过，也不从论文总分倒填逐条结果。</span></p></details>
+<details><summary><span data-t="48">隐私与复算</span></summary>
+<p><span data-t="49">页面没有遥测或持久存储。导入和计算不联网，访问网页、下载页面和点击外链会联网。敏感资料请使用断网的可信环境，注意扩展、输入法和屏幕共享。检查单不含行数据或组名，计数也可能敏感。</span></p></details>
+<p class="sources"><a href="https://arxiv.org/abs/2609.12541" target="_blank" rel="noreferrer noopener"><span data-t="50">论文</span> ↗</a>
+<a href="https://huggingface.co/datasets/Agent-as-Policy/agent-as-policy/tree/bc7cd0c957528eae309e724970c758906ba54d5e" target="_blank" rel="noreferrer noopener"><span data-t="51">原始数据</span> ↗</a>
+<a href="https://github.com/agent-as-policy-2026/agent-as-policy/blob/ec6cba9de4de24060ad9bb10e89e666da6fd8b06/agp/paper_runs/table2_metrics.csv" target="_blank" rel="noreferrer noopener"><span data-t="52">计时原表</span> ↗</a>
+<a href="https://github.com/tryu-ai/robot-shiftmix/tree/main/clock/study" target="_blank" rel="noreferrer noopener"><span data-t="53">复算和限制</span> ↗</a></p>
+</section>
+</main>
+<footer><div><span data-t="54">独立复算。图表由 Jia、Lin、Zhang、Zhang 和 Jiang 的 Agent as Policy 数据及 AgP 计时表整理得到。</span>
+<a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer noopener" target="_blank">CC BY 4.0</a> · <a href="https://github.com/tryu-ai/robot-shiftmix/tree/main/clock/NOTICE" target="_blank" rel="noreferrer noopener">NOTICE</a> · <a href="https://github.com/tryu-ai/robot-shiftmix/tree/main/clock" target="_blank" rel="noreferrer noopener">Apache-2.0</a></div></footer>
+<dialog id="dialog" aria-labelledby="summaryTitle">
+<div class="ruleline"><h2 id="summaryTitle"><span data-t="55">汇总检查单</span></h2><button id="close" type="button" class="text"><span data-t="56">关闭</span></button></div>
+<p><span data-t="57">保留时限、计时规则、组别顺序、计数、分类权重与比较，包含筛选隐藏的记录。yes 为确定次数，maybe 为尚不能排除的额外次数。小组计数也可能敏感，保存前请检查。</span></p>
+<pre tabindex="0" id="dump" role="region" data-aria="8" aria-label="检查单 JSON"></pre>
+<button class="primary" id="save" type="button"><span data-t="58">保存 JSON</span></button>
+</dialog>
+<script id="attribution" type="text/plain">ShiftMix · Five for five. By when?
+Original software and analysis by tryu-ai, 2026. Apache License 2.0.
+Developed with AI assistance. No affiliation with or endorsement by the
+researchers, model providers, platform or equipment manufacturers.
+
+Data attribution and changes
+
+Agent as Policy for Robotic Manipulation
+Mengzhao Jia, Yang Lin, Xixin Zhang, Zhihan Zhang and Meng Jiang, 2026.
+https://arxiv.org/abs/2609.12541
+https://agent-as-policy-2026.github.io/
+Agent-as-Policy/agent-as-policy, revision bc7cd0c957528eae309e724970c758906ba54d5e
+https://huggingface.co/datasets/Agent-as-Policy/agent-as-policy/tree/bc7cd0c957528eae309e724970c758906ba54d5e
+Dataset licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+
+Agent as Policy (AgP)
+Copyright (c) 2026 Yang Lin and the AgP authors
+https://github.com/agent-as-policy-2026/agent-as-policy/blob/ec6cba9de4de24060ad9bb10e89e666da6fd8b06/agp/paper_runs/table2_metrics.csv
+The six Astra result tables are listed in study/extra-sources.json at
+https://github.com/agent-as-policy-2026/agent-as-policy/tree/ec6cba9de4de24060ad9bb10e89e666da6fd8b06/agp/paper_runs
+See the upstream Apache License 2.0 and NOTICE at that revision.
+https://github.com/agent-as-policy-2026/agent-as-policy/blob/ec6cba9de4de24060ad9bb10e89e666da6fd8b06/NOTICE
+
+We matched published table rows, extracted outcomes, provenance, durations
+and report boundaries, removed identifiers and absolute timestamps, and
+computed elapsed times, counts and deadline comparisons. The small study CSVs,
+example.csv, arm-example.csv, comparison.csv, derived JSON, preview charts and embedded sample data include
+adaptations of CC BY 4.0 data. Retain the source attribution, license links,
+change notes and applicable Apache notices on reuse. The original datasets,
+code and third-party marks retain their own terms. No source prompts, images,
+session traces, commands, videos or source code from the experiments are bundled.
+The two missing trial groups contain explicitly unknown slots for sensitivity
+analysis. These do not describe additional observed trials.
+
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+</script>
+<script>"use strict";
+const CONFIG={"titles":["五次全成，十分钟内呢？ · ShiftMix","Five for five. By when? · ShiftMix"],"zh":true,"example":"group,success,first_s,last_s,end_s,stratum\nC1,1,535.312715,535.312715,571,right\nC1,1,590.93892,637.377159,660,right\nC1,1,541.465453,541.465453,589,left\nC1,1,581.23639,581.23639,615,right\nC1,1,476.575807,476.575807,514,left\nC2,1,380.215043,380.215043,423,left\nC2,1,926.615562,926.615562,975,right\nC2,1,529.592743,529.592743,573,left\nC2,1,456.886263,456.886263,499,left\nC2,1,460.073028,460.073028,499,left\n","citation":"Adapted from Agent as Policy, Jia, Lin, Zhang, Zhang and Jiang (2026), CC BY 4.0, and AgP table 2 metrics, Apache-2.0. https://arxiv.org/abs/2609.12541 · https://huggingface.co/datasets/Agent-as-Policy/agent-as-policy/tree/bc7cd0c957528eae309e724970c758906ba54d5e · https://github.com/agent-as-policy-2026/agent-as-policy/blob/ec6cba9de4de24060ad9bb10e89e666da6fd8b06/agp/paper_runs/table2_metrics.csv · https://creativecommons.org/licenses/by/4.0/","groups":[{"name":"GPT-6 Astra · high","rows":[{"ok":1,"times":[535312715,535312715,571000000],"offset":1309000,"stratum":"right"},{"ok":1,"times":[590938920,637377159,660000000],"offset":783000,"stratum":"right"},{"ok":1,"times":[541465453,541465453,589000000],"offset":1273000,"stratum":"left"},{"ok":1,"times":[581236390,581236390,615000000],"offset":376000,"stratum":"right"},{"ok":1,"times":[476575807,476575807,514000000],"offset":1118000,"stratum":"left"}]},{"name":"GPT-6 Astra · medium","rows":[{"ok":1,"times":[380215043,380215043,423000000],"offset":568000,"stratum":"left"},{"ok":1,"times":[926615562,926615562,975000000],"offset":177000,"stratum":"right"},{"ok":1,"times":[529592743,529592743,573000000],"offset":2630000,"stratum":"left"},{"ok":1,"times":[456886263,456886263,499000000],"offset":947000,"stratum":"left"},{"ok":1,"times":[460073028,460073028,499000000],"offset":1337000,"stratum":"left"}]},{"name":"GPT-6 Astra · low","rows":[{"ok":1,"times":[447297448,447297448,483000000],"offset":504000,"stratum":"left"},{"ok":1,"times":[1141879483,1141879483,1186000000],"offset":1434000,"stratum":"right"},{"ok":1,"times":[363393819,363393819,394000000],"offset":1365000,"stratum":"left"},{"ok":1,"times":[379739891,379739891,408000000],"offset":1914000,"stratum":"left"},{"ok":1,"times":[657193849,657193849,690000000],"offset":1124000,"stratum":"right"}]},{"name":"GPT-5.6 Sol · high","rows":[{"ok":1,"times":[910925454,910925454,949000000],"offset":1110000,"stratum":"left"},{"ok":1,"times":[929167169,929167169,1008000000],"offset":1043000,"stratum":"left"},{"ok":1,"times":[1080447310,1156645202,1188000000],"offset":876000,"stratum":"left"},{"ok":1,"times":[689426027,738850166,769000000],"offset":1433000,"stratum":"left"},{"ok":1,"times":[500816658,544540930,573000000],"offset":843000,"stratum":"left"}]},{"name":"Claude Opus 5 · high","rows":[{"ok":1,"times":[1150264000,1150264000,1203000000],"offset":0,"stratum":"left"},{"ok":1,"times":[1913786000,1913786000,1996000000],"offset":0,"stratum":"right"},{"ok":1,"times":[863820000,863820000,919000000],"offset":0,"stratum":"left"},{"ok":1,"times":[1530205000,1530205000,1576000000],"offset":0,"stratum":"right"},{"ok":1,"times":[1200617000,1200617000,1279000000],"offset":0,"stratum":"left"}]},{"name":"Claude Fable 5.1 · high","rows":[{"ok":1,"times":[null,null,1635000000]},{"ok":1,"times":[null,null,2445000000]},{"ok":1,"times":[null,null,1200000000]},{"ok":0,"times":[null,null,2401000000]},{"ok":null,"times":[null,null,null]}]},{"name":"GPT-5.6 Terra · high","rows":[{"ok":0,"times":[1827365085,1827365085,1879000000],"offset":1680000,"stratum":"left"},{"ok":0,"times":[1291936744,1324581746,1353000000],"offset":901000,"stratum":"left"},{"ok":0,"times":[1284393082,1284393082,1323000000],"offset":624000,"stratum":"left"},{"ok":1,"times":[1097437188,1140269901,1158000000],"offset":737000,"stratum":"left"},{"ok":0,"times":[866136077,866136077,903000000],"offset":1202000,"stratum":"left"}]},{"name":"GPT-5.6 Luna · high","rows":[{"ok":0,"times":[null,null,2581000000]},{"ok":0,"times":[null,null,5411000000]},{"ok":0,"times":[null,null,963000000]},{"ok":null,"times":[null,null,null]},{"ok":null,"times":[null,null,null]}]}]};
+const DICT=[["选择数据","Data source"],["甲组","Group A"],["交换甲乙","Swap groups"],["乙组","Group B"],["减一秒","One second earlier"],["时限，单位秒","Deadline in seconds"],["加一秒","One second later"],["筛查记录","Review trials"],["检查单 JSON","Report JSON"],["离线版","Offline"],["真机试验","Robot trials"],["我的 CSV","My CSV"],["这些时间从哪里来？","What do these clocks measure?"],["一次试验写一行","One row per trial"],["用代号分组。按同一起点填写经过的秒数，最终成功记 1，失败记 0，不知道记 ?。缺失的试验也请保留占位行。","Use group codes and elapsed seconds from one start. Enter 1 for final success, 0 for failure, ? for unknown. Include a placeholder for every missing trial."],["下载格式样例","Example CSV"],["可在末尾加第六列 stratum，逐行写下工位、左右臂或难度代号。最多 8 类。选择两组后，可以在同一构成下比较按时结束且成功的比例。","Add an optional sixth column named stratum for station, arm or difficulty codes. Use up to eight categories and one code per row. Compare two groups at the same mix of categories."],["字段、上限和使用边界","Format and limits"],["按下方五列输入。first_s、last_s 和 end_s 分别记录首次报告、末次报告和流程结束的用时。没有合适的事件就用 ? 代替。每组用相同任务、相同起止规则，每行代表一次独立试验。最多 32 组、2 万行、2 MiB，秒数上限 604800，最多六位小数。UTF-8 英文逗号或制表符分隔，不含引号和空行。组名限 40 个字符，可用字母、汉字、数字及部分标点。","Use the five columns shown. first_s, last_s and end_s measure elapsed time to first report, final report and process end. Use ? for unavailable times. Compare like tasks, boundaries and independent trials. Up to 32 groups, 20,000 rows, 2 MiB, 604800 seconds and six decimals. Use UTF-8 comma or tab separated text, without quotes or blank rows. Use group codes of up to 40 letters, digits and simple punctuation."],["试验 CSV","Trial CSV"],["计算","Compare"],["打开文件","Open file"],["填入示例","Fill sample"],["清空","Clear"],["仅在本机处理。切回真机试验会清除这栏输入与结果。请勿输入身份、机密或原始日志。","Local only. Switching back to robot trials clears this input and result. Exclude identifiers, secrets and raw logs."],["时限","Deadline"],["精确到秒","Seconds"],["含截止时刻，最终失败均不计入","Inclusive cutoff. Final failures never count."],["换个计时点，谁在前？","When does the order change?"],["各一半","50/50"],["固定看十分钟的案例。再查作者补跑的 15 条记录。每档合并到 10 次，只看 10 分钟内会话是否结束，左右臂各占一半时，high 为 40%，medium 约为 58.3%。这个例子的先后变化消失了。补跑没有同口径的人工成功标签，不能据此计算按时成功。","For the ten-minute example, check 15 additional runs from the authors. With ten runs per setting and equal arm weights, 40% of high sessions and about 58.3% of medium sessions ended by ten minutes. The reversal disappears in this check. Extra runs lack comparable human labels. This measures endings alone."],["检查全部记录","Check all runs"],["逐次核对","Check each trial"],["预览汇总","Review summary"],["上一页","Previous"],["下一页","Next"],["五组全拿满分，按时结束的各有几次？","Five perfect scores. How many sessions ended on time?"],["作者选入数据集的双对装配模型对比记录有 37 条。下表仅看各有 5 次且全部成功的五组，把这批记录换上同样的时限。计时取整个会话。","The dataset selects 37 model-comparison records for two-pair assembly. Here are the five groups with five successes out of five. Each column uses the full session duration and the same cutoff for every group."],["这是小样本描述。组别间的机械臂侧别、工具、运行环境和推理设置可能不同。没有测定真实工厂产能，也无法单独归因于模型。","Small descriptive samples. Arms, tools, runtimes and reasoning settings can differ. These results cannot establish factory throughput or isolate a model effect."],["这些时间从哪里来？","What do these clocks measure?"],["每次试验最终是否成功，沿用来源给出的结果。把结束后才知道的标签放回三个时间点做对照，不能证明当时已经知道结果或实物动作已经完成。","Each trial keeps its final published outcome. We look back at three recorded events. This cannot show when success became known or when the physical task was complete."],["首次报告。原脚本识别的最后一次运动之后，首个符合条件的报告写入请求对应的时刻。Codex 取创建时间或事件时间，Opus 取写入所在轮次的起始时间。","First report uses the first qualifying report request after the last motion identified by the source script. Codex uses request creation or event time. Opus uses the start of the turn containing the write."],["末次报告。同一规则下最后一次符合条件的报告写入时刻。它可能反映后续补充或更正。","Last report uses the final such request. That can include a revision."],["会话结束。数据集记录的整个会话用时。这一项包含报告之外的时间。","Session end uses the duration of the whole recorded session, including time outside the report."],["默认都从数据集给出的会话起点计时。报告原表另有任务起点，二者最多相差 2.63 秒。切换起点后重算前两列，第三列固定。","The default clocks start at the dataset session start. The source table uses a task start up to 2.63 seconds later. Switching origins changes the first two clocks only."],["前两列改用原表任务起点","Use the source task start for reports"],["缺失记录怎样计分？","How are missing records treated?"],["有 6 组、30 条能同时匹配到报告时间与会话用时。另外两组分别只公开了 4 条和 3 条会话，报告表没有对应行。按每组 5 条保留缺失位置。范围下限只数确认满足条件的记录，上限把不能排除的情况也包括在内。各列独立计算，不用另一列推断事件一定发生过，也不从论文总分倒填逐条结果。","Six groups have 30 matched rows. Two other groups have four and three released sessions and no corresponding report rows. Keep five slots per group. Ranges span definite hits to all possible hits. Each clock is evaluated separately. We do not infer events from another column or reconstruct individual outcomes from an aggregate score."],["隐私与复算","Privacy and replay"],["页面没有遥测或持久存储。导入和计算不联网，访问网页、下载页面和点击外链会联网。敏感资料请使用断网的可信环境，注意扩展、输入法和屏幕共享。检查单不含行数据或组名，计数也可能敏感。","No telemetry or persistent app storage. Import and comparison are local. Loading this site, downloading pages and opening external links use the network. Use a trusted offline environment and consider extensions, input methods and screen sharing. Reports omit rows and group names. Counts may still be sensitive."],["论文","Paper"],["原始数据","Dataset"],["计时原表","Report times"],["复算和限制","Replay and limits"],["独立复算。图表由 Jia、Lin、Zhang、Zhang 和 Jiang 的 Agent as Policy 数据及 AgP 计时表整理得到。","Independent analysis. Charts adapted from Agent as Policy by Jia, Lin, Zhang, Zhang and Jiang and from the AgP metrics table."],["汇总检查单","Summary report"],["关闭","Close"],["保留时限、计时规则、组别顺序、计数、分类权重与比较，包含筛选隐藏的记录。yes 为确定次数，maybe 为尚不能排除的额外次数。小组计数也可能敏感，保存前请检查。","Deadline, clocks, group positions, counts, category weights and comparisons include filtered-out trials. The yes field counts definite hits, maybe counts additional possible hits. Small group counts can be sensitive. Check before saving."],["保存 JSON","Save JSON"]];
+// SPDX-License-Identifier: Apache-2.0
+// All comparisons use integer microseconds. Deadlines are inclusive whole seconds.
+"use strict";
+const TrialClock = (() => {
+  const SECOND = 1_000_000,
+    MAX = 604800,
+    LIMIT = 20000,
+    SIZE = 2 * 1024 * 1024;
+  const HEADER = "group,success,first_s,last_s,end_s";
+  const STRATIFIED = HEADER + ",stratum";
+  const KEYS = ["first", "last", "end"];
+  function stop(code, line = 0) {
+    const error = new Error(code);
+    error.code = code;
+    error.line = line;
+    throw error;
+  }
+  function time(s, line) {
+    if (s === "?" || s === "") return null;
+    if (!/^(?:0|[1-9]\d{0,5})(?:\.\d{1,6})?$/.test(s)) stop("time", line);
+    const [sec, frac = ""] = s.split(".");
+    const us = Number(sec) * SECOND + Number(frac.padEnd(6, "0"));
+    if (us > MAX * SECOND) stop("time", line);
+    return us;
+  }
+  function parse(raw) {
+    if (typeof raw !== "string") stop("csv");
+    if (raw.length > SIZE || new TextEncoder().encode(raw).length > SIZE) stop("size");
+    if (raw.startsWith("\ufeff")) raw = raw.slice(1);
+    let end = raw.length;
+    while (end && (raw[end - 1] === "\r" || raw[end - 1] === "\n")) end--;
+    const lines = raw.slice(0, end).split(/\r\n|\n|\r/, LIMIT + 2);
+    if (lines.length > LIMIT + 1) stop("rows");
+    const delimiter = lines[0].includes("\t") ? "\t" : ",";
+    const fields = lines[0].split(delimiter, 7).map((v) => v.trim());
+    const stratified = fields.length === 6 && fields.join(",") === STRATIFIED;
+    if (!stratified && (fields.length !== 5 || fields.join(",") !== HEADER)) stop("header", 1);
+    const labels = new Set();
+    const simple = /^[\p{L}\p{N}][\p{L}\p{M}\p{N} ._()-]{0,39}$/u;
+    if (lines.length === 1) stop("empty");
+    const groups = new Map();
+    for (let i = 1; i < lines.length; i++) {
+      const line = i + 1;
+      const fields = lines[i].split(delimiter, 7).map((t) => t.trim());
+      if (fields.length !== (stratified ? 6 : 5)) stop("columns", line);
+      let stratum;
+      if (stratified) {
+        stratum = fields.pop();
+        if (!simple.test(stratum)) stop("stratum", line);
+        labels.add(stratum);
+        if (labels.size > 8) stop("strata", line);
+      }
+      const [name, flag, ...elapsed] = fields;
+      if (!simple.test(name)) stop("name", line);
+      if (!["?", "0", "1"].includes(flag)) stop("outcome", line);
+      const times = elapsed.map((t) => time(t, line));
+      let prev = 0;
+      for (const t of times) {
+        if (t === null) continue;
+        if (t < prev) stop("order", line);
+        prev = t;
+      }
+      if (!groups.has(name)) {
+        if (groups.size === 32) stop("groups", line);
+        groups.set(name, { name, rows: [] });
+      }
+      const g = groups.get(name);
+      const r = { ok: flag === "?" ? null : Number(flag), times };
+      if (stratified) r.stratum = stratum;
+      g.rows.push(r);
+    }
+    return Array.from(groups.values());
+  }
+  const blank = () => ({ yes: 0, maybe: 0 });
+  function score(row, k, seconds) {
+    if (row.ok === 0) return 0;
+    const t = row.times[k];
+    if (t === null) return null;
+    if (t > seconds * SECOND) return 0;
+    return row.ok === 1 ? 1 : null;
+  }
+  // One row can have both flags if two known times straddle the deadline
+  // and the third time is not recorded.
+  function flags(row, seconds) {
+    const first = score(row, 0, seconds),
+      last = score(row, 1, seconds),
+      end = score(row, 2, seconds);
+    const split = (first === 1 || last === 1 || end === 1) && (first === 0 || last === 0 || end === 0);
+    const open = first === null || last === null || end === null;
+    return (split ? 1 : 0) + (open ? 2 : 0);
+  }
+  function totals(g, seconds) {
+    if (!Number.isSafeInteger(seconds) || seconds < 0 || seconds > MAX) stop("deadline");
+    const out = [blank(), blank(), blank()];
+    const final = blank();
+    const missing = [0, 0, 0];
+    let split = 0,
+      open = 0;
+    for (const r of g.rows) {
+      const f = flags(r, seconds);
+      if (f & 1) split++;
+      if (f & 2) open++;
+      if (r.ok === 1) final.yes++;
+      if (r.ok === null) final.maybe++;
+      for (let j = 0; j < 3; j++) {
+        if (r.times[j] === null) missing[j]++;
+        const v = score(r, j, seconds);
+        if (v === null) out[j].maybe++;
+        if (v === 1) out[j].yes++;
+      }
+    }
+    return { n: g.rows.length, final, events: out, missing, split, open };
+  }
+  function compare(a, n, b, m) {
+    if (a.yes * m > (b.yes + b.maybe) * n) return 1;
+    if ((a.yes + a.maybe) * m < b.yes * n) return -1;
+    if (!a.maybe && !b.maybe) return 0;
+    return null;
+  }
+  function signs(a, b) {
+    return a.events.map((x, i) => compare(x, a.n, b.events[i], b.n));
+  }
+  // Use transitions, not a per-second scan. Each unknown time is left unknown.
+  // No completion, timeliness or successful outcome is imputed from another clock.
+  function ranges(a, b) {
+    const steps = new Map([[0, []]]);
+    const groups = [a, b];
+    const state = groups.map((g) => ({ n: g.rows.length, events: KEYS.map(blank) }));
+    for (let s = 0; s < 2; s++) {
+      for (const row of groups[s].rows) {
+        if (row.ok === 0) continue;
+        for (let k = 0; k < 3; k++) {
+          const t = row.times[k];
+          const cell = state[s].events[k];
+          if (t === null) {
+            cell.maybe++;
+            continue;
+          }
+          const at = Math.ceil(t / SECOND);
+          if (!steps.has(at)) steps.set(at, []);
+          steps.get(at).push([s, k, row.ok === 1 ? "yes" : "maybe"]);
+        }
+      }
+    }
+    const order = Array.from(steps.keys()).sort((x, y) => x - y);
+    const out = [];
+    for (let i = 0; i < order.length; i++) {
+      const t = order[i];
+      for (const [s, k, f] of steps.get(t)) state[s].events[k][f]++;
+      const q = signs(...state),
+        last = out[out.length - 1];
+      const hi = i + 1 === order.length ? MAX : order[i + 1] - 1;
+      if (last && q.every((v, k) => v === last.signs[k])) last.to = hi;
+      else out.push({ from: t, to: hi, signs: q, reversal: q.includes(1) && q.includes(-1) });
+    }
+    return out;
+  }
+  // Adjacent states may disagree on a third clock while retaining a reversal.
+  // Treat the entire contiguous block as one interval for the reader.
+  function reversals(a, b) {
+    const intervals = [];
+    for (const { from, to, reversal } of ranges(a, b)) {
+      if (!reversal) continue;
+      const last = intervals.at(-1);
+      if (last && last.to + 1 === from) last.to = to;
+      else intervals.push({ from, to });
+    }
+    return intervals;
+  }
+  function max(g) {
+    let n = 0;
+    for (const row of g.rows) for (const t of row.times) if (t !== null) n = Math.max(n, t);
+    return Math.ceil(n / SECOND);
+  }
+  // Compare final success by session end under a common stratum mix. A
+  // snapshot is small enough to recalculate on a slider. Accumulate rational
+  // bounds with BigInt, so displayed rounding never decides the ordering.
+  function standardize(groups, seconds, share = 50) {
+    if (!Number.isInteger(share) || share < 0 || share > 100) stop("share");
+    if (!Number.isInteger(seconds) || seconds < 0 || seconds > MAX) stop("deadline");
+    if (groups.length !== 2) return null;
+    const labels = new Set();
+    const cells = groups.map((g) => {
+      const parts = new Map();
+      for (const row of g.rows) {
+        const s = row.stratum;
+        labels.add(s);
+        if (!parts.has(s)) parts.set(s, { n: 0, ...blank() });
+        const cell = parts.get(s);
+        cell.n++;
+        const v = score(row, 2, seconds);
+        if (v === 1) cell.yes++;
+        if (v === null) cell.maybe++;
+      }
+      return parts;
+    });
+    if (labels.has(undefined) || labels.size < 2) return null;
+    if (labels.size > 8) stop("strata");
+    const names = Array.from(labels).sort();
+    const parts = cells.map((c) => names.map((name) => c.get(name) || { n: 0, ...blank() }));
+    const supported = parts.every((g) => g.every((v) => v.n > 0));
+    const report = { event: "end", order: "stratum codes in UTF-16 sort order", parts, supported };
+    if (supported) {
+      const weights = names.length === 2 ? [share, 100 - share] : names.map(() => 1);
+      const sum = weights.reduce((a, b) => a + b, 0);
+      const exact = parts.map((g) => {
+        let den = 1n,
+          lo = 0n,
+          hi = 0n;
+        for (const [i, c] of g.entries()) {
+          const n = BigInt(c.n),
+            scale = BigInt(weights[i]) * den;
+          lo = lo * n + BigInt(c.yes) * scale;
+          hi = hi * n + BigInt(c.yes + c.maybe) * scale;
+          den *= n;
+        }
+        return { lo, hi, den: den * BigInt(sum) };
+      });
+      const [a, b] = exact;
+      report.weights = weights;
+      report.rate_bounds = exact.map(({ lo, hi, den }) => [
+        Number(lo) / Number(den),
+        Number(hi) / Number(den),
+      ]);
+      report.comparison =
+        a.lo * b.den > b.hi * a.den
+          ? 1
+          : a.hi * b.den < b.lo * a.den
+            ? -1
+            : a.lo === a.hi && b.lo === b.hi
+              ? 0
+              : null;
+    }
+    return { names, report };
+  }
+  function summary(groups, seconds, share = 50) {
+    const entries = groups.map((g, i) => ({ position: i + 1, ...totals(g, seconds) }));
+    const answer = {
+      format: "shiftmix/clock-1",
+      deadline_seconds: seconds,
+      inclusive: true,
+      meaning: "Final label and recorded event at or before deadline. Unknowns are left open.",
+      event_order: KEYS,
+      groups: entries,
+    };
+    if (entries.length === 2) {
+      answer.rate_comparison = signs(...entries);
+      const mix = standardize(groups, seconds, share);
+      if (mix) answer.common_mix = mix.report;
+    }
+    return answer;
+  }
+  return {
+    HEADER,
+    STRATIFIED,
+    SIZE,
+    LIMIT,
+    MAX,
+    SECOND,
+    KEYS,
+    parse,
+    score,
+    flags,
+    totals,
+    compare,
+    signs,
+    ranges,
+    reversals,
+    max,
+    standardize,
+    summary,
+  };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = TrialClock;
+
+// SPDX-License-Identifier: Apache-2.0
+"use strict";
+(() => {
+  const H = TrialClock,
+    $ = (s) => document.getElementById(s);
+  const make = (tag, txt, cls) => {
+    const e = document.createElement(tag);
+    if (txt !== undefined) e.textContent = txt;
+    if (cls) e.className = cls;
+    return e;
+  };
+  function button(s, fn, cls) {
+    const b = make("button", s, cls);
+    b.type = "button";
+    b.onclick = fn;
+    return b;
+  }
+  const base = CONFIG.groups;
+  let groups = base,
+    mine = false,
+    zh = CONFIG.zh,
+    deadline = 600,
+    which = [0, 1],
+    source = false;
+  let table = [],
+    cursor = 0,
+    filter = 0,
+    loadedSample = false,
+    epoch = 0,
+    loading = false,
+    problem = null;
+  const urls = new Set();
+  const t = (a, b) => (zh ? a : b);
+  const label = (i) => "AB"[i];
+  const title = (k) =>
+    t(["首次报告", "末次报告", "会话结束"][k], ["First report", "Last report", "Session end"][k]);
+  const selected = () => which.map((n) => groups[n]);
+  const slots = (v, n) => String(v.yes) + (v.maybe ? "–" + (v.yes + v.maybe) : "") + " / " + n;
+  const pad = (n) => String(n).padStart(2, "0");
+  const clock = (s) => Math.floor(s / 60) + ":" + pad(s % 60);
+  const eventTime = (us) => {
+    const s = Math.floor(us / H.SECOND);
+    const sub = us % H.SECOND;
+    return clock(s) + (sub ? "." + String(sub).padStart(6, "0").replace(/0+$/, "") : "");
+  };
+  const captions = () => t(["首次", "末次", "结束"], ["First", "Last", "End"]);
+  function modeUI() {
+    $("hero").textContent = mine
+      ? t("换个计时点，结果还一样吗？", "When does the result change?")
+      : t("五次全成，十分钟内呢？", "Five for five. By when?");
+    $("lead").textContent = mine
+      ? t(
+          "同一起点，三个计时点。试着只改时限，看看组间差距。",
+          "One start, three clocks. Change only the deadline to compare your results.",
+        )
+      : t(
+          "两组机械臂装配试验，最终都成功 5 次。只换计时点，看谁在前。",
+          "Two robot configurations went 5 for 5 in assembly trials. Change the clock and see which comes out ahead.",
+        );
+    $("eyebrow").textContent = mine
+      ? t("本机计算   /   不上传", "LOCAL FILES   /   NO UPLOAD")
+      : t("双对装配   /   真机数据", "TWO-PAIR ASSEMBLY   /   REAL ROBOT DATA");
+    for (const id of ["paper", "mine"])
+      $(id).setAttribute("aria-pressed", String((id === "mine") === mine));
+    $("import").hidden = !mine;
+    $("study").hidden = mine;
+    $("sourceControl").hidden = mine;
+    $("work").hidden = !groups.length;
+    $("taskOrigin").checked = source;
+    $("apply").disabled = $("choose").disabled = $("fill").disabled = $("paste").disabled = loading;
+    $("error").hidden = !problem && !loading;
+    $("error").textContent = loading
+      ? t("本机读取中…", "Reading locally…")
+      : problem
+        ? errorText(problem)
+        : "";
+  }
+  function language() {
+    const n = zh ? 0 : 1;
+    for (const x of document.querySelectorAll("[data-t]")) x.textContent = DICT[x.dataset.t][n];
+    for (const x of document.querySelectorAll("[data-aria]"))
+      x.setAttribute("aria-label", DICT[x.dataset.aria][n]);
+    document.documentElement.lang = zh ? "zh-Hans" : "en";
+    document.title = CONFIG.titles[n];
+    $("lang").textContent = t("English", "中文");
+    $("lang").lang = t("en", "zh-Hans");
+    $("back").href = "https://tryu-ai.github.io/robot-shiftmix/#" + t("zh", "en");
+    $("offline").hidden = location.protocol === "file:";
+    $("offline").href = (CONFIG.zh ? "../" : "") + (zh ? "zh/" : "") + "index.html";
+    $("offline").download = "shiftmix-clock-" + t("zh", "en") + ".html";
+    modeUI();
+    study();
+    selectOptions();
+  }
+  function selectOptions() {
+    for (const id of ["left", "right"]) $(id).replaceChildren();
+    if (!groups.length) return;
+    $("rightLabel").hidden = $("swap").hidden = groups.length === 1;
+    $("left").parentElement.parentElement.classList.toggle("one", groups.length === 1);
+    for (const [k, id] of ["left", "right"].entries()) {
+      if (which[k] === undefined) continue;
+      $(id).replaceChildren(...groups.map((g, i) => new Option(g.name, String(i))));
+      $(id).value = String(which[k]);
+    }
+    recalc();
+  }
+  function recalc() {
+    const choices = selected();
+    table = choices.length === 2 ? H.reversals(...choices) : [];
+    cursor = 0;
+    const max = Math.max(...choices.map(H.max));
+    const cap = Math.max(max, mine ? 1 : 900, deadline);
+    $("range").max = String(Math.min(H.MAX, cap));
+    $("shortcuts").replaceChildren();
+    const presets = mine
+      ? [Math.floor(max * 0.25), Math.floor(max * 0.5), Math.floor(max * 0.75), max]
+      : [540, 600, 615, 660, 900];
+    for (const s of new Set(presets)) {
+      const b = button(clock(s), () => setDeadline(s), "preset");
+      b.dataset.seconds = String(s);
+      $("shortcuts").append(b);
+    }
+    render(true);
+  }
+  function setDeadline(value) {
+    if (!Number.isInteger(value) || value < 0 || value > H.MAX) return;
+    deadline = value;
+    if (+$("range").max < value) $("range").max = String(value);
+    render(false);
+  }
+  function triggerTime(s) {
+    setDeadline(s);
+    $("timer").focus({ preventScroll: true });
+    $("match").scrollIntoView({ block: "start" });
+  }
+  function resultLabel(v) {
+    return v === null
+      ? t("无法确定", "Unresolved")
+      : v === 0
+        ? t("一样", "Tie")
+        : v === 1
+          ? t("A 在前", "A ahead")
+          : t("B 在前", "B ahead");
+  }
+  function bar(group, n, slot) {
+    const line = make("div", undefined, "fraction");
+    const track = make("div", undefined, "track");
+    track.setAttribute("aria-hidden", "true");
+    if (n <= 16) {
+      for (let i = 0; i < n; i++)
+        track.append(
+          make(
+            "i",
+            undefined,
+            i < group.yes ? (slot === 0 ? "aa" : "bb") : i < group.yes + group.maybe ? "maybe" : "",
+          ),
+        );
+    } else {
+      track.classList.add("continuous");
+      const part = make("i", undefined, slot === 0 ? "aa" : "bb");
+      part.style.width = (group.yes / n) * 100 + "%";
+      track.append(part);
+      const rest = make("i", undefined, "maybe");
+      rest.style.width = (group.maybe / n) * 100 + "%";
+      track.append(rest);
+    }
+    const exact = slots(group, n);
+    const r = make("div", undefined, "tally" + (exact.length > 10 ? " tight" : ""));
+    r.append(make("span", label(slot), "who" + (slot ? " other" : "")), make("strong", exact));
+    line.append(r, track);
+    return line;
+  }
+  function card(k, scores, w) {
+    const box = make("section", undefined, "metric");
+    const h = make("div", undefined, "metricHead");
+    h.append(make("span", "0" + (k + 1), "number"), make("h2", title(k)));
+    box.append(h);
+    for (const [i, score] of scores.entries()) box.append(bar(score.events[k], score.n, i));
+    const gap = make("p", w ? resultLabel(w[k]) : t("按时且成功", "On time and successful"), "gap");
+    if (w) gap.dataset.state = w[k] === null ? "unknown" : String(w[k]);
+    box.append(gap);
+    return box;
+  }
+  function note(scores, w) {
+    if (!mine) {
+      const initial = which[0] === 0 && which[1] === 1;
+      $("hero").textContent = initial
+        ? t("五次全成，十分钟内呢？", "Five for five. By when?")
+        : t("换个时限，谁更早达标？", "What changes with a deadline?");
+      $("lead").textContent = initial
+        ? t(
+            "两组机械臂装配试验，最终都成功 5 次。只换计时点，看谁在前。",
+            "Two robot configurations went 5 for 5 in assembly trials. Change the clock and see which comes out ahead.",
+          )
+        : t(
+            "同一装配任务。按最终成功且在时限内到达所选计时点的比例比较。",
+            "The same assembly task. Compare the share with final success and each event by the deadline.",
+          );
+    }
+    const rev = table,
+      now = rev.find((v) => v.from <= deadline && v.to >= deadline);
+    const words = t(
+      "比较最终成功且该事件不晚于时限的比例。",
+      "Compare the fraction of trials with final success and this event by the cutoff.",
+    );
+    const origin = source
+      ? t(
+          "报告改从任务开始计时，会话结束仍从会话开始计时。",
+          "Reports use task start. End uses session start. ",
+        )
+      : "";
+    $("readout").textContent =
+      origin +
+      words +
+      " " +
+      t("事后回看，不能判断动作何时完成。", "Retrospective only. Physical completion time is unknown.");
+    const sentence = scores
+      .map((s, i) => label(i) + " " + s.events.map((x) => slots(x, s.n)).join(", "))
+      .join("; ");
+    $("verbal").textContent =
+      clock(deadline) + " · " + sentence + (w ? " · " + w.map(resultLabel).join(", ") : "");
+    const jump = $("jump");
+    jump.replaceChildren();
+    $("rangeQuestion").textContent =
+      scores.length === 1
+        ? t("一个组，三种计数", "One group, three counts")
+        : t("哪个时限会改变先后？", "Which cutoffs change the order?");
+    const partial = scores.some((x) => x.final.maybe || x.missing.some((v) => v > 0));
+    if (scores.length === 1) {
+      $("guide").textContent = t("再导入另一组即可比较比例。", "Add a second group to compare rates.");
+    } else if (!rev.length) {
+      $("guide").textContent = partial
+        ? t(
+            "没有找到能确定双方次序互换的整秒时限。缺失信息可能掩盖变化。",
+            "No whole-second cutoff proves a reversal. Missing data can obscure changes.",
+          )
+        : t(
+            "在这两组记录里，没有整秒时限能让 A 和 B 在不同计时点分别领先。",
+            "No whole-second cutoff puts A ahead on one clock and B ahead on another in these records.",
+          );
+    } else {
+      const next = now || rev.find((v) => v.from >= deadline) || rev[0];
+      const span = clock(next.from) + " – " + clock(next.to);
+      const count = next.to - next.from + 1;
+      $("rangeQuestion").textContent = now
+        ? t("同一时限，两组各有领先", "Different clocks, different leaders")
+        : t("有一段时限能改变先后", "A cutoff can reverse the order");
+      const prefix =
+        rev.length > 1 ? t("共 " + rev.length + " 段。", "One of " + rev.length + " intervals. ") : "";
+      $("guide").textContent =
+        prefix +
+        span +
+        t(
+          " 之间含两端，" + count + " 个整秒选项都能让两组在不同计时点分别领先。",
+          " inclusive. At " +
+            (count === 1 ? "this setting" : "all " + count + " whole-second settings") +
+            ", each group leads on at least one clock.",
+        );
+      if (now) {
+        for (const [s, txt] of [
+          [next.from - 1, t("区间前", "Just before")],
+          [next.to + 1, t("区间后", "Just after")],
+        ])
+          if (s >= 0 && s <= H.MAX)
+            jump.append(button(txt + " " + clock(s), () => triggerTime(s), "ghost"));
+      } else {
+        const go = next.from + Math.floor((next.to - next.from) / 2);
+        jump.append(button(t("试试 ", "Try ") + clock(go), () => triggerTime(go), "primary"));
+      }
+    }
+    let memo = scores
+      .map((s, i) => label(i) + " " + t("最终成功 ", "final ") + slots(s.final, s.n))
+      .join(" · ");
+    if (partial)
+      memo += t(
+        "。范围来自缺失记录或时刻，各列单独计算。",
+        " · Ranges reflect missing outcomes or times, evaluated separately.",
+      );
+    if (loadedSample) memo = t("公开样例 C1、C2。", "Public sample C1 and C2. ") + memo;
+    if (!mine || loadedSample)
+      memo += t(
+        " 小样本，配置与左右臂分配可能不同。",
+        " Small samples. Settings and arm assignments may differ.",
+      );
+    $("fine").textContent = memo;
+  }
+  function stratumName(x) {
+    return !mine || loadedSample ? (x === "left" ? t("左臂", "Left arm") : t("右臂", "Right arm")) : x;
+  }
+  function pct(bounds) {
+    const asText = (v) => Number((100 * v).toFixed(1)) + "%";
+    return bounds[0] === bounds[1] ? asText(bounds[0]) : asText(bounds[0]) + "–" + asText(bounds[1]);
+  }
+  const mixText = [
+    "mixTable",
+    "shareLabel",
+    "mixLimit",
+    "beforeAfter",
+    "mixContext",
+    "mixTitle",
+    "mixClock",
+  ];
+  function resetMix() {
+    for (const id of mixText) $(id).replaceChildren();
+    $("mix").hidden = true;
+    $("share").value = "50";
+    $("share").removeAttribute("aria-valuetext");
+  }
+  function mix(scores) {
+    const pair = selected();
+    const mix = H.standardize(pair, deadline, +$("share").value);
+    if (!mix) {
+      resetMix();
+      return;
+    }
+    const { names, report } = mix;
+    const { parts, supported } = report;
+    const own = mine && !loadedSample;
+    $("mix").hidden = false;
+    $("mixClock").textContent =
+      clock(deadline) +
+      t("   /   会话按时结束且最终成功", "   /   SUCCESS WITH SESSION END BY DEADLINE");
+    $("mixTitle").textContent = own
+      ? t("两组按同一构成算呢？", "What if both groups had the same mix?")
+      : t("让两组用同样的左右臂比例呢？", "What if both groups used the same arm mix?");
+    $("mixContext").textContent =
+      label(0) + " · " + pair[0].name + "     /     " + label(1) + " · " + pair[1].name;
+    const display = names.map(stratumName);
+    const rows = display.map((name, i) => [
+      name,
+      ...parts.map((g) => (g[i].n ? slots(g[i], g[i].n) : t("缺测", "No data"))),
+    ]);
+    rows.push([t("原始合计", "Observed"), ...scores.map((x) => slots(x.events[2], x.n))]);
+    const view = eventTable([own ? t("类别", "Category") : t("用臂", "Arm"), "A", "B"], rows);
+    view.setAttribute("aria-label", $("mixClock").textContent);
+    $("mixTable").replaceChildren(view);
+    $("reweight").hidden = !supported;
+    $("extension").hidden = own || !(mine || (which.includes(0) && which.includes(1)));
+    if (!supported) {
+      $("mixLimit").textContent = t(
+        "至少有一个类别只在一组里出现。没有足够记录做同构成比较，缺测不算零分。",
+        "At least one category appears in just one group. A common mix needs observations on both sides. Missing cells stay empty.",
+      );
+      $("beforeAfter").replaceChildren();
+      $("shareLabel").replaceChildren();
+      $("share").removeAttribute("aria-valuetext");
+      return;
+    }
+    const two = names.length === 2;
+    $("weightSlider").hidden = !two;
+    const desc = two
+      ? display[0] + " " + report.weights[0] + "%   ·   " + display[1] + " " + report.weights[1] + "%"
+      : t("所有类别等权", "Equal category weights");
+    $("shareLabel").textContent = desc;
+    $("share").setAttribute("aria-valuetext", desc);
+    const pooled = H.signs(...scores)[2];
+    const standardized = report.comparison;
+    const observed = scores.map((x) => [
+      x.events[2].yes / x.n,
+      (x.events[2].yes + x.events[2].maybe) / x.n,
+    ]);
+    function pill(text, r, sign) {
+      const box = make("div", undefined, "mixResult");
+      box.append(
+        make("small", text),
+        make("b", "A  " + pct(r[0]) + "    ·    B  " + pct(r[1])),
+        make("strong", resultLabel(sign)),
+      );
+      return box;
+    }
+    $("beforeAfter").replaceChildren(
+      pill(t("逐条合计", "As observed"), observed, pooled),
+      pill(two ? t("同一构成", "Common mix") : desc, report.rate_bounds, standardized),
+    );
+    const min = Math.min(...parts.flatMap((g) => g.map((x) => x.n)));
+    const flipped = pooled !== null && standardized !== null && pooled * standardized < 0;
+    $("mixLimit").textContent =
+      (flipped ? t("顺序变了。", "The order changed. ") : "") +
+      t(
+        "每组内先按类别算比例，再套用同一组权重。最小一格只有 " +
+          min +
+          " 次。显示值四舍五入，先后按未取整的比例判断。仅作情景比较，不能证明因果。",
+        "Apply the same weights to the category rates within each group. The smallest cell has " +
+          min +
+          (min === 1 ? " trial. " : " trials. ") +
+          "Displayed rates are rounded. Ordering uses exact fractions. This scenario cannot establish cause.",
+      );
+  }
+
+  function render(rebuild) {
+    $("timer").textContent = clock(deadline);
+    $("timer").tabIndex = -1;
+    $("seconds").value = String(deadline);
+    $("range").value = String(deadline);
+    $("range").setAttribute("aria-valuetext", deadline + t(" 秒", " seconds"));
+    $("range").style.setProperty("--pct", (100 * deadline) / Number($("range").max) + "%");
+    $("minus").disabled = deadline === 0;
+    $("plus").disabled = deadline === H.MAX;
+    for (const b of $("shortcuts").children)
+      b.setAttribute("aria-pressed", String(+b.dataset.seconds === deadline));
+    const data = selected(),
+      scores = data.map((g) => H.totals(g, deadline)),
+      w = data.length === 2 ? H.signs(...scores) : null;
+    $("cards").replaceChildren(...H.KEYS.map((_, i) => card(i, scores, w)));
+    note(scores, w);
+    mix(scores);
+    const counts = [0, 0, 0];
+    for (const s of scores) {
+      counts[0] += s.n;
+      counts[1] += s.split;
+      counts[2] += s.open;
+    }
+    const titles = t(["全部", "跨过时限", "有未定项"], ["All trials", "Cross cutoff", "Unresolved"]);
+    for (const [i, id] of rowButtons.entries()) {
+      $(id).textContent = titles[i] + " · " + counts[i];
+      $(id).setAttribute("aria-pressed", String(i === filter));
+    }
+    let why = t(
+      "浅绿行里，记录到的事件分居时限两侧，换个计时点就会改变这次的计数。",
+      "In highlighted trials the recorded events fall on different sides of the cutoff. The clock changes whether a trial counts.",
+    );
+    if (counts[2])
+      why += t(
+        " 未定项表示至少一列无法确定。两种筛选可重叠。",
+        " Unresolved means at least one unknown count. The two filters can overlap.",
+      );
+    $("why").textContent = why;
+    if (!rebuild && filter) cursor = 0;
+    if (rebuild || filter) updateRows();
+    else recolor();
+  }
+
+  function eventTable(head, rows) {
+    const root = make("table"),
+      thead = make("thead"),
+      h = make("tr");
+    for (const key of head) {
+      const k = make("th", key);
+      k.scope = "col";
+      h.append(k);
+    }
+    thead.append(h);
+    root.append(thead);
+    const body = make("tbody");
+    for (const cols of rows) {
+      const tr = make("tr");
+      for (let i = 0; i < cols.length; i++) {
+        const x = cols[i],
+          cell = make(i ? "td" : "th");
+        if (!i) cell.scope = "row";
+        if (typeof x === "string") cell.textContent = x;
+        else cell.append(x);
+        tr.append(cell);
+      }
+      body.append(tr);
+    }
+    root.append(body);
+    return root;
+  }
+  let cells = [],
+    visible = [];
+  const rowButtons = ["allRows", "splitRows", "openRows"];
+  const sizes = 12;
+  function updateRows() {
+    const data = selected();
+    cells = [];
+    visible = [];
+    const sizesByGroup = [];
+    $("sourceLine").textContent = mine
+      ? t(
+          "按输入顺序。标记表示最终结果和该计时点是否同时满足要求。",
+          "In input order. Marks combine the final outcome with the recorded time.",
+        )
+      : source
+        ? t(
+            "首次和末次报告从原表任务起点算，结束从会话起点算。",
+            "Reports start at the source task origin. End uses the session origin.",
+          )
+        : t(
+            "三个计时点都从记录的会话起点算。组内按原试验号排序，组间没有逐行配对。",
+            "All clocks use the recorded session origin. Rows follow trial numbers within a group. Rows are not paired across groups.",
+          );
+    const target = $("events");
+    target.replaceChildren();
+    for (const [i, g] of data.entries()) {
+      const div = make("div", undefined, "team");
+      const cap = make("h3");
+      cap.append(make("b", label(i), "who" + (i ? " other" : "")), make("span", g.name));
+      const picks = [];
+      for (let j = 0; j < g.rows.length; j++)
+        if (!filter || H.flags(g.rows[j], deadline) & filter) picks.push(j);
+      sizesByGroup.push(picks.length);
+      const shown = picks.slice(cursor * sizes, (cursor + 1) * sizes);
+      const details = shown.map((index) => {
+        const r = g.rows[index];
+        const stamp =
+          r.ok === 0 ? t("失败", "Fail") : r.ok === null ? t("未知", "?") : t("成功", "Pass");
+        const name = make("div", undefined, "rowname");
+        const id = label(i) + pad(index + 1);
+        name.append(make("b", id), make("small", stamp));
+        if (r.stratum) name.append(make("small", stratumName(r.stratum), "armCode"));
+        const line = [name];
+        for (let k = 0; k < 3; k++) {
+          const tick = r.times[k];
+          const node = make("div", undefined, "stamp");
+          const icon = make("span", undefined, "flag");
+          const sr = make("span", undefined, "sr");
+          const value = tick === null ? "—" : eventTime(tick);
+          const exact = tick === null ? t("未给出", "Unavailable") : value;
+          const titleText = id + " · " + title(k) + " · " + exact;
+          icon.setAttribute("aria-hidden", "true");
+          if (tick === null) node.append(icon, make("span", value), sr);
+          else {
+            const seconds = Math.ceil(tick / H.SECOND);
+            const b = button(clock(seconds), () => triggerTime(seconds), "point");
+            b.title = titleText;
+            b.setAttribute(
+              "aria-label",
+              clock(seconds) + t(" 调到此时，原始用时 ", " Set cutoff, recorded time ") + exact,
+            );
+            node.append(icon, b, sr);
+          }
+          line.push(node);
+          cells.push({ r, k, node, icon, sr });
+        }
+        return line;
+      });
+      const view = eventTable([t("最终", "Final"), ...captions()], details);
+      div.append(cap, view);
+      for (const [k, row] of Array.from(view.tBodies[0].rows).entries())
+        visible.push({ row, r: g.rows[shown[k]] });
+      if (!details.length)
+        div.append(
+          make(
+            "p",
+            filter && !cursor
+              ? t("此组没有符合筛选的记录。", "No matching trials in this group.")
+              : t("此组没有更多记录。", "No more trials in this group."),
+            "muted",
+          ),
+        );
+      else if (picks.length > sizes)
+        div.append(
+          make(
+            "p",
+            cursor * sizes + 1 + "–" + (cursor * sizes + details.length) + " / " + picks.length,
+            "muted",
+          ),
+        );
+      target.append(div);
+    }
+    $("flip").hidden = sizesByGroup.every((n) => n <= sizes);
+    $("more").disabled = sizesByGroup.every((n) => n <= (cursor + 1) * sizes);
+    $("prior").disabled = cursor === 0;
+    $("small").textContent = t(
+      "✓ 满足，× 不满足，? 未定。表内用时向上取整到秒，用分钟和秒显示。点击时间调整截止点。",
+      "✓ Counts, × does not count, ? uncertain. Times are rounded up to the next whole second, in min:sec. Select a time to move the deadline.",
+    );
+    recolor();
+  }
+  function recolor() {
+    for (const { row, r } of visible) row.toggleAttribute("data-split", !!(H.flags(r, deadline) & 1));
+    for (const { r, k, node, icon, sr } of cells) {
+      const n = H.score(r, k, deadline);
+      const key = n === 1 ? "yes" : n === 0 ? "no" : "maybe";
+      if (node.dataset.score === key) continue;
+      node.dataset.score = key;
+      icon.textContent = n === 1 ? "✓" : n === 0 ? "×" : "?";
+      sr.textContent =
+        n === 1 ? t("满足", "Counts") : n === 0 ? t("不满足", "Does not count") : t("未定", "Unknown");
+    }
+  }
+  function study() {
+    const times = [540, 600, 660, 900, 1200];
+    const keys = base.filter((g) => g.rows.every((r) => r.ok === 1));
+    const rows = keys.map((g) => [g.name, ...times.map((s) => String(H.totals(g, s).events[2].yes))]);
+    const matrix = eventTable(
+      [t("配置", "System"), ...times.map((s) => String(s / 60) + t("分", "m"))],
+      rows,
+    );
+    matrix.setAttribute(
+      "aria-label",
+      t(
+        "各时限内结束且最终成功的次数，满分五次",
+        "Sessions ending by each cutoff with final success, out of five",
+      ),
+    );
+    $("benchmarks").replaceChildren(matrix);
+    $("contrast").textContent = t(
+      "再看 6 个报告时间完整的配置。15 对比较里，2 对能找到让不同计时点给出相反先后的整秒时限。其余 13 对没有出现。",
+      "Among six configurations with complete report times, 2 of the 15 pairs have a whole-second cutoff at which different clocks reverse their order. The other 13 do not.",
+    );
+  }
+  function errorText(e) {
+    const msg = {
+      header: t(
+        "首行必须是示例中的五个列名，末尾可加 stratum。",
+        "Use the five required column names. Append stratum optionally.",
+      ),
+      columns: t(
+        "列数须与表头一致，不含空行或引号。",
+        "Match the header length without blank lines or quotes.",
+      ),
+      rows: t("最多 20,000 行。", "Limit of 20,000 rows."),
+      strata: t("整份表最多 8 类。", "Use up to 8 categories across the file."),
+      stratum: t("请为每行填写类别代号。", "Add a simple category code to each row."),
+      groups: t("最多 32 组。", "Limit of 32 groups."),
+      size: t("大小上限 2 MiB。", "Use at most 2 MiB."),
+      empty: t("请至少添加一条试验。", "Add at least one trial."),
+      name: t("请用简单的组名代号。", "Use a short group code."),
+      outcome: t("最终结果只能是 0、1 或 ?。", "Use 0, 1 or ? for the final outcome."),
+      time: t(
+        "时间填 0 至 604800 秒，最多六位小数，未知填 ?。",
+        "Use 0–604800 seconds, up to six decimals, or ? for unknown.",
+      ),
+      order: t(
+        "请按时间顺序填写首次、末次和结束。",
+        "Check the order of the first, last and end times.",
+      ),
+    };
+    return (
+      (e.line ? t("第 " + e.line + " 行。", "Line " + e.line + ". ") : "") +
+      (msg[e.code] ||
+        t(
+          "无法读取，请检查 UTF-8 格式与文件大小。",
+          "Cannot read this file. Check size and UTF-8 encoding.",
+        ))
+    );
+  }
+  function clearResult() {
+    resetMix();
+    $("dialog").close();
+    $("dump").replaceChildren();
+    groups = [];
+    table = [];
+    cells = [];
+    visible = [];
+    cursor = filter = 0;
+    which = [];
+    for (const id of [...rowButtons, "why"]) $(id).replaceChildren();
+    for (const id of [
+      "left",
+      "right",
+      "events",
+      "cards",
+      "guide",
+      "jump",
+      "fine",
+      "verbal",
+      "shortcuts",
+      "readout",
+      "sourceLine",
+      "timer",
+      "rangeQuestion",
+    ])
+      $(id).replaceChildren();
+    $("range").max = "1000";
+    $("range").value = $("seconds").value = "600";
+    $("range").removeAttribute("aria-valuetext");
+    $("range").style.removeProperty("--pct");
+    $("work").hidden = true;
+    for (const url of urls) URL.revokeObjectURL(url);
+    urls.clear();
+    problem = null;
+    loading = false;
+    loadedSample = false;
+  }
+  function change(next) {
+    epoch++;
+    mine = next;
+    source = false;
+    deadline = 600;
+    $("paste").value = $("file").value = "";
+    clearResult();
+    if (!mine) {
+      groups = base;
+      which = [0, 1];
+    }
+    language();
+  }
+  function install(raw, sample = false) {
+    clearResult();
+    try {
+      groups = H.parse(raw);
+      which = groups.length === 1 ? [0] : [0, 1];
+      loadedSample = sample;
+      const longest = Math.max(...selected().map(H.max));
+      deadline = longest === 0 ? 600 : Math.min(600, longest);
+    } catch (e) {
+      problem = e;
+    }
+    modeUI();
+    selectOptions();
+    if (groups.length) {
+      $("timer").focus({ preventScroll: true });
+      $("match").scrollIntoView({ block: "start" });
+    } else $("error").scrollIntoView({ block: "nearest" });
+  }
+  function syncClock() {
+    const s = $("seconds");
+    if (!/^(?:0|[1-9]\d{0,5})$/.test(s.value) || Number(s.value) > H.MAX) {
+      s.value = String(deadline);
+      return;
+    }
+    setDeadline(Number(s.value));
+  }
+  for (const [i, id] of ["left", "right"].entries())
+    $(id).onchange = () => {
+      const v = Number($(id).value);
+      if (v === which[1 - i]) which.reverse();
+      else {
+        which[i] = v;
+        $("share").value = "50";
+      }
+      selectOptions();
+    };
+  $("share").oninput = () => mix(selected().map((g) => H.totals(g, deadline)));
+  $("even").onclick = () => {
+    $("share").value = "50";
+    $("share").oninput();
+  };
+  $("swap").onclick = () => {
+    which.reverse();
+    selectOptions();
+  };
+  $("range").oninput = () => setDeadline(Number($("range").value));
+  $("seconds").onchange = syncClock;
+  $("seconds").onkeydown = (e) => {
+    if (e.key === "Enter") syncClock();
+  };
+  $("minus").onclick = () => setDeadline(deadline - 1);
+  $("plus").onclick = () => setDeadline(deadline + 1);
+  $("more").onclick = () => {
+    cursor++;
+    updateRows();
+  };
+  $("prior").onclick = () => {
+    cursor--;
+    updateRows();
+  };
+  for (const [i, id] of rowButtons.entries())
+    $(id).onclick = () => {
+      filter = i;
+      cursor = 0;
+      for (const [k, key] of rowButtons.entries())
+        $(key).setAttribute("aria-pressed", String(k === filter));
+      updateRows();
+    };
+  $("lang").onclick = () => {
+    zh = !zh;
+    language();
+  };
+  $("paper").onclick = () => {
+    if (mine) change(false);
+  };
+  $("mine").onclick = () => {
+    if (!mine) change(true);
+  };
+  $("clear").onclick = () => change(true);
+  $("paste").oninput = () => {
+    epoch++;
+    clearResult();
+    modeUI();
+  };
+  $("apply").onclick = () => {
+    epoch++;
+    install($("paste").value, $("paste").value === CONFIG.example);
+  };
+  $("fill").onclick = () => {
+    epoch++;
+    $("paste").value = CONFIG.example;
+    install(CONFIG.example, true);
+  };
+  $("choose").onclick = () => $("file").click();
+  $("file").onchange = async () => {
+    const f = $("file").files[0];
+    $("file").value = "";
+    if (!f || !mine) return;
+    const token = ++epoch;
+    clearResult();
+    $("paste").value = "";
+    loading = true;
+    modeUI();
+    try {
+      if (f.size > H.SIZE) throw { code: "size" };
+      const buf = await f.arrayBuffer();
+      if (token !== epoch || !mine) return;
+      if (buf.byteLength !== f.size) throw Error();
+      const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(buf);
+      $("paste").value = text;
+      install(text, text === CONFIG.example);
+    } catch (e) {
+      if (token !== epoch || !mine) return;
+      problem = e;
+      loading = false;
+      modeUI();
+    }
+  };
+  $("taskOrigin").onchange = () => {
+    if (mine) return;
+    source = $("taskOrigin").checked;
+    groups = source
+      ? base.map((g) => ({
+          ...g,
+          rows: g.rows.map((r) => ({
+            ...r,
+            times: r.times.map((v, k) => (k < 2 && v !== null ? v - r.offset : v)),
+          })),
+        }))
+      : base;
+    selectOptions();
+    $("match").scrollIntoView({ block: "start" });
+    $("timer").focus({ preventScroll: true });
+  };
+  function save(name, value, type) {
+    const url = URL.createObjectURL(new Blob([value], { type }));
+    urls.add(url);
+    const a = make("a");
+    a.download = name;
+    a.href = url;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+      urls.delete(url);
+    }, 12000);
+  }
+  $("example").onclick = () => save("clock-example.csv", CONFIG.example, "text/csv;charset=utf-8");
+  $("export").onclick = () => {
+    const out = H.summary(selected(), deadline, +$("share").value);
+    out.origin = mine ? "provided" : source ? "task for reports, session for end" : "session";
+    out.source = mine && !loadedSample ? "local" : CONFIG.citation;
+    out.notes =
+      "Positions 1 and 2 mean A and B. Rate comparisons are 1 for A, -1 for B, 0 for a tie and null if unknown.";
+    $("dump").textContent = JSON.stringify(out, null, 2) + "\n";
+    $("dialog").showModal();
+  };
+  $("close").onclick = () => $("dialog").close();
+  $("dialog").addEventListener("close", () => {
+    $("dump").textContent = "";
+  });
+  $("save").onclick = () => {
+    if ($("dialog").open && $("dump").textContent)
+      save("deadline-summary.json", $("dump").textContent, "application/json");
+  };
+  window.addEventListener("pagehide", () => change(false));
+  if (location.hash === "#eleven") deadline = 660;
+  if (location.hash === "#own") change(true);
+  else language();
+})();
+</script>
+</body>
+</html>

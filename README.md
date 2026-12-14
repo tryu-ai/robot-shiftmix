@@ -2,6 +2,8 @@
 
 **[Try the task mixer ↗](https://tryu-ai.github.io/robot-shiftmix/#en)** · [中文体验](https://tryu-ai.github.io/robot-shiftmix/#zh)
 
+**[Both went 5 for 5. Within ten minutes?](https://tryu-ai.github.io/robot-shiftmix/clock/)** In two published assembly samples, A leads by first report, they tie by last report and B leads at session end. Find the two trials behind the change, examine the [arm mix](https://tryu-ai.github.io/robot-shiftmix/clock/#mix), or test your CSV offline. [Replay and counterexample](clock/study/README.md) · [Agent as Policy data credits](clock/NOTICE)
+
 Choose tasks. Change their frequency. Inspect every denominator. Compare one policy family with a two-family shortlist and a human fallback scenario. The demo uses **3,118 real SO-101 policy attempts** from Armnet. No account, backend, analytics, device connection or model download.
 
 **[Did it improve by 10%?](https://tryu-ai.github.io/robot-shiftmix/audit/#en)** Seven of 42 directed comparisons clear a 10% relative requirement and miss a 10-point one. Compare both units, check task weights and flag unresolved counts in a local CSV. [All outcomes and methods](audit/README.md)

@@ -2,6 +2,8 @@
 
 **[在线试算任务组合 ↗](https://tryu-ai.github.io/robot-shiftmix/#zh)** · [English demo](https://tryu-ai.github.io/robot-shiftmix/#en)
 
+**[最终都是 5/5，限时十分钟呢？](https://tryu-ai.github.io/robot-shiftmix/clock/zh/)** 两组公开装配试验，按首次报告 A 领先，按末次报告打平，按会话结束 B 领先。找出改变计数的两条记录，换个[左右臂比例](https://tryu-ai.github.io/robot-shiftmix/clock/zh/#mix)，或用自己的表离线核对。[复算与反例](clock/README.zh.md) · [Agent as Policy 数据署名](clock/NOTICE)
+
 一个可以完全离线使用的机械臂试验比较工具。面向需要决定“下一轮复测哪几种方案”的产品经理、集成商、研发和开源团队。内置来自 Armnet 的 3,118 次策略试验。可换成本地汇总表，无需账号、显卡、机器人或上传数据。
 
 **[提升 10% 和增加 10 个百分点，哪一项达到了？](https://tryu-ai.github.io/robot-shiftmix/audit/#zh)** 严格成功、任务等权下，42 个有方向的家族比较有 7 个答案不同。切换权重、检查缺测与最低次数，或在本地核对两版匿名统计。[方法与全部结果](audit/README.md)

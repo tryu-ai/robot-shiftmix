@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="@lang@" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@hash@'; connect-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>@title@</title>
+<meta name="description" content="@desc@">
+<link rel="canonical" href="@url@">
+<link rel="alternate" hreflang="zh-Hans" href="@root@zh/">
+<link rel="alternate" hreflang="en" href="@root@">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='7' fill='%23183438'/%3E%3Ccircle cx='15' cy='16' r='9' fill='none' stroke='%23e5fb87' stroke-width='3'/%3E%3Cpath stroke='%23e5fb87' stroke-width='2.5' d='M12 3h6m-3 7v6h5'/%3E%3C/svg%3E">
+<meta property="og:title" content="@title@">
+<meta property="og:description" content="@desc@">
+<meta property="og:url" content="@url@">
+<meta property="og:type" content="website">
+<meta property="og:image" content="@root@@cover@">
+<meta property="og:image:alt" content="@desc@">
+<meta name="twitter:card" content="summary_large_image">
+<style>@css@</style>
+</head>
+<body spellcheck="false">
+<header><div class="bar">
+<a class="logo" id="back" href="https://tryu-ai.github.io/robot-shiftmix/">
+<svg width="32" height="36" viewBox="0 0 32 36" aria-hidden="true"><circle cx="16" cy="20" r="13" stroke="currentColor" stroke-width="3" fill="none"/><path d="M11 2h10M16 2v5M26 10l3-3M16 11v9l6 3" stroke="currentColor" stroke-width="3" fill="none"/></svg>ShiftMix</a>
+<nav><button id="lang" type="button"></button><a id="offline" href="index.html" download="shiftmix-clock.html">[[离线版|Offline]] ↓</a><a href="@code@" target="_blank" rel="noreferrer noopener">GitHub ↗</a></nav>
+</div></header>
+<main>
+<noscript>JavaScript is required. 请启用本地 JavaScript。</noscript>
+<section class="intro">
+<div class="overline"><i></i><span id="eyebrow"></span></div>
+<h1 id="hero"></h1>
+<p id="lead"></p>
+</section>
+<div class="rack">
+<div class="mode" role="group" aria-label="[[选择数据|Data source]]">
+<button id="paper" type="button">[[真机试验|Robot trials]]</button>
+<button id="mine" type="button">[[我的 CSV|My CSV]]</button>
+</div>
+<a id="method" href="#how">[[这些时间从哪里来？|What do these clocks measure?]] ↓</a>
+</div>
+<div id="import" hidden>
+<div class="ownhead"><div><h2>[[一次试验写一行|One row per trial]]</h2><p>[[用代号分组。按同一起点填写经过的秒数，最终成功记 1，失败记 0，不知道记 ?。缺失的试验也请保留占位行。|Use group codes and elapsed seconds from one start. Enter 1 for final success, 0 for failure, ? for unknown. Include a placeholder for every missing trial.]]</p></div>
+<button class="text" type="button" id="example">[[下载格式样例|Example CSV]] ↓</button></div>
+<p>[[可在末尾加第六列 stratum，逐行写下工位、左右臂或难度代号。最多 8 类。选择两组后，可以在同一构成下比较按时结束且成功的比例。|Add an optional sixth column named stratum for station, arm or difficulty codes. Use up to eight categories and one code per row. Compare two groups at the same mix of categories.]]</p>
+<details><summary>[[字段、上限和使用边界|Format and limits]]</summary><p>[[按下方五列输入。first_s、last_s 和 end_s 分别记录首次报告、末次报告和流程结束的用时。没有合适的事件就用 ? 代替。每组用相同任务、相同起止规则，每行代表一次独立试验。最多 32 组、2 万行、2 MiB，秒数上限 604800，最多六位小数。UTF-8 英文逗号或制表符分隔，不含引号和空行。组名限 40 个字符，可用字母、汉字、数字及部分标点。|Use the five columns shown. first_s, last_s and end_s measure elapsed time to first report, final report and process end. Use ? for unavailable times. Compare like tasks, boundaries and independent trials. Up to 32 groups, 20,000 rows, 2 MiB, 604800 seconds and six decimals. Use UTF-8 comma or tab separated text, without quotes or blank rows. Use group codes of up to 40 letters, digits and simple punctuation.]]</p></details>
+<label class="sr" for="paste">[[试验 CSV|Trial CSV]]</label>
+<textarea id="paste" autocapitalize="off" autocorrect="off" autocomplete="off" rows="5" placeholder="group,success,first_s,last_s,end_s&#10;A,1,590,637,660&#10;A,0,480,490,502&#10;B,1,450,460,499&#10;B,?,?,?,?" maxlength="2097153"></textarea>
+<div class="tools"><div><button class="primary" type="button" id="apply">[[计算|Compare]]</button>
+<button class="ghost" type="button" id="choose">[[打开文件|Open file]]</button>
+<input type="file" id="file" accept=".csv,.tsv,.txt,text/plain,text/csv" hidden>
+<button class="text" type="button" id="fill">[[填入示例|Fill sample]]</button></div>
+<button class="text" type="button" id="clear">[[清空|Clear]]</button></div>
+<p class="muted">[[仅在本机处理。切回真机试验会清除这栏输入与结果。请勿输入身份、机密或原始日志。|Local only. Switching back to robot trials clears this input and result. Exclude identifiers, secrets and raw logs.]]</p>
+<p id="error" role="alert" hidden></p>
+</div>
+<div id="work">
+<div id="match">
+<div class="pickers">
+<label><b class="who">A</b><select id="left" aria-label="[[甲组|Group A]]"></select></label>
+<button type="button" id="swap" aria-label="[[交换甲乙|Swap groups]]">⇄</button>
+<label id="rightLabel"><b class="who other">B</b><select id="right" aria-label="[[乙组|Group B]]"></select></label>
+</div>
+<div class="bench">
+<div class="top">
+<div class="timer"><span>[[时限|Deadline]]</span><output id="timer" for="range"></output></div>
+<div id="shortcuts"></div>
+</div>
+<div class="slider">
+<button id="minus" type="button" aria-label="[[减一秒|One second earlier]]">−</button>
+<div><input id="range" type="range" min="0" step="1" value="600" max="1000" aria-label="[[时限，单位秒|Deadline in seconds]]"></div>
+<button id="plus" type="button" aria-label="[[加一秒|One second later]]">+</button>
+</div>
+<div class="bottom"><label>[[精确到秒|Seconds]] <input id="seconds" type="number" min="0" max="604800" step="1" inputmode="numeric" value="600"></label><span>[[含截止时刻，最终失败均不计入|Inclusive cutoff. Final failures never count.]]</span></div>
+<div id="cards"></div>
+<p id="verbal" class="sr" role="status"></p>
+<div id="readout"></div>
+</div>
+<div class="callout">
+<div><h2 id="rangeQuestion">[[换个计时点，谁在前？|When does the order change?]]</h2><p id="guide"></p></div>
+<div id="jump"></div>
+</div>
+<p id="fine"></p>
+</div>
+<section class="bodybox" id="mix" hidden>
+<div class="overline" id="mixClock"></div>
+<h2 id="mixTitle"></h2>
+<p id="mixContext"></p>
+<div id="mixTable"></div>
+<div id="reweight">
+<div id="weightSlider"><label for="share" id="shareLabel"></label>
+<input type="range" id="share" min="0" max="100" step="1" value="50">
+<button class="ghost" type="button" id="even">[[各一半|50/50]]</button></div>
+<div id="beforeAfter" role="status"></div>
+</div>
+<p id="mixLimit"></p>
+<p id="extension" hidden>[[固定看十分钟的案例。再查作者补跑的 15 条记录。每档合并到 10 次，只看 10 分钟内会话是否结束，左右臂各占一半时，high 为 40%，medium 约为 58.3%。这个例子的先后变化消失了。补跑没有同口径的人工成功标签，不能据此计算按时成功。|For the ten-minute example, check 15 additional runs from the authors. With ten runs per setting and equal arm weights, 40% of high sessions and about 58.3% of medium sessions ended by ten minutes. The reversal disappears in this check. Extra runs lack comparable human labels. This measures endings alone.]] <a href="@code@/study#extra" rel="noreferrer noopener" target="_blank">[[检查全部记录|Check all runs]] ↗</a></p>
+</section>
+<section class="bodybox" id="rows">
+<div class="ruleline"><h2>[[逐次核对|Check each trial]]</h2>
+<button class="text" type="button" id="export">[[预览汇总|Review summary]] ↗</button></div>
+<p id="sourceLine"></p>
+<div id="filters" role="group" aria-label="[[筛查记录|Review trials]]">
+<button id="allRows" type="button"></button>
+<button id="splitRows" type="button"></button>
+<button id="openRows" type="button"></button>
+</div>
+<p id="why"></p>
+<div id="events"></div>
+<div id="flip"><button id="prior" type="button" class="ghost">[[上一页|Previous]]</button><button id="more" type="button" class="ghost">[[下一页|Next]]</button></div>
+<p id="small"></p>
+</section>
+</div>
+<section class="bodybox" id="study">
+<div class="overline">AGENT AS POLICY　/　2026</div>
+<h2>[[五组全拿满分，按时结束的各有几次？|Five perfect scores. How many sessions ended on time?]]</h2>
+<p>[[作者选入数据集的双对装配模型对比记录有 37 条。下表仅看各有 5 次且全部成功的五组，把这批记录换上同样的时限。计时取整个会话。|The dataset selects 37 model-comparison records for two-pair assembly. Here are the five groups with five successes out of five. Each column uses the full session duration and the same cutoff for every group.]]</p>
+<div id="benchmarks"></div>
+<p id="contrast"></p>
+<p>[[这是小样本描述。组别间的机械臂侧别、工具、运行环境和推理设置可能不同。没有测定真实工厂产能，也无法单独归因于模型。|Small descriptive samples. Arms, tools, runtimes and reasoning settings can differ. These results cannot establish factory throughput or isolate a model effect.]]</p>
+</section>
+<section id="how" class="bodybox">
+<h2>[[这些时间从哪里来？|What do these clocks measure?]]</h2>
+<p>[[每次试验最终是否成功，沿用来源给出的结果。把结束后才知道的标签放回三个时间点做对照，不能证明当时已经知道结果或实物动作已经完成。|Each trial keeps its final published outcome. We look back at three recorded events. This cannot show when success became known or when the physical task was complete.]]</p>
+<ol>
+<li>[[首次报告。原脚本识别的最后一次运动之后，首个符合条件的报告写入请求对应的时刻。Codex 取创建时间或事件时间，Opus 取写入所在轮次的起始时间。|First report uses the first qualifying report request after the last motion identified by the source script. Codex uses request creation or event time. Opus uses the start of the turn containing the write.]]</li>
+<li>[[末次报告。同一规则下最后一次符合条件的报告写入时刻。它可能反映后续补充或更正。|Last report uses the final such request. That can include a revision.]]</li>
+<li>[[会话结束。数据集记录的整个会话用时。这一项包含报告之外的时间。|Session end uses the duration of the whole recorded session, including time outside the report.]]</li>
+</ol>
+<p>[[默认都从数据集给出的会话起点计时。报告原表另有任务起点，二者最多相差 2.63 秒。切换起点后重算前两列，第三列固定。|The default clocks start at the dataset session start. The source table uses a task start up to 2.63 seconds later. Switching origins changes the first two clocks only.]]</p>
+<div id="sourceControl"><label><input id="taskOrigin" type="checkbox"> [[前两列改用原表任务起点|Use the source task start for reports]]</label></div>
+<details><summary>[[缺失记录怎样计分？|How are missing records treated?]]</summary>
+<p>[[有 6 组、30 条能同时匹配到报告时间与会话用时。另外两组分别只公开了 4 条和 3 条会话，报告表没有对应行。按每组 5 条保留缺失位置。范围下限只数确认满足条件的记录，上限把不能排除的情况也包括在内。各列独立计算，不用另一列推断事件一定发生过，也不从论文总分倒填逐条结果。|Six groups have 30 matched rows. Two other groups have four and three released sessions and no corresponding report rows. Keep five slots per group. Ranges span definite hits to all possible hits. Each clock is evaluated separately. We do not infer events from another column or reconstruct individual outcomes from an aggregate score.]]</p></details>
+<details><summary>[[隐私与复算|Privacy and replay]]</summary>
+<p>[[页面没有遥测或持久存储。导入和计算不联网，访问网页、下载页面和点击外链会联网。敏感资料请使用断网的可信环境，注意扩展、输入法和屏幕共享。检查单不含行数据或组名，计数也可能敏感。|No telemetry or persistent app storage. Import and comparison are local. Loading this site, downloading pages and opening external links use the network. Use a trusted offline environment and consider extensions, input methods and screen sharing. Reports omit rows and group names. Counts may still be sensitive.]]</p></details>
+<p class="sources"><a href="@paper@" target="_blank" rel="noreferrer noopener">[[论文|Paper]] ↗</a>
+<a href="@sessions@" target="_blank" rel="noreferrer noopener">[[原始数据|Dataset]] ↗</a>
+<a href="@reports@" target="_blank" rel="noreferrer noopener">[[计时原表|Report times]] ↗</a>
+<a href="@code@/study" target="_blank" rel="noreferrer noopener">[[复算和限制|Replay and limits]] ↗</a></p>
+</section>
+</main>
+<footer><div>[[独立复算。图表由 Jia、Lin、Zhang、Zhang 和 Jiang 的 Agent as Policy 数据及 AgP 计时表整理得到。|Independent analysis. Charts adapted from Agent as Policy by Jia, Lin, Zhang, Zhang and Jiang and from the AgP metrics table.]]
+<a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer noopener" target="_blank">CC BY 4.0</a> · <a href="@code@/NOTICE" target="_blank" rel="noreferrer noopener">NOTICE</a> · <a href="@code@" target="_blank" rel="noreferrer noopener">Apache-2.0</a></div></footer>
+<dialog id="dialog" aria-labelledby="summaryTitle">
+<div class="ruleline"><h2 id="summaryTitle">[[汇总检查单|Summary report]]</h2><button id="close" type="button" class="text">[[关闭|Close]]</button></div>
+<p>[[保留时限、计时规则、组别顺序、计数、分类权重与比较，包含筛选隐藏的记录。yes 为确定次数，maybe 为尚不能排除的额外次数。小组计数也可能敏感，保存前请检查。|Deadline, clocks, group positions, counts, category weights and comparisons include filtered-out trials. The yes field counts definite hits, maybe counts additional possible hits. Small group counts can be sensitive. Check before saving.]]</p>
+<pre tabindex="0" id="dump" role="region" aria-label="[[检查单 JSON|Report JSON]]"></pre>
+<button class="primary" id="save" type="button">[[保存 JSON|Save JSON]]</button>
+</dialog>
+<script id="attribution" type="text/plain">@license@</script>
+<script>@js@</script>
+</body>
+</html>

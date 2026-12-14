@@ -1,0 +1,34 @@
+ShiftMix · Five for five. By when?
+Original software and analysis by tryu-ai, 2026. Apache License 2.0.
+Developed with AI assistance. No affiliation with or endorsement by the
+researchers, model providers, platform or equipment manufacturers.
+
+Data attribution and changes
+
+Agent as Policy for Robotic Manipulation
+Mengzhao Jia, Yang Lin, Xixin Zhang, Zhihan Zhang and Meng Jiang, 2026.
+https://arxiv.org/abs/2609.12541
+https://agent-as-policy-2026.github.io/
+Agent-as-Policy/agent-as-policy, revision bc7cd0c957528eae309e724970c758906ba54d5e
+https://huggingface.co/datasets/Agent-as-Policy/agent-as-policy/tree/bc7cd0c957528eae309e724970c758906ba54d5e
+Dataset licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+
+Agent as Policy (AgP)
+Copyright (c) 2026 Yang Lin and the AgP authors
+https://github.com/agent-as-policy-2026/agent-as-policy/blob/ec6cba9de4de24060ad9bb10e89e666da6fd8b06/agp/paper_runs/table2_metrics.csv
+The six Astra result tables are listed in study/extra-sources.json at
+https://github.com/agent-as-policy-2026/agent-as-policy/tree/ec6cba9de4de24060ad9bb10e89e666da6fd8b06/agp/paper_runs
+See the upstream Apache License 2.0 and NOTICE at that revision.
+https://github.com/agent-as-policy-2026/agent-as-policy/blob/ec6cba9de4de24060ad9bb10e89e666da6fd8b06/NOTICE
+
+We matched published table rows, extracted outcomes, provenance, durations
+and report boundaries, removed identifiers and absolute timestamps, and
+computed elapsed times, counts and deadline comparisons. The small study CSVs,
+example.csv, arm-example.csv, comparison.csv, derived JSON, preview charts and embedded sample data include
+adaptations of CC BY 4.0 data. Retain the source attribution, license links,
+change notes and applicable Apache notices on reuse. The original datasets,
+code and third-party marks retain their own terms. No source prompts, images,
+session traces, commands, videos or source code from the experiments are bundled.
+The two missing trial groups contain explicitly unknown slots for sensitivity
+analysis. These do not describe additional observed trials.

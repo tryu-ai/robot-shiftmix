@@ -81,6 +81,8 @@ function controls(){
  });
 }
 function paint(){
+ $("clock").href=en?"clock/index.html":"clock/zh/index.html";
+ $("clock").hidden=data!==sample;
  $("audit").href="audit/index.html"+(en?"#en":"#zh");
  $("audit").hidden=data!==sample;
  document.documentElement.lang=en?"en":"zh-CN";
