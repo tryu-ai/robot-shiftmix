@@ -2,6 +2,8 @@
 
 **[Try the task mixer ↗](https://tryu-ai.github.io/robot-shiftmix/#en)** · [中文体验](https://tryu-ai.github.io/robot-shiftmix/#zh)
 
+**[Same seed, same state, different scene?](https://tryu-ai.github.io/robot-shiftmix/starts/)** In 80 paired LIBERO-PRO starts, 37 matched on settled state bytes. The main camera changed in 33 of those 37. [Compare two PNGs](https://tryu-ai.github.io/robot-shiftmix/starts/#png), [reconcile two logs with a plan](https://tryu-ai.github.io/robot-shiftmix/starts/#logs) or [try the Python kit](starts/README.md) before loading a policy. [Evidence and limits](starts/study/README.md)
+
 **[Would one win be enough?](https://tryu-ai.github.io/robot-shiftmix/tries/)** Two robot designers each cleared 8 of the same 11 courses. Requiring all three records to show success leaves 6 and 8. Inspect [188 real trials](https://tryu-ai.github.io/robot-shiftmix/tries/#all), check your own table, or separate [first successes from handoffs](https://tryu-ai.github.io/robot-shiftmix/tries/#flow). [Cohorts and limits](tries/study/README.md) · [RoboBuilder credit](tries/NOTICE)
 
 **[Both went 5 for 5. Within ten minutes?](https://tryu-ai.github.io/robot-shiftmix/clock/)** In two published assembly samples, A leads by first report, they tie by last report and B leads at session end. Find the two trials behind the change, examine the [arm mix](https://tryu-ai.github.io/robot-shiftmix/clock/#mix), or test your CSV offline. [Replay and counterexample](clock/study/README.md) · [Agent as Policy data credits](clock/NOTICE)

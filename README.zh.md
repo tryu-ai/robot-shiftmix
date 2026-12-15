@@ -2,6 +2,8 @@
 
 **[在线试算任务组合 ↗](https://tryu-ai.github.io/robot-shiftmix/#zh)** · [English demo](https://tryu-ai.github.io/robot-shiftmix/#en)
 
+**[种子和向量一样，场景怎么变了？](https://tryu-ai.github.io/robot-shiftmix/starts/zh/)** 在 80 对 LIBERO-PRO 开局中，37 对稳定后的向量字节相同，其中 33 对主画面却有差异。加载策略前，先[比两张 PNG](https://tryu-ai.github.io/robot-shiftmix/starts/zh/#png)、[核对两份清单和原计划](https://tryu-ai.github.io/robot-shiftmix/starts/zh/#logs)，也可使用 [Python 工具包](starts/README.zh.md)。[实测数据和局限](starts/study/README.md)
+
 **[都过了 8 关，三次都过呢？](https://tryu-ai.github.io/robot-shiftmix/tries/zh/)** 两种方案各有 8 关至少通过一次。改成每关三条实测全过，变为 6 关和 8 关。查 [188 条真机记录](https://tryu-ai.github.io/robot-shiftmix/tries/zh/#all)，核对自己的试验，或[看失败后谁接手](https://tryu-ai.github.io/robot-shiftmix/tries/zh/#flow)。[口径与限制](tries/README.zh.md) · [RoboBuilder 数据署名](tries/NOTICE)
 
 **[最终都是 5/5，限时十分钟呢？](https://tryu-ai.github.io/robot-shiftmix/clock/zh/)** 两组公开装配试验，按首次报告 A 领先，按末次报告打平，按会话结束 B 领先。找出改变计数的两条记录，换个[左右臂比例](https://tryu-ai.github.io/robot-shiftmix/clock/zh/#mix)，或用自己的表离线核对。[复算与反例](clock/README.zh.md) · [Agent as Policy 数据署名](clock/NOTICE)

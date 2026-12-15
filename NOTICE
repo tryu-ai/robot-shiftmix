@@ -15,3 +15,6 @@ Modified. Sampled the standard RoboTwin and LIBERO outcome splits to form aggreg
 The audit section reuses the ArmnetBench aggregate counts above to compare
 relative and percentage-point tests. It adds exact arithmetic, paired tables,
 task-weight and missing-outcome checks. All private CSV examples are fictional.
+
+Same Start? uses independent measurements of public simulator code, including
+the RLinf fork of LIBERO-PRO. See starts/NOTICE and starts/study/LICENSE-LIBERO-PRO.txt.

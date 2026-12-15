@@ -1,0 +1,31 @@
+<section id="evidence">
+<div class="sectionHead">
+<div><p class="kicker">02　/　[[实测数据|Measured results]]</p><h2>[[只比一串数字，会漏掉什么？|What would a state hash miss?]]</h2></div>
+<div class="switches" role="group" aria-label="[[数据范围|Panel]]"><button data-panelset="all" aria-pressed="true">[[全部|All]] 80</button><button data-panelset="primary" aria-pressed="false">[[首批|First]] 24</button><button data-panelset="secondary" aria-pressed="false">[[扩测|Added]] 56</button></div>
+</div>
+<div class="matrixRow">
+<div>
+<p id="sentence" aria-live="polite"></p>
+<div class="matrix">
+<table><caption>[[常规设置，按配对数统计|Ordinary setup, number of pairs]]</caption><thead><tr><th>[[稳定后向量|Settled state]]</th><th>[[主画面相同|Same RGB]]</th><th>[[主画面不同|Different RGB]]</th></tr></thead>
+<tbody><tr><th>[[字节相同|Same bytes]]</th><td id="eqsame">4</td><td class="hit" id="eqdiff">33</td></tr><tr><th>[[字节不同|Different bytes]]</th><td id="diffsame">26</td><td id="diffdiff">17</td></tr></tbody></table></div>
+<p class="hint">[[状态向量按原始字节比较。主画面只要一个颜色通道不同，就计为有差异。上方阈值不改变此表。|State vectors use byte equality. One changed color channel counts as a different view. The map slider does not change this table.]]</p>
+</div>
+<div class="insight"><h3>[[静物位置单独保存|Look beyond the state vector]]</h3>
+<p>[[这个版本把部分静物的位置写在模拟器模型中。恢复数值向量时，这部分位置没有跟着恢复。不同进程里的随机采样可能改变位置。|This simulator writes some fixture poses into its model. Restoring the numeric state does not restore those poses. Sampling in fresh processes can move them.]]</p>
+<p id="extraResult"></p>
+<p class="hint">[[只检查起点，不推断模型好坏、复现成功率或真实机器人行为。|This is a start check. It measures neither task performance nor behavior on physical robots.]]</p>
+</div></div>
+<details><summary>[[哪些数据是怎样取得的？|How were these measurements made?]]</summary>
+<p>[[首批沿用|The starting panel uses the task and seed settings in]] <a href="https://github.com/RLinf/RPent/issues/317#issuecomment-7606478592">RPent #317</a> [[列出的任务和种子。用 LIBERO-PRO 四个 Swap 组，各选任务 1、4、7，种子 4 和 5。另测四组剩余任务。每个条件在新进程里做两次，常规和对照共 320 次。|across four LIBERO-PRO Swap suites, tasks 1, 4 and 7, seeds 4 and 5. The extension covers the remaining tasks in those suites. Two fresh processes per condition, 320 starts in all.]]</p>
+<p>[[不运行策略。调用环境种子接口，恢复对应数值向量，夹爪保持张开并等待 15 步。对照组额外在重置前固定独立进程里的 NumPy 旧随机流。它不能证明全局设种子适合其他程序。|No policy ran. We used the wrapper’s seed calls, restored the selected vector and settled for 15 steps with the gripper open. The control additionally seeded NumPy’s legacy stream immediately before reset inside an isolated process. This does not establish a general fix.]]</p>
+<p>[[另用 RPent 的本地环境工厂单独启动 48 次。24 对任务与试次编号都一致。14 对主画面不完全相同，其中两对只差 5 个或 9 个像素，通道差最多为 1。第二个例子取自这里。未经过模型或网络传输。|A separate 48 starts used RPent’s local factory. All 24 pairs agreed on task and trial IDs. The main camera differed in 14 pairs, including two where only 5 or 9 pixels changed by at most one level. Case 02 comes from this check. No model or network transport was involved.]]</p>
+<p>[[每次运行的实际位移可能不同。首批范围事先写下，扩测、工厂检查和展示案例均为事后补充。例 05 与 06 特意选了极值。|New runs can produce other displacements. The initial panel followed a written plan. Extensions, the factory check and gallery selections came later. Cases 05 and 06 are deliberately extreme.]]</p>
+</details>
+<details><summary>[[我该复查哪一项？|What should I check next?]]</summary>
+<p>[[按顺序核对场景定义、实际初始行、静物位姿、稳定过程、相机和交给模型的画面。只有日志时先核对配置，缺少记录的环节保留未知。|Check the task definition, selected row, fixture poses, settling, cameras and images delivered to the model. With partial logs, leave unobserved stages unresolved.]]</p>
+<p>[[先确认比较对象和版本。|Start with the versions.]] <a href="https://github.com/openvla/openvla/issues/342">OpenVLA #342</a> [[讨论重复使用一个环境。|discusses reuse of a single environment.]] <a href="https://github.com/huggingface/lerobot/issues/4152">LeRobot #4152</a> [[涉及试次顺序，维护者已说明在主分支解决。这些现象不能混为一谈。|concerned trial order and was reported fixed on the main branch. These are distinct mechanisms.]]</p>
+</details>
+<details><summary>[[离线版署名与许可|Credits and licenses for this offline copy]]</summary><pre class="licenses">@CREDITS@</pre></details>
+<div class="credits"><a href="@REPO@/study">[[数据、复算和限制|Data and reproduction]] ↗</a><a href="@REPO@/study/plan.md">[[首批计划|Initial plan]] ↗</a><a href="@REPO@/study/evidence">[[逐对数字|Pair tables]] ↗</a><a href="@LIB@">[[上游版本|Source revision]] ↗</a></div>
+</section>

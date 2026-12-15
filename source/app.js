@@ -83,6 +83,8 @@ function controls(){
 function paint(){
  $("clock").href=en?"clock/index.html":"clock/zh/index.html";
  $("clock").hidden=data!==sample;
+ $("starts").href=en?"starts/index.html":"starts/zh/index.html";
+ $("starts").hidden=data!==sample;
  $("tries").href=en?"tries/index.html":"tries/zh/index.html";
  $("tries").hidden=data!==sample;
  $("audit").href="audit/index.html"+(en?"#en":"#zh");

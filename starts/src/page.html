@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="@LANG@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'sha256-@STYLEHASH@'; script-src 'sha256-@HASH@'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>[[同一个开局？检查机器人评测的起点 · ShiftMix|Same Start? Compare LIBERO-PRO resets, images and logs · ShiftMix]]</title>
+<meta name="description" content="[[同一个种子，稳定后的向量完全一致，画面却变了。离线对比两张 PNG、核对任务初始状态和两组评测记录。|When the seed and final state vector agree but the camera does not. Compare two PNGs, check LIBERO-PRO initial states and reconcile paired run logs offline.]]">
+<meta property="og:title" content="[[状态一样，场景变了 · 同一个开局？|Same state vector, different scene · Same Start?]]">
+<meta property="og:image" content="@SITE@@COVER@">
+<meta property="og:image:alt" content="[[种子 4，7,590 个不同的像素。图示两次启动的主相机差异。|Seed 4. A heatmap of the 7,590 main camera pixels that changed between two fresh starts.]]">
+<meta property="og:description" content="[[不加载模型，先确认两次评测从哪里开始。|Before paying for a rollout, compare the two starting scenes.]]">
+<meta property="og:type" content="website">
+<meta property="og:url" content="@CANON@">
+<link rel="canonical" href="@CANON@">
+<link rel="alternate" hreflang="en" href="@SITE@">
+<link rel="alternate" hreflang="zh-Hans" href="@SITE@zh/">
+<style>@CSS@</style>
+</head>
+<body>
+<a class="skip" href="#tools">[[跳到工具|Skip to tools]]</a>
+<div class="intro">
+<header class="wrap topbar">
+<a class="brand" href="#examples" aria-label="Same Start?">
+<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M10 5h21v21H10z" stroke="currentColor" stroke-width="2.5"/><path d="M4 13h21v21H4z" stroke="var(--lime)" stroke-width="2.5"/><path d="M15 19h5v5h-5z" fill="var(--lime)"/></svg>
+Same Start<span>?</span></a>
+<nav><a href="#tools">[[使用工具|Tools]]</a><a href="#evidence">[[实测|Results]]</a><a href="@REPO@" class="source">GitHub ↗</a><a class="switch" id="switch" href="@ALT@">[[English|中文]]</a></nav>
+</header>
+<main class="wrap" id="examples">
+<div class="hero">
+<div class="story">
+<p class="eyebrow"><i></i><span id="caseLabel">LIBERO-PRO　/　Spatial Swap 01　/　[[种子|Seed]] 4</span></p>
+<h1 id="headline" aria-live="polite">[[向量一样，|Same vector.]]<br><em>[[场景变了。|Different scene.]]</em></h1>
+<p id="deck" class="deck">[[两次重启，任务、种子和稳定后的状态向量都相同。再查台面，灶台的位置相差 15.62 毫米。|Two fresh starts. The task, seed and settled state vector match exactly. The stove sits 15.62 mm away from its first position.]]</p>
+<dl class="keyfacts" id="keyfacts">
+<div><dt>[[最大静物位移|Largest fixture shift]]</dt><dd id="poseFact">15.62 <small>mm</small></dd></div>
+<div><dt>[[主画面有差异|Changed pixels]]</dt><dd id="rgbFact">11.58<small>%</small></dd></div>
+</dl>
+<div class="heroActions"><a class="btn bright" href="#png">[[比两张图|Compare two PNGs]] <span>↓</span></a><a class="t-link" href="#logs">[[核对两次评测|Compare logs]] →</a></div>
+<p class="smallnote">[[文件只在浏览器里读取。|Files stay in this browser.]] <a id="save" href="index.html" download="same-start-@LANG@.html">[[保存离线版|Save offline]] ↓</a></p>
+</div>
+<figure class="scope">
+<div class="scopehead"><span>[[主相机 · 差异图|Main camera · difference]]</span><span class="mono">256 × 256</span></div>
+<div class="display" id="screen">
+<div class="frame"><canvas width="256" height="256" id="map" aria-label="[[逐像素最大通道差异|Largest channel change at each pixel]]"></canvas></div>
+<div class="scale"><span>255</span><div></div><span>1</span></div>
+<button id="back" aria-label="[[上一个例子|Previous case]]">←</button>
+<button id="forth" aria-label="[[下一个例子|Next case]]">→</button>
+</div>
+<div class="readout"><output id="meter" for="level" class="mono"></output><label for="level">[[只看差值大于|Show Δ above]] <strong id="levelN">0</strong></label></div>
+<input type="range" id="level" min="0" max="255" step="1" value="0" aria-label="[[通道差值阈值|Channel difference threshold]]">
+<figcaption id="caption">[[亮点表示同一位置的 RGB 值变了。拖动阈值，滤掉细小变化。|Light marks show where RGB values changed. Raise the threshold to hide small changes.]]</figcaption>
+</figure>
+</div>
+<div class="chooser" aria-label="[[选择一个实测案例|Select a measured case]]" role="group">
+<a href="#first" data-demo="first" aria-current="true"><b>01</b> [[挪动的灶台|Moved stove]]</a>
+<a href="#tiny" data-demo="tiny"><b>02</b> [[只差 9 个点|Nine pixels]]</a>
+<a href="#quiet" data-demo="quiet"><b>03</b> [[向量反而不同|State only]]</a>
+<a href="#control" data-demo="control"><b>04</b> [[固定随机流|Control]]</a>
+<a href="#far" data-demo="far"><b>05</b> [[最大位移|Largest shift]]</a>
+<a href="#pixels" data-demo="pixels"><b>06</b> [[最多变化|Most pixels]]</a>
+</div>
+<noscript>[[请启用 JavaScript 以载入差异图，或从仓库下载命令行工具。|Enable JavaScript for the maps, or use the command line tool in the repository.]]</noscript>
+</main>
+</div>
+<div class="wrap">
+<section id="tools">
+<div class="sectionHead"><div><p class="kicker">01　/　[[动手试|Try it]]</p><h2>[[你的两次开局一样吗？|Do your starts match?]]</h2></div><p class="sub">[[不需要账号。不会上传文件。|No account. No file uploads.]]</p></div>
+<nav class="tasks" aria-label="[[工具|Tools]]">
+<a href="#png" data-tool="png" aria-current="true">[[比较 PNG|Compare PNGs]]</a><a href="#logs" data-tool="logs">[[核对清单|Check logs]]</a><a href="#banks" data-tool="banks">[[查任务|Check tasks]]</a><a href="#kit" data-tool="kit">[[跑模拟器|Run a probe]]</a>
+</nav>
+<section data-panel="png" class="box">
+<h3>[[比较同一视角的两张图|Compare two views from the same camera]]</h3>
+<p>[[选择两张尺寸相同、不透明的 8 位 RGB 或灰度 PNG。每张不超过 24 MiB、840 万像素、单边 4096 像素。|Choose matching dimensions and opaque 8-bit RGB or grayscale PNGs. Up to 24 MiB, 8.4 million pixels and 4,096 per side.]]</p>
+<div class="files">@PICS@</div>
+<div class="action"><button id="samplePics" class="btn dark">[[先用实测差异图|Try a measured map]]</button><button id="clearPics" class="plain">[[清空|Clear]]</button></div>
+<p role="status" id="picMessage"></p>
+<div id="comparePane" hidden>
+<div class="twoCol"><div class="localPlot"><canvas id="localMap" width="256" height="256" aria-label="[[两张图差异的热力图|Heatmap of pixel differences]]"></canvas></div>
+<div><h4 id="fileHeading"></h4><div class="large" id="pixelTotal"></div><p id="pixelDetails"></p>
+<label for="cut">[[阈值，严格大于|Strictly above]] <b id="cutN">0</b></label>
+<input type="range" id="cut" min="0" max="255" step="1" value="0">
+<div class="pills"><button data-cut="0">Δ &gt; 0</button><button data-cut="1">Δ &gt; 1</button><button data-cut="8">Δ &gt; 8</button><button data-cut="32">Δ &gt; 32</button></div>
+<button class="saveLink" id="saveCounts">[[导出 256 档像素数|Export counts for 256 thresholds]] ↓</button></div></div>
+</div>
+<p class="hint">[[逐点取三个通道绝对差的最大值。原尺寸解码为浏览器的 sRGB，未做配准或缩放。色彩配置和解码方式也会影响数值。主画面相同仍可能有隐藏差异。|At each pixel take the largest absolute RGB channel difference. The browser decodes at native size to sRGB. No alignment or resizing. Profiles and decoding can affect the numbers. Matching pixels can still hide differences.]]</p>
+</section>
+<section data-panel="logs" class="box" hidden>
+<h3>[[把两份记录按任务、种子和重复编号配对|Pair by suite, task, seed and repeat]]</h3>
+<p>[[使用下方小工具生成的 CSV。输入两份清单即自动检查。可选计划表能找出两侧都缺的记录。|Use manifests from the kit below. Check two files automatically. An optional plan also reveals runs missing on both sides.]]</p>
+<div class="files three">@LOGS@</div>
+<div class="action"><button class="btn dark" id="load80">[[试用 80 对实测|Try 80 real pairs]]</button><button id="clearLogs" class="plain">[[清空|Clear]]</button><a href="#kit">[[怎样生成清单？|Get the kit]] →</a></div>
+<p role="status" id="logMessage"></p>
+<div id="pairs" hidden><div id="summary" class="pills" aria-label="[[按结果筛选|Filter by result]]" role="group"></div>
+<div class="tablewrap" tabindex="0"><table><thead><tr><th>[[任务组|Suite]]</th><th>[[任务|Task]]</th><th>[[种子|Seed]]</th><th>[[重复|Rep]]</th><th>[[结果|Status]]</th><th>mm</th><th>[[原因|Reasons]]</th></tr></thead><tbody id="tdata"></tbody></table></div>
+<p id="limit" class="hint"></p><div class="action"><button id="saveRows" class="btn dark">[[导出全部对照|Export all pairs]] ↓</button><button class="plain" id="savePlan">[[下载示例计划|Demo plan]] ↓</button></div></div>
+<details><summary>[[每一类代表什么|What each result means]]</summary><p>[[优先报告记录中可见的不同，再看证据缺口。仅状态不同单列，仍需核实。静物采用 0.001 mm 和 0.000001 rad 的比较容差。问号表示未知，none 表示确认清单为空。深度和手腕相机若双方都未记录则跳过。有计划外记录或缺失时请查看原因列。|A recorded difference takes precedence over missing evidence. An isolated state change remains a separate review item. Tolerances are 0.001 mm and 0.000001 rad for fixtures. A question mark means unknown. The literal none means a verified empty fixture set. Depth and wrist streams are skipped only if missing on both sides. Check reasons for omissions and unplanned records.]]</p><p>[[每份文件上限 8 MiB、4,096 行数据。标识重复将拒绝整份。不要把私有记录发给别人。|Up to 8 MiB and 4,096 data rows per file. Duplicate keys invalidate a file. Keep your logs private.]]</p></details>
+</section>
+<section data-panel="banks" class="box" hidden>
+<h3>[[先查起始状态够不够|Does the task have starting states?]]</h3>
+<p>[[内置的 LIBERO-PRO 快照有 16 组、160 个任务。下方显示公开版本，核对本机请用|This snapshot of LIBERO-PRO covers 16 suites and 160 tasks. For local files use]] <a href="#kit">startcheck.py banks</a>[[。|.]]</p>
+<div class="fields"><label>[[任务组|Suite]]<select id="suite"></select></label><label>[[任务编号|Task]]<select id="task"></select></label><label>[[种子|Seed]]<input type="text" value="4" maxlength="10" id="seed" inputmode="numeric"></label></div>
+<div id="inventory" aria-live="polite"><h4 id="bankTitle"></h4><p id="bankStatus"></p><code id="filename"></code></div>
+<p><strong>[[4 个空数组|Four empty state arrays]]</strong>　[[点开查看。|Open any case.]]</p><div id="zeros" class="pills"></div>
+<p class="hint">[[任务与初始行均从 0 开始。RPent 用种子对状态行数取余。复用行号不保证复用场景。列表基于|Task indices and state rows start at 0. RPent selects a row by seed modulo the number of available starts. Reusing a row does not guarantee the same scene. Snapshot]] <a href="@LIB@">LIBERO-PRO d1e11fb</a> · <a href="@SERVER@">RPent e63e22a</a>.</p>
+</section>
+<section data-panel="kit" class="box" hidden>
+<h3>[[先查文件，再跑两个开局|Check the files, then launch two starts]]</h3>
+<p>[[Python 3.10 及以上。下载解压后进入工具目录。前两条只用标准库，不加载模型，也不反序列化状态文件。|Python 3.10+. Unpack the download and open its directory. The first two commands use only the standard library. Neither loads models nor deserializes initial states.]]</p>
+<div class="action"><a id="zip" class="btn dark" href="@LOCAL@startcheck.zip" download="startcheck.zip">[[下载命令行包|Download the kit]] ↓</a><a href="@REPO@/README@SUFFIX@.md">[[安装与接入|Setup & integration]] ↗</a></div>
+<pre>python3 startcheck.py diff examples/left.csv examples/right.csv --plan examples/plan.csv
+python3 startcheck.py banks /path/to/LIBERO-PRO</pre>
+<p>[[试跑只需受信任的 LIBERO-PRO 模拟器环境和本地资源，无需模型。仅匹配指定版本的任务文件。|For this probe, use a trusted LIBERO-PRO simulator with the pinned files and local assets. No model required.]]</p>
+<pre>python3 repeat.py --suite libero_spatial_swap --task 1 --seed 4 --control --save openings</pre>
+<p>[[退出码 0 代表本次所查各项一致或文件已匹配且有记录，1 表示需要复核，2 表示输入或执行错误。两个内置示例都应返回 1。|Exit 0 means agreement on the checks performed or recognized files with records. Exit 1 asks for review. Exit 2 indicates invalid input or an execution error. The two examples above the probe should return 1.]]</p>
+<p class="hint">[[指纹和变换值仍可能透露项目信息。请勿公开私有文件。此网页不读模型、压缩包或 Python 对象。|Fingerprints and transforms can still reveal project details. Keep sensitive files local. This page never opens models, archives or Python objects.]]</p>
+</section>
+</section>
+@METHOD@
+</div>
+<footer class="wrap"><span>Same Start?　·　<a id="parent" href="@PARENT@">ShiftMix</a>　/　tryu-ai</span><a href="@REPO@/NOTICE">[[出处与许可|Credits & licenses]] ↗</a></footer>
+<script>@JS@</script>
+</body>
+</html>
