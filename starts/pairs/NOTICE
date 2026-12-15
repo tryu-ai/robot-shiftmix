@@ -7,8 +7,9 @@ authors of the reports, Hugging Face or the LIBERO project.
 
 study/sources.json identifies five reports from exploreanand/smolvla-libero
 and athorneak13/adam-vla-libero. The comparisons are our own post hoc counts.
-No evaluation report, checkpoint, video, raw camera image, model, asset or
-third-party code is bundled. The original materials retain their own terms.
+The original reports, checkpoints, videos and assets remain with their
+authors. Replay includes a separate scripted simulation, its recordings
+and example reports. See replay/NOTICE for credits and inputs.
 
 The reset study used LeRobot, hf-libero 0.1.5 and lerobot/libero-assets.
 LIBERO is Copyright (c) 2023 Lifelong Robot Learning. The hf-libero wheel

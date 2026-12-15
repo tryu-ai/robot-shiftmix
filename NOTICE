@@ -1,5 +1,5 @@
 ShiftMix
-Independent analysis and application, 2026. AI assistance used for development and analysis.
+Independent analysis and application, 2026.
 Distributed under Apache License 2.0. No endorsement by any platform, institution, model or dataset creator.
 
 ArmnetBench v0.1 by Armnet. Praveen Selvaraj, Lorenzo Uttini, Ville Kuosmanen.
@@ -22,3 +22,6 @@ the RLinf fork of LIBERO-PRO. See starts/NOTICE and starts/study/LICENSE-LIBERO-
 Trial Pairs uses aggregate counts from five public reports and an independent
 LeRobot reset experiment. For sources, see starts/pairs/NOTICE and
 starts/pairs/study/README.md.
+
+Replay adds a local clip viewer, original MuJoCo simulations and counts of
+video references in public reports. See starts/pairs/replay/NOTICE.

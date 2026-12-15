@@ -2,6 +2,8 @@
 
 [导入两份报告](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/zh/#mine) · [三个公开例子](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/zh/) · [400 次独立启动](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/zh/#probe) · [English](README.md)
 
+**手边有录像？** [直接回看丢掉的试次](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/zh/#mine)，对照两轮动作，标记可疑时刻。录像在服务器上，可以[按清单取回](replay/README.zh.md)。[先看八次仿真推动](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/zh/)
+
 ![两份公开报告里，成功次数净增 9 次，原先成功的试次中有 13 次变成失败。](cover-zh.png)
 
 **该先回看哪几段录像？** 把已有的两份 LeRobot `eval_info.json` 放到一起，找到原来成功、现在失败的试次。可以查看哪些记录无法对应，也可以换一种对齐规则，看结论是否改变。支持离线网页和命令行，无需模型、显卡或账号。

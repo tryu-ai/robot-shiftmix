@@ -1,20 +1,27 @@
-# ShiftMix · 换一批任务，第一名会换吗？
+# ShiftMix · 换了机器人策略，哪一次值得回看？
 
-**[在线试算任务组合 ↗](https://tryu-ai.github.io/robot-shiftmix/#zh)** · [English demo](https://tryu-ai.github.io/robot-shiftmix/#en)
+打开 LeRobot 评测目录，比较两轮动作，找出之前成功、这次失败的录像。做真机选型时，换一批任务、改变重试规则或加上时限，看看结论会不会变。所有计算在本机完成。
 
-**[多成功 9 次，又丢了 13 次。](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/zh/)** 两份 LeRobot 公开报告里，成功次数从 73/100 升至 82/100。按任务、种子和序号对齐，22 次由失败变成功，另有 13 次反过来。[导入自己的 eval_info.json](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/zh/#mine) · [核对另一种对齐方式](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/zh/#tie) · [命令行](starts/pairs/README.zh.md) · [报告来源和 400 次启动](starts/pairs/study/README.md)
+**[播放 2.6 秒示例](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/zh/)** · [打开我的评测](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/zh/#mine) · [试算任务组合](https://tryu-ai.github.io/robot-shiftmix/#zh) · [English](README.md)
 
-**[种子和向量一样，场景怎么变了？](https://tryu-ai.github.io/robot-shiftmix/starts/zh/)** 在 80 对 LIBERO-PRO 开局中，37 对稳定后的向量字节相同，其中 33 对主画面却有差异。加载策略前，先[比两张 PNG](https://tryu-ai.github.io/robot-shiftmix/starts/zh/#png)、[核对两份清单和原计划](https://tryu-ai.github.io/robot-shiftmix/starts/zh/#logs)，也可使用 [Python 工具包](starts/README.zh.md)。[实测数据和局限](starts/study/README.md)
+[![两轮各过两关。相同起点，一轮进圈，另一轮错过。](starts/pairs/replay/cover-zh.png)](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/zh/)
 
-**[都过了 8 关，三次都过呢？](https://tryu-ai.github.io/robot-shiftmix/tries/zh/)** 两种方案各有 8 关至少通过一次。改成每关三条实测全过，变为 6 关和 8 关。查 [188 条真机记录](https://tryu-ai.github.io/robot-shiftmix/tries/zh/#all)，核对自己的试验，或[看失败后谁接手](https://tryu-ai.github.io/robot-shiftmix/tries/zh/#flow)。[口径与限制](tries/README.zh.md) · [RoboBuilder 数据署名](tries/NOTICE)
+## 先选你要回答的问题
 
-**[最终都是 5/5，限时十分钟呢？](https://tryu-ai.github.io/robot-shiftmix/clock/zh/)** 两组公开装配试验，按首次报告 A 领先，按末次报告打平，按会话结束 B 领先。找出改变计数的两条记录，换个[左右臂比例](https://tryu-ai.github.io/robot-shiftmix/clock/zh/#mix)，或用自己的表离线核对。[复算与反例](clock/README.zh.md) · [Agent as Policy 数据署名](clock/NOTICE)
+| 想查什么 | 打开 | 复验结果 |
+|---|---|---|
+| 该看哪段录像？ | [并排回看](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/zh/) · [按清单取片](starts/pairs/replay/README.zh.md) | 同一份报告里有 10 条 `eval_episode_1.mp4`，按任务目录区分后，4 次成功、6 次失败。[原始出处与播放验证](starts/pairs/replay/study/README.md) |
+| 净增 9 次成功，中间换了哪些？ | [比较两份报告](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/zh/#mine) · [命令行](starts/pairs/README.zh.md) | 从 73/100 到 82/100。按任务、种子和试次编号对齐，22 次转好，13 次变差。[复算和 400 次启动](starts/pairs/study/README.md) |
+| 两次开局一样吗？ | [对比两张图](https://tryu-ai.github.io/robot-shiftmix/starts/zh/#png) · [Python 工具](starts/README.zh.md) | 80 对 LIBERO-PRO 开局中，37 对的稳定状态向量字节相同，其中 33 对主相机画面变化。[方法](starts/study/README.md) |
+| 成功一次算过关吗？ | [看 188 条实测](https://tryu-ai.github.io/robot-shiftmix/tries/zh/#all) · [按交接重算](https://tryu-ai.github.io/robot-shiftmix/tries/zh/#flow) | 两组都至少一次通过 11 关中的 8 关。改成三次都过，各剩 6 关和 8 关。[复算](tries/study/README.md) · [RoboBuilder](tries/NOTICE) |
+| 要在十分钟内完成呢？ | [比较计时](https://tryu-ai.github.io/robot-shiftmix/clock/zh/) | 两组装配都完成了 5/5。用不同事件作为完工时刻，限时排名会变。[记录](clock/study/README.md) · [Agent as Policy](clock/NOTICE) |
+| 提升 10% 和提高 10 个百分点，差别多大？ | [导入两版统计](https://tryu-ai.github.io/robot-shiftmix/audit/#zh) | 在 42 个有方向的比较中，7 个达到前者却未达到后者。[全部结果](audit/README.md) |
 
-一个可以完全离线使用的机械臂试验比较工具。面向需要决定“下一轮复测哪几种方案”的产品经理、集成商、研发和开源团队。内置来自 Armnet 的 3,118 次策略试验。可换成本地汇总表，无需账号、显卡、机器人或上传数据。
+## 换一批任务，第一名会换吗？
 
-**[提升 10% 和增加 10 个百分点，哪一项达到了？](https://tryu-ai.github.io/robot-shiftmix/audit/#zh)** 严格成功、任务等权下，42 个有方向的家族比较有 7 个答案不同。切换权重、检查缺测与最低次数，或在本地核对两版匿名统计。[方法与全部结果](audit/README.md)
+[任务组合试算](https://tryu-ai.github.io/robot-shiftmix/#zh)内置来自 Armnet 的 **3,118 次 SO-101 真机尝试**。改变频率，核对分母，比较单一策略家族、两种家族的候选组合和人工接手。可使用本地汇总表，无需账号、显卡、机器人或上传数据。
 
-[English](README.md) · [单文件应用](index.html) · [示例表](data/armnet.csv) · [复算和方法](METHOD.md)
+[单文件应用](index.html) · [示例表](data/armnet.csv) · [复算和方法](METHOD.md)
 
 ## 试试这四步
 

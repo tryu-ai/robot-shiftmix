@@ -2,6 +2,8 @@
 
 [Compare two reports](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/#mine) · [Three public examples](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/) · [400 resets](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/#probe) · [中文](README.zh.md)
 
+**Have the run folders?** [Replay the losses side by side](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/#mine), mark a time in each clip or [collect selected clips from a server](replay/README.md). [Try it with eight simulated pushes](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/)
+
 ![Up nine. Lost thirteen. 100 paired outcomes from two public LeRobot reports.](cover.png)
 
 **Which earlier successes should I replay first?** Drop in the two `eval_info.json` files you already have. Trial Pairs shows which trials switched, which ones cannot be matched and which results depend on the identifiers you picked. It works locally in a browser or from the command line. No server, account, policy or GPU required.

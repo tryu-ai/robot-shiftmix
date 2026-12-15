@@ -1245,7 +1245,7 @@ footer {
  <section class="tool" id="mine" aria-labelledby="mine-title">
  <div class="bar"><div><div class="kicker">01　/　EVAL_INFO.JSON</div><h2 id="mine-title">两份报告，哪些变了？</h2></div>
  <div class="buttons"><button id="demo" type="button">用 8 次虚构试验演练</button><button type="button" id="clear">清空</button></div></div>
- <p class="sub">分别选择基线与候选的 LeRobot 报告，或把两份 JSON 一起拖入框中。仅在本机读取，无上传。每份最多 16 MiB。</p>
+ <p class="sub">分别选择基线与候选的 LeRobot 报告，或把两份 JSON 一起拖入框中。仅在本机读取，无上传。每份最多 16 MiB。 <a id="replay" href="https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/zh/#mine">有录像？打开目录，直接回看失败片段 ↗</a></p>
  <div class="files">
  <label class="drop" for="left"><b>A</b><span><strong>基线报告</strong><span id="fileA">选择或拖入 JSON</span></span><input autocomplete="off" type="file" id="left" accept=".json,application/json"></label>
  <button type="button" id="swap" title="互换 A 和 B" aria-label="互换 A 和 B" disabled>⇄</button>
@@ -1323,8 +1323,9 @@ authors of the reports, Hugging Face or the LIBERO project.
 
 study/sources.json identifies five reports from exploreanand/smolvla-libero
 and athorneak13/adam-vla-libero. The comparisons are our own post hoc counts.
-No evaluation report, checkpoint, video, raw camera image, model, asset or
-third-party code is bundled. The original materials retain their own terms.
+The original reports, checkpoints, videos and assets remain with their
+authors. Replay includes a separate scripted simulation, its recordings
+and example reports. See replay/NOTICE for credits and inputs.
 
 The reset study used LeRobot, hf-libero 0.1.5 and lerobot/libero-assets.
 LIBERO is Copyright (c) 2023 Lifelong Robot Learning. The hf-libero wheel

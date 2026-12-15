@@ -1,0 +1,29 @@
+{
+  "source": "https://github.com/Prithvijai/vla_panda_arm/blob/87751a722f7044490a0b75562c2a69ef9bf142d6/results/libero_eval/eval_info.json",
+  "blob": "78810b325aae076d58b30fcf392821e48f756be5",
+  "task_group": "libero_spatial",
+  "task_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "episode_1": [
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false
+  ]
+}

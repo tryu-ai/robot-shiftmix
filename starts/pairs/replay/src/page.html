@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="@LANG@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; media-src blob:; script-src 'sha256-@JS_HASH@'; style-src 'sha256-@CSS_HASH@'; base-uri 'none'; connect-src 'none'; object-src 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="[[打开 LeRobot 评测文件夹，本机回看失败录像，逐条对比两次运行，保存带时间的复核意见。|Open LeRobot eval folders. Replay failures, compare matched trials and save time-coded reviews in your browser, offline.]]">
+<title>[[两轮都过了两关，丢了哪一关？本机对看 LeRobot 录像|Both passed half. Which win disappeared? Replay LeRobot evaluations locally]] · Trial Pairs</title>
+<link rel="canonical" href="@CANON@">
+<link rel="alternate" hreflang="en" href="@SITE@">
+<link rel="alternate" hreflang="zh-CN" href="@SITE@zh/">
+<meta property="og:title" content="[[这一次，它没推到。|Same score, different miss.]] · Trial Pairs">
+<meta property="og:description" content="[[八段仿真，四对开局。点一下，找出哪次从成功变成失败。|Eight simulated clips. Four matched trials. Replay the one that switched from pass to fail.]]">
+<meta property="og:type" content="website">
+<meta property="og:url" content="@CANON@">
+<meta property="og:image" content="@COVER@">
+<meta property="og:image:alt" content="[[橙色圆盘在一次推动中到达目标，在另一次停在推杆旁。|One puck reaches the circle. The other slips past the pusher.]]">
+<style>@CSS@</style>
+</head>
+<body>
+<a class="skip" href="#desk">[[跳到播放器|Skip to player]]</a>
+<header><div class="wrap top"><a class="brand" href="@PAIR@"><i aria-hidden="true"></i>Trial Pairs</a><b class="sectionTag">Replay</b><nav>
+<a href="#why">[[证据|Evidence]]</a><a href="@GITHUB@" rel="noreferrer">GitHub ↗</a><a href="@ALT@" id="lang">[[English|中文]]</a></nav></div></header>
+<main>
+<section class="wrap intro" id="mine">
+ <div class="lead"><div class="kicker" id="kicker">[[动作回看　·　原创仿真|REPLAY　/　SCRIPTED SIMULATION]]</div>
+ <h1 id="headline">[[两轮都过了两关，丢了哪一关？|Both passed half. Which win disappeared?]]</h1>
+ <p id="subtitle">[[推杆要把橙色圆盘推到绿圈里。同样四个起点，两轮都成功的只有一个。|Push the puck into the ring. A and B each passed 2 of 4 trials. Only one passed twice.]]</p></div>
+ <div class="entry"><button class="primary" id="open" aria-controls="sources" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h9v11H3Zm9-8v5m-2.5-2.5h5"/></svg>[[打开我的评测|Open my evaluation]]</button>
+ <small>[[无需安装 · 文件只在本机读取|No install · Local files stay on device]]</small></div>
+</section>
+<noscript><p class="wrap">[[需要 JavaScript 才能读取录像。|Enable JavaScript to read clips locally.]]</p></noscript>
+<section class="wrap" id="sources" aria-labelledby="sTitle" hidden>
+ <div class="split"><h2 id="sTitle">[[打开一轮，或对比两轮|Open one run or compare two]]</h2><button id="closeSources" class="plain">[[收起 ↑|Close ↑]]</button></div>
+ <p>[[每轮选择含有 |For each run, select the one folder containing both ]]<code>eval_info.json</code>[[ 和 | and ]]<code>videos/</code>[[ 的这一层文件夹。浏览器可能写着“上传”，本页无法联网发送文件。没有录像也可以单独选报告。|. Your browser may say “Upload”. This page processes files locally and blocks network requests. A report alone gives a checklist.]]</p>
+ <div class="sources2">@SOURCES@</div>
+ <div class="buttons"><button id="swap">[[交换 A 与 B|Swap A and B]]</button><button id="dropB">[[移除 B|Remove B]]</button><button id="clear">[[清空|Clear]]</button><button id="demo">[[载入 8 段仿真|Try 8 simulated clips]]</button></div>
+ <p class="guide">[[每轮单独选。第一次导入会替换示例。选择自己信任的文件，切换语言或刷新前请保存标记。|Pick each run separately. Your first import replaces the demo. Only open files you trust. Save reviews before switching language or refreshing.]] <a href="#format">[[目录格式 ↓|Folder format ↓]]</a></p>
+</section>
+<div class="wrap status" role="status" id="status" aria-live="polite"></div>
+<section class="wrap work" id="desk" aria-label="[[录像回看|Clip review]]">
+ <div class="player">
+   <div class="playerHead"><div><span id="stateTag"></span><strong id="task"></strong></div>
+   <div class="browse"><button data-pick="-1" title="[[上一条|Previous]]" aria-label="[[上一条|Previous]]">←</button><span id="counter"></span><button data-pick="1" title="[[下一条|Next]]" aria-label="[[下一条|Next]]">→</button></div></div>
+   <div class="playerMeta" id="meta"></div>
+   <div id="panes"></div>
+   <div class="transport" id="transport">
+    <button id="play" class="play">[[播放|Play]]</button>
+    <div class="timeline"><span id="time">0.00</span>
+    <input type="range" id="seek" min="0" max="2.60" value="0" step="0.001" aria-label="[[两段录像的经过秒数|Elapsed seconds]]">
+    <span id="duration">2.60</span></div>
+    <div class="jogs"><button id="prevStep" aria-label="[[后退零点一秒|Back 0.1 seconds]]">−.1s</button><button id="nextStep" aria-label="[[前进零点一秒|Forward 0.1 seconds]]">+.1s</button></div>
+    <select id="speed" aria-label="[[播放速度|Playback speed]]"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+   </div>
+   <div id="empty" hidden></div>
+   <p id="alignment"></p>
+ </div>
+ <aside class="list"><div class="split"><h2>[[回看清单|Review queue]]</h2><span id="queueCount"></span></div>
+  <select id="filter" aria-label="[[筛选录像|Filter trials]]"></select>
+  <input type="search" id="search" placeholder="[[查任务、种子、编号…|Find task, seed, ID…]]" aria-label="[[搜索任务、种子或编号|Search task, seed or ID]]" maxlength="96" autocomplete="off" spellcheck="false" hidden>
+  <label id="pathFilter" hidden><input type="checkbox" id="linked"> <span>[[仅保留路径齐全的试次|Require paths for every clip]] <span id="linkedTotal"></span></span></label>
+  <div id="rows"></div>
+  <div id="page" class="split" hidden><button id="first">[[上页|Prev]]</button><span id="pages"></span><button id="last">[[下页|Next]]</button></div>
+ </aside>
+</section>
+<section class="wrap" id="review" aria-labelledby="rTitle">
+ <div class="split"><div><h2 id="rTitle">[[标记这一刻|Mark this moment]]</h2><p id="reviewIntro">[[对照录像和报告标签，点选判断即可记下当前秒数。|Compare the action with its label. One click records the clip time.]]</p></div>
+ <b id="marked"></b></div>
+ <div id="checks"></div>
+ <div class="tools"><button id="save" class="dark">[[保存标记|Save marks]]</button>
+ <button id="load">[[恢复标记|Restore marks]]</button><input id="restore" type="file" hidden accept=".json,application/json">
+ <button id="table">[[导出当前清单 TSV|Export filtered TSV]]</button><button id="checkAll">[[检查录像首帧|Check first frames]]</button></div>
+ <p id="coverage"></p><p class="note"><a href="#remote" id="jumpRemote">[[录像在服务器？按清单取回 ↓|Clips on a server? Collect just the selection ↓]]</a></p>
+ <p class="note">[[标记仅保留在当前页。保存的 JSON 含报告与录像指纹、行号、判断和毫秒。TSV 还记录任务名、编号、相对路径和报告指纹，请在分享前检查。两个文件均不含录像。|Marks live in this tab. Saved JSON contains report and clip hashes, row numbers, verdicts and milliseconds. TSV includes task names, identifiers, relative paths and report hashes. Check it before sharing. Neither file includes clips.]]</p>
+</section>
+<section class="evidence" id="why"><div class="wrap grid">
+  <div class="caseL"><div class="kicker">[[公开记录　/　文件名会重复|PUBLIC RECORDS　/　NAME COLLISIONS]]</div>
+   <h2>[[十段录像同名，四次成功、六次失败。|Ten clips, one filename. Four wins, six misses.]]</h2>
+   <p>[[这份公开报告每个任务跑了两次，第二次的文件都叫 |In one public report, each task ran twice. Every second recording is called ]]<code>eval_episode_1.mp4</code>[[。点一个任务，看看目录和结果。|. Pick a task to see its folder and result.]]</p>
+   <div id="dots" aria-label="[[十个任务的第二次结果|Second attempt across ten tasks]]"></div>
+   <div id="pathHint" aria-live="polite"></div>
+   <p class="note">[[此处展示记录，不含原录像。上方示例来自另写的 MuJoCo 仿真。|Metadata only. The clips in the player come from our independent MuJoCo simulation.]] <a href="@PUBLIC@" rel="noreferrer">[[原报告|Source report]] ↗</a></p>
+  </div>
+  <div class="caseR"><h2>[[有路径，就能回看吗？|Can you replay a reference?]]</h2>
+   <div class="big"><strong>113</strong><span> / 3,141</span></div>
+   <p>[[83 份带录像路径的报告中，有 52 份在单份报告内出现同名文件，有 44 份的同名文件对应不同成败。在这些报告所在的固定 Git 版本中，按标准相对路径只匹配到 113 个文件条目。|Of 83 reports with video paths, 52 reused a filename within the same report. In 44, a shared name covered both wins and misses. Just 113 references matched a file in the expected relative location in these pinned Git trees.]]</p>
+   <p class="note">[[文件条目不代表可播放。作者可能单独存放视频。样本经筛选且来自少数仓库，不能推算行业比例。|A tree entry does not prove playback. Authors may store media separately. Selected sample, concentrated in a few repositories.]] <a href="@METHOD@" rel="noreferrer">[[方法与数据|Method and data]] ↗</a></p>
+  </div>
+</div></section>
+<section class="wrap notes" id="format">
+ <h2>[[如何复核|What gets matched]]</h2>
+ <details><summary>[[选哪个文件夹？|Which folder do I choose?]]</summary>
+  <pre>run/
+  eval_info.json
+  videos/
+    libero_spatial_0/
+      eval_episode_0.mp4
+      eval_episode_1.mp4
+    libero_spatial_1/
+      eval_episode_0.mp4</pre>
+  <p>[[支持 LeRobot 的 per_task 评测报告。对照每个任务的原始顺序、成功列表和视频路径。仅在 videos 之下按任务组、任务号和本任务内的行号精确匹配。编号从 0 起。没有报告路径或有冲突时不靠文件名猜测。忽略其他路径、预测视频及多余录像。|Use LeRobot per_task reports. A reference must agree with task group, task ID and zero-based row within the task, under videos. Missing or conflicting references stay unresolved. Extra renders, predicted video and alternate layouts are ignored.]] <a href="@CODE@" rel="noreferrer">[[对照写入逻辑|Writer logic]] ↗</a></p>
+  <p>[[文件夹必须与报告属于同一次运行。无法从文件名验证内容或真伪。报告上限 16 MiB，单片播放上限 512 MiB，标记限 128 MiB，解码取决于浏览器。|Select the matching run. A path cannot authenticate a clip. Reports up to 16 MiB, playback up to 512 MiB per clip, marks up to 128 MiB per clip. Formats depend on browser codecs.]]</p>
+ </details>
+ <details><summary>[[如何判断从成功变失败？|When does a win count as lost?]]</summary>
+  <p>[[A 成功、B 失败，只有任务、种子与试次编号都存在且唯一对齐，已知状态编号也不冲突，才归到该组。缺状态编号会提示。匹配不证明起始画面相同。旧报告若只有成败数组，就按单轮回看。|A pass in A and a miss in B require unique matching task, seed and episode keys and no known state conflict. Missing state IDs are flagged. A shared key cannot establish identical scenes. Reports with only success arrays remain single runs.]] <a href="@PAIR@#mine">[[对比旧报告上下界|Check bounds for older reports]] ↗</a></p>
+  <p>[[按经过秒数联动，短片先结束就停在末尾。浏览器定位存在误差，不能据此声称帧同步或因果关系。|Seeking uses elapsed seconds. Shorter clips stop at the end. Browser timing is approximate and cannot establish frame alignment or causation.]]</p>
+ </details>
+ <details><summary>[[怎么复现示例？|How can I reproduce the demo?]]</summary>
+  <p>[[两根滑动轴控制推杆。两组从四种相同的摆放开始，按预设偏移推动，没有训练策略。最后保存的一帧中，圆盘中心距目标在 26 毫米内记为成功。|Two actuated slides push a disk from four matching starts with scripted offsets. The final recorded center must land within 26 mm of the target. No trained policy.]]</p>
+  <p><a href="@FIXTURE@" rel="noreferrer">[[两组原始示例文件 ZIP|Two sample folders (ZIP)]] ↓</a>　<a href="@SIM@" rel="noreferrer">[[仿真代码|Simulation source]] ↗</a></p>
+ </details>
+ <details id="remote"><summary>[[如何只取回筛出的录像？|How do I collect just the clips I selected?]]</summary>
+  <p>[[先用“仅报告”添加 A、B 两份原始 JSON，筛选“成功 → 失败”。有的试次未保存录像路径时，勾选“仅保留路径齐全的试次”，再导出清单。将清单与 |Open both original JSON files, choose Lost, then export the TSV. If references are missing, select “Require paths for every clip” first. Put the list and ]]<a href="@COLLECT@" rel="noreferrer">collect.py</a>[[ 放到保存录像的电脑，替换下面的 A、B 目录。| on the computer holding the clips. Replace the two folder names below.]]</p>
+  <pre>python3 collect.py replay-lost.tsv --a run-A --b run-B
+python3 collect.py replay-lost.tsv --a run-A --b run-B --write review.zip</pre>
+  <p>[[首行只查数量和大小。第二行生成本地 ZIP，包含两份完整原报告和入选的原录像，缺片时停止。请保密。解压后把 A、B 两个目录分别打开。单轮清单只传 --a。|The first command only counts files and bytes. The second writes both full original reports plus the selected original clips to a local ZIP. Missing files stop the write. Keep this private. Unzip and open folders A and B separately. For a one-run list, use only --a.]]</p>
+ </details>
+ <details><summary>[[可以离线使用吗？|Can I use it offline?]]</summary>
+  <p>[[保存原始 HTML 文件，断网打开即可。网页不存储你的报告和录像。标记恢复时逐项核对报告和录像的 SHA-256，内容变化会跳过。原始文件的任何字节变化都会改变指纹。|Download the raw HTML and open it offline. The page has no persistent file storage. Restore checks SHA-256 for both report and clip. Even a one-byte change will skip a saved mark.]] <a id="raw" href="@RAW@" rel="noreferrer">[[单文件版本|Single HTML file]] ↗</a></p>
+ </details>
+</section>
+</main>
+<footer><div class="wrap split"><a href="@PAIR@">← Trial Pairs</a><span>ShiftMix　/　Apache 2.0</span><a href="@GITHUB@">[[代码与限制|Code and limits]] ↗</a></div></footer>
+<!-- @CREDITS@ -->
+<script>@JS@</script>
+</body>
+</html>

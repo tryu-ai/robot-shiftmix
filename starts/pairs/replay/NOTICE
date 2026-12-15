@@ -1,0 +1,15 @@
+Trial Pairs / Replay
+Copyright 2026 tryu-ai. Distributed under the Apache License 2.0.
+Original application, simulator scene, rendered clips, example reports,
+illustrations, analysis and tests. See the repository LICENSE.
+
+The simulated pushes in demo/runs.zip were rendered using MuJoCo and
+encoded using FFmpeg. Scene geometry, motion programs and target criterion
+are defined in demo/simulate.py. No third-party videos or models are bundled.
+
+The ten labels shown below the player were counted from a public report
+in Prithvijai/vla_panda_arm at 87751a722f7044490a0b75562c2a69ef9bf142d6.
+We verified playback against public files in Mohsin-Ali-Mirza/vla-research
+at 7eb384288e1d5a5a1577c9dfa9f4cb8810cf6c0c. See study/README.md for
+the exact inputs and counting method. The original reports and recordings
+remain with their authors. LeRobot identifies the supported report format.
