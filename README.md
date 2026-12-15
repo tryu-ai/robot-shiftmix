@@ -2,7 +2,7 @@
 
 Open LeRobot evaluation folders, compare checkpoints and replay the wins that disappeared. For real-world trials, change the task mix, retry rule or time limit and see which results change. Everything runs locally.
 
-**[Play the 2.6 s demo](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/)** · [Open my evaluation](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/#mine) · [Try the task mixer](https://tryu-ai.github.io/robot-shiftmix/#en) · [中文说明](README.zh.md)
+**[Play the 2.6 s demo](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/)** · [**Add speed and capture time to a clip**](https://tryu-ai.github.io/robot-shiftmix/minute/) · [Open my evaluation](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/#mine) · [Try the task mixer](https://tryu-ai.github.io/robot-shiftmix/#en) · [中文说明](README.zh.md)
 
 [![Replay a lost win. Same start in two scripted simulations. One push lands inside the target.](starts/pairs/replay/cover.png)](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/)
 
@@ -10,6 +10,7 @@ Open LeRobot evaluation folders, compare checkpoints and replay the wins that di
 
 | Question | Open | What we checked |
 |---|---|---|
+| What fits in one minute? | [Label an MP4](https://tryu-ai.github.io/robot-shiftmix/minute/) · [Change the cutoff](https://tryu-ai.github.io/robot-shiftmix/minute/#study) | The same 869 successful trials give 869 within 60 seconds by nominal playback, 207 by capture span and 89 by logged interval. [Reproduce](minute/study/README.md) · [CLI](minute/README.md) |
 | Which clips do I need? | [Replay](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/) · [Collect selected videos](starts/pairs/replay/README.md) | Ten references called `eval_episode_1.mp4` split four passes and six misses across task folders. [Playback check and data](starts/pairs/replay/study/README.md) |
 | Where did the gains come from? | [Compare reports](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/#mine) · [CLI](starts/pairs/README.md) | Two public reports improved from 73 to 82 wins in 100 attempts. On shared keys, 22 trials improved and 13 regressed. [Recount and 400 resets](starts/pairs/study/README.md) |
 | Did the scene change? | [Compare images](https://tryu-ai.github.io/robot-shiftmix/starts/#png) · [Python kit](starts/README.md) | In 80 pairs of LIBERO-PRO starts, 37 matched on settled state bytes. Of those 37, the main camera image changed in 33. [Method](starts/study/README.md) |

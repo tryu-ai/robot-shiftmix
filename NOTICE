@@ -25,3 +25,7 @@ starts/pairs/study/README.md.
 
 Replay adds a local clip viewer, original MuJoCo simulations and counts of
 video references in public reports. See starts/pairs/replay/NOTICE.
+
+Frame Clock uses counts computed from RoboColosseum 25K, the puck
+simulation from Replay and a bundle of Mediabunny 1.66.7 under MPL-2.0.
+See minute/NOTICE and minute/vendor/README.md for sources and licenses.

@@ -1,0 +1,25 @@
+Frame Clock · ShiftMix
+Original application, timing-strip design, simulations and analysis by
+tryu-ai, 2026. Apache License 2.0 applies to our original files.
+
+The simulated puck demonstration comes from the original MuJoCo
+fixture in starts/pairs/replay/demo/runs.zip. We used frame indices
+0, 2, ..., 64 of A/videos/puck_0/eval_episode_0.mp4 at 25 fps for
+demo/sim-2x.mp4 and added a strip with render.py.
+
+Counts and curves independently computed from the open track of
+RoboColosseum 25K, Tan Sang Nguyen et al., 2026. Apache License 2.0.
+https://huggingface.co/datasets/RoboColosseum/RoboColosseum-25K/tree/92ce78c1e34068547a8a7759736671081373316b
+https://arxiv.org/abs/2611.02497
+We paired records, compared timing rules, recomputed sampling
+intervals and tested selection rules. See study/README.md for scope.
+
+Browser video processing includes an executable bundle of Mediabunny
+1.66.7 by Vanilagy and contributors, under the Mozilla Public License
+2.0. The original source is available free under that license at
+https://github.com/Vanilagy/mediabunny/tree/58f25e184a75d9a83406c5d2e5c20d385aee325f
+and inside the published package at
+https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.7.tgz
+This component retains its own license. See vendor/MPL-2.0.txt and
+vendor/README.md. We bundled selected exports of the unmodified source.
+No other component is licensed under MPL-2.0 by this notice.

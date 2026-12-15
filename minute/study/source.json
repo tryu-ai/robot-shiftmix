@@ -1,0 +1,24 @@
+{
+  "repo": "RoboColosseum/RoboColosseum-25K",
+  "revision": "92ce78c1e34068547a8a7759736671081373316b",
+  "inputs": [
+    {
+      "robot": "franka",
+      "path": "open-track/franka/meta/robocolosseum/episodes.parquet",
+      "bytes": 1751131,
+      "sha256": "f8a6ebb0798a4137eabb730997a3ec04d6ca502f6f186c8f09efccca326e3b81"
+    },
+    {
+      "robot": "bimanual-yam",
+      "path": "open-track/bimanual-yam/meta/robocolosseum/episodes.parquet",
+      "bytes": 2116309,
+      "sha256": "1ae484f39f13813c103cf6ccf56d7bba1536f27695832a5be69b00ac61eedc57"
+    },
+    {
+      "robot": "so101",
+      "path": "open-track/so101/meta/robocolosseum/episodes.parquet",
+      "bytes": 632672,
+      "sha256": "24bccfa5fb45f449111bdd7f423f04e063d4c99666613560234f9229dd26d307"
+    }
+  ]
+}

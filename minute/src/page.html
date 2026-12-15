@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="@LANG@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'none'; media-src blob:; img-src data: blob:; style-src 'sha256-@CSSHASH@'; script-src 'sha256-@LIBHASH@' 'sha256-@SCRIPTHASH@'">
+<title>[[给机器人视频标上倍速和采集时间|Label speed and capture time in robot videos]] · Frame Clock</title>
+<meta name="description" content="@DESC@">
+<link rel="canonical" href="@URL@">
+<link rel="alternate" hreflang="en" href="@BASE@">
+<link rel="alternate" hreflang="zh-Hans" href="@BASE@zh/">
+<link rel="icon" href="@ICON@">
+<meta property="og:title" content="[[视频里的一分钟有多长？|How long is a minute on video?]] · Frame Clock">
+<meta property="og:description" content="@DESC@">
+<meta property="og:url" content="@URL@">
+<meta property="og:type" content="website">
+<meta property="og:image" content="@BASE@@COVER@">
+<meta name="twitter:card" content="summary_large_image">
+<style>@CSS@</style>
+</head>
+<body spellcheck="false">
+<a class="skip" href="#studio">[[跳到操作区|Skip to editor]]</a>
+<header><div class="wrap top">
+ <a class="word" href="@HOME@"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#152832"/><g stroke="#bbf36c" stroke-width="3" stroke-linecap="round" fill="none"><path d="M13 8H8v6m19-6h5v6M8 26v6h5m14 0h5v-6"/><circle cx="20" cy="20" r="8.8"/><path d="M20 15v5l4 2"/></g></svg>ShiftMix</a>
+ <span class="subbrand">Frame Clock</span>
+ <nav aria-label="[[导航|Navigation]]">
+  <a href="#study">[[真机数据|Field notes]]</a><a class="long" href="@CODE@" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="lang" id="lang" href="@OTHER@" lang="[[en|zh-Hans]]">[[EN|中文]]</a>
+ </nav>
+</div></header>
+<main class="wrap">
+<div class="headline">
+ <h1>[[把倍速标在视频里|Put the speed on screen]]<span>[[ |.]]</span></h1>
+ <p>[[给机器人演示加一条计时带。选本机 MP4，下载静音副本。原片留在设备上。|Add a timing strip below a robot demo. Export a silent MP4 in your browser. Your footage stays on your device.]]</p>
+</div>
+<noscript>[[请在浏览器中开启 JavaScript，或用仓库中的 Python 版本。|Enable JavaScript or use the Python version in the repository.]]</noscript>
+<section class="studio" id="studio" aria-label="[[给录像加计时条|Video timing editor]]">
+ <figure class="screen">
+  <div class="screenhead"><span class="eyebrow"><i></i><span id="screenName">[[仿真示例|Simulation]]</span></span><span id="clockTag">25 FPS</span></div>
+  <div class="player" id="player">
+   <video id="preview" playsinline muted preload="auto" aria-label="[[本机预览，无声|Silent local preview]]"></video>
+   <button class="play" id="play" type="button" aria-label="[[播放示例|Play sample]]"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 3L25 14 7 25Z"/></svg></button>
+   <div id="videoError" hidden>[[当前浏览器无法预览这段视频。|This browser cannot preview the clip.]]</div>
+  </div>
+  <div class="transport">
+   <button id="toggle" type="button" aria-label="[[播放|Play]]"><svg id="go" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 2l14 8-14 8z"/></svg><svg id="pause" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" hidden><path d="M3 2h5v16H3zm9 0h5v16h-5z"/></svg></button>
+   <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="[[预览进度|Seek through preview]]">
+   <span id="duration" class="digits"></span>
+  </div>
+  <figcaption>
+   <div class="switch" id="switch"><button type="button" id="before" aria-pressed="false">[[原片|Source]]</button><button id="after" type="button" aria-pressed="true">[[成片|Output]]</button></div>
+   <span id="clipInfo">[[自制 MuJoCo 仿真|Original MuJoCo simulation]]</span>
+  </figcaption>
+ </figure>
+ <div class="desk">
+  <div class="line"><span class="step">01</span><h2>[[选择一个片段|Choose a clip]]</h2><button id="clear" type="button" class="link" hidden>[[清空并恢复示例|Clear &amp; reset]]</button></div>
+  <div class="drop" id="drop">
+   <input id="clip" class="sr" type="file" accept=".mp4,video/mp4">
+   <label for="clip" class="upload">
+    <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>
+    <span><strong id="pick">[[拖入或选择 MP4|Drop or choose an MP4]]</strong><small>[[H.264 恒定帧率 · 最长 3 分钟 · 256 MiB 内|H.264 · Constant fps · Up to 3 min &amp; 256 MiB]]</small></span>
+   </label>
+  </div>
+  <div class="row"><span id="current">[[正在使用 2.60 秒仿真原片|Using the 2.60 s simulation]]</span><label class="check"><input type="checkbox" id="sim" checked disabled>[[仿真|Simulation]]</label></div>
+  <div class="line"><span class="step">02</span><h2>[[如何计时？|Choose the timing]]</h2></div>
+  <div class="modes" id="modes" role="group" aria-label="[[模式|Mode]]">
+   <button type="button" data-mode="speedup" aria-pressed="true">[[加速并标注|Speed up]]</button>
+   <button type="button" data-mode="label" aria-pressed="false">[[只加标签|Label only]]</button>
+   <button type="button" data-mode="times" aria-pressed="false">[[逐帧时间|Frame times]]</button>
+  </div>
+  <div id="fixed">
+   <label class="rate"><span id="factorLabel">[[原速片加快到|Speed up by]]</span><span class="field"><input id="factor" inputmode="decimal" type="text" value="2" maxlength="10" autocomplete="off"><b>×</b></span></label>
+   <p class="helper" id="hint"></p>
+  </div>
+  <div id="variable" hidden>
+   <p class="helper">[[一帧一条真实采样时间。显示相对首帧的秒数，以及下一次采样间隔与一帧播放时长之比。|One capture time per frame. See elapsed time from the first sample and the next sampling interval divided by one playback frame period.]]</p>
+   <div class="row csvline"><input id="table" type="file" class="sr" accept=".csv,.tsv,.txt,text/csv"><label class="mini" for="table">[[载入 CSV|Open CSV]]</label>
+    <label class="fps">[[播放帧率|Clip fps]] <input type="text" id="fps" maxlength="13" autocomplete="off" placeholder="25"></label></div>
+   <textarea aria-label="[[逐帧采集时间表|Frame timestamp CSV]]" id="raw" autocapitalize="off" autocomplete="off" rows="4" placeholder="frame_index,capture_s&#10;0,0&#10;1,0.042&#10;2,1.050"></textarea>
+   <p class="helper">[[只导字幕可不选视频。时间单位为秒，从第 0 帧开始。|For captions alone, skip video selection. Use seconds starting at frame 0.]] <a href="#format">[[格式示例|Format]] ↓</a></p>
+   <output id="reading" class="small"></output>
+   <div class="options"><button class="link" type="button" id="srt">[[下载 SRT|Save SRT]]</button><button class="link" type="button" id="vtt">[[下载 VTT|Save VTT]]</button><button class="link" type="button" id="saveTable">[[示例 CSV|Sample CSV]]</button></div>
+  </div>
+  <button id="make" type="button" class="cta">[[生成示例 MP4|Render sample MP4]] <span aria-hidden="true">↗</span></button>
+  <div class="row" id="busy" hidden><progress id="progress" max="1" value="0"></progress><button type="button" id="cancel" class="link">[[停止|Stop]]</button></div>
+  <a id="download" class="cta bright" href="#" download="frame-clock.mp4" hidden>[[下载静音 MP4|Download silent MP4]] ↓</a>
+  <p role="status" id="message" aria-live="polite"></p>
+  <p id="error" role="alert" hidden></p>
+ </div>
+</section>
+<details id="format">
+ <summary>[[视频规格、时间表和不支持的情况|Clip limits, timestamp format and alternatives]]</summary>
+ <div class="helpgrid">
+  <div><h3>[[适合哪些视频？|Which clips work?]]</h3>
+  <p>[[一个从零开始的恒定帧率 H.264 视频轨，1–60 fps，宽 320–1920、高 128–1920，宽高均为偶数，总像素不超过 1920 × 1080。方形像素、标准动态范围。先把旋转写入画面，裁成单一片段。|One constant-rate H.264 video track from time zero. 1–60 fps, even dimensions, 320–1920 wide by 128–1920 tall. Up to 1920 × 1080 pixels, square pixels and standard dynamic range. Bake in rotation and trim to a single segment first.]]</p>
+  <p>[[原画面保留在计时条上方。导出时会重新编码，去掉声音。长片和高分辨率需要更多内存，估算超过 132 MiB 的输出请分段。浏览器需支持 WebCodecs 和 H.264 编码。|The strip sits below the image. Export re-encodes the video and drops audio. Long, high-resolution clips use more memory. Split clips with estimated output above 132 MiB. Requires WebCodecs and a browser with H.264 encoding.]]</p>
+  <p><a href="@CODE@">[[用 Python 和 FFmpeg 在本机处理|Use Python and FFmpeg locally]] ↗</a></p></div>
+  <div><h3>[[时间表从哪里来？|Where do times come from?]]</h3>
+  <p>[[用设备的逐帧采集日志，按原序保留该片段的每一帧。帧号连续，从 0 开始。采集秒数严格递增。|Use device logs from the exact frames in the clip. Number frames consecutively from 0. Capture times in seconds must increase.]]</p>
+  <pre>frame_index,capture_s
+0,0.000
+1,0.040
+2,1.150</pre>
+  <p>[[可用 observation.capture_timestamp 代替 capture_s。可加 timestamp 列核验从 0 开始的播放时间。只读纯数字 CSV 或 TSV，最多 12 万帧、10 MiB。表中没有真实采样时间，就不能恢复它。|You can replace capture_s with observation.capture_timestamp. Add timestamp to check playback seconds from zero. Numeric CSV or TSV only, up to 120,000 frames and 10 MiB. Playback timing alone cannot recover acquisition times.]]</p>
+  <p>[[片长和帧数相同也可能是不同录像。请核对来源和起点。|Confirm the source and starting frame. Unrelated clips can have equal lengths.]]</p></div>
+ </div>
+</details>
+<section id="study" class="study">
+ <div class="kicker"><span>01 / [[真机数据|FIELD NOTES]]</span> RoboColosseum 25K</div>
+ <h2>[[视频不到一分钟，采集呢？|Under a minute on video. What about capture?]]</h2>
+ <p class="lead">[[从 7,669 条同时保留三种时间的记录中，取出 869 次标为成功的试验。拖动时限，看有多少条记录符合条件。|Of 7,669 trials with three clocks, 869 were marked successful. Move the cutoff to count the same successes on each clock.]]</p>
+ <div class="gridrow">
+ <div class="stats">
+  <div class="row stack">
+   <label class="sr" for="robot">[[选择机器人|Select robot]]</label>
+   <select id="robot"><option value="pooled">[[三种机器人合计|All three robots]]</option><option value="franka">Franka</option><option value="bimanual-yam">Bimanual YAM</option><option value="so101">SO-101</option></select>
+   <span id="cohort" class="small"></span>
+  </div>
+  <div class="limit"><label for="seconds">[[时长不超过|Duration up to]]</label><span><strong id="secondsOut">60</strong> [[秒|sec]]</span></div>
+  <input type="range" min="1" max="180" step="1" id="seconds" value="60" aria-label="[[时限，秒|Cutoff, seconds]]">
+  <div class="ticks" role="group" aria-label="[[常用时限|Common cutoffs]]"><button type="button" data-s="15">15s</button><button type="button" data-s="30">30s</button><button type="button" data-s="60">60s</button><button type="button" data-s="90">90s</button><button type="button" data-s="120">120s</button><button type="button" data-s="180">180s</button></div>
+  <div class="bars" aria-live="polite">
+   @BARS@
+  </div>
+  <div class="options result"><button id="picture" type="button" class="link">[[下载结果图|Save chart]] ↓</button><a href="#study" id="share">[[当前条件的链接|Link to this view]] ↗</a></div>
+  <p id="savedPic" role="status" class="small"></p>
+ </div>
+ <aside>
+  <h3>[[三种时间分别怎么算？|What does each clock measure?]]</h3>
+  <p>[[播放时长等于总帧数除以标称帧率。试验最多 800 帧，15 或 30 fps，最长也只有 53.34 秒。|Playback divides frames by 15 or 30 fps. At 800 frames at most, even the longest clip fits into 53.34 seconds.]]</p>
+  <p id="gapText"></p>
+  <p>[[记录时长用结束时间减开始时间。三者都没有告诉我们任务实际完成的时刻。|The logged interval subtracts start from end. None of these clocks identifies the instant the task was completed.]]</p>
+  <details><summary>[[这批记录怎么选？|Why these records?]]</summary>
+   <p id="subset"></p>
+   <p>[[来源说明从 11 月 3 日起才提供起止字段。共同样本偏晚。每边单独检查字段，不要求同一对两边都有起止时间。|The release documents start and end fields from Nov 3 onward. This favors later records. Each side is checked separately, even if the other side lacks endpoints.]]</p>
+   <p>[[逐帧复核覆盖 18,643,262 帧。一条失败记录因小数取整改变了 60 秒判断。成功计数不变。滑块按发布表中的采集跨度计算。|A check of 18,643,262 frames found one failed record across the 60 s boundary after rounding. No success count changed at 60 s. The slider uses published capture spans.]]</p>
+  </details>
+ </aside>
+ </div>
+</section>
+<section class="duels">
+ <div class="kicker"><span>02 / [[胜出和完成|WINS AND FINISHES]]</span> [[全体有效配对|ALL VALID PAIRS]]</div>
+ <h2>[[赢的那一方，做完了吗？|Did the winner finish?]]</h2>
+ <p class="lead">[[回到全部 11,378 组真机对照。这里比较人更喜欢哪边和哪边标为完成，不设时限。两种判断由同一位评审给出。|Back to all 11,378 real-robot comparisons. The evaluator judged both preference and full success. No time limit here.]]</p>
+ <div class="duo">
+  <article><span class="num">7,580<small> / 9,078</small></span><h3>[[分出胜负，两边都没做完|A winner, yet neither side finished]]</h3><p>[[即使都没做完，评审仍能比较哪边推进得更多。|Two incomplete attempts can still differ in how far they got.]]</p></article>
+  <article><span class="num">1,469<small> / 1,470</small></span><h3>[[仅一边做完时，评审选了它|When just one finished, it usually won]]</h3><p>[[这里只看有胜者、且仅一边标为完成的对照。|Count only decisive pairs with exactly one full success.]]</p></article>
+ </div>
+ <p class="small">[[另有 28 组分出胜负且双方都完成。2,300 组平局中，双方都完成 63 组，仅一方完成 5 组，双方都没完成 2,232 组。|In 28 other decisive pairs, both sides finished. Of 2,300 ties, both finished in 63, one in 5 and neither in 2,232.]]</p>
+ <details id="next"><summary>[[用早期结果选模型，下一批会更好吗？|Would a different selection rule help on the next batch?]]</summary>
+  <p>[[按机器人和记录创建时间切分，前三分之二用于选择。20 组模型对决各有至少 40 组早期和 20 组后期记录，后期共 1,966 对。分别按早期偏好票和早期合格数选模型。合格要求标为成功且采集跨度不超过时限。|Within each robot, use roughly the first two thirds in creation order to choose. Twenty policy matchups had at least 40 early and 20 later pairs, with 1,966 later pairs in total. Pick by earlier preferences or by earlier full successes meeting the capture cutoff.]]</p>
+  <table><caption>[[后期预期合格数，选模型时打平各算一半|Expected qualifying records later. Split tied choices equally.]]</caption>
+   <thead><tr><th>[[时限|Cutoff]]</th><th>[[按偏好|By votes]]</th><th>[[按合格数|By count]]</th><th>[[每百对差|Δ per 100]]</th></tr></thead>
+   <tbody>@FUTURE@</tbody></table>
+  <p>[[主检验为 60 秒。6 组改选对手，9 组变成平手，其中 7 组双方早期合格数都为零。另 5 组选择相同。按评审、地点和机器人组成的 23 个组重采样，固定早期选择，每百对差值的 95% 区间约 −0.61 到 +0.44。最大一组占 978 对，去掉一组就可能变号。|At the primary 60 s cutoff, 6 matchups switched sides, 9 became ties (7 had no early qualifiers), and 5 stayed the same. Holding early choices fixed, a bootstrap over 23 evaluator/site/robot groups gives a 95% interval of −0.61 to +0.44 per 100. One group holds 978 pairs. Dropping a group can flip the sign.]]</p>
+  <p>[[没有达到事先设定的每百对多 2 次且区间为正等条件。后期没有符合筛选条件的 SO-101 对决。当前证据不足以推荐换规则。|The gain missed the planned minimum of 2 per 100 with a positive interval. No SO-101 matchup met the temporal coverage requirements. These data do not support changing the selection rule.]]</p>
+ </details>
+</section>
+<footer>
+ <div><b>Frame Clock / ShiftMix</b> · <a href="@CODE@">[[源代码|Code]]</a> · <a href="@CODE@/study">[[复算全部数字|Reproduce the counts]]</a> · <a href="@OTHER@">[[English|中文]]</a></div>
+ <p>[[由 tryu-ai 独立复算|Independent analysis by tryu-ai]] · <a href="@DATA@">RoboColosseum 25K</a> @ 92ce78c · <a href="@PAPER@">Nguyen et al.</a> · <a href="@CODE@/NOTICE">[[数据来源和许可|Attribution and licenses]]</a></p>
+ <p><a id="offline" href="@URL@index.html" download="frame-clock.html">[[下载离线版 HTML|Download offline HTML]] ↓</a>　[[视频、时间表和导出文件只在浏览器内处理。离线版只含公开示例。|Clips, timing tables and exports stay in the browser. The offline copy includes only public examples.]] <a href="@MB@">Mediabunny 1.66.7 [[源代码|source]]</a> · <a href="@LICENSE@">MPL-2.0</a></p>
+ <details><summary>[[离线许可文本|Offline notices]]</summary><pre>@NOTICES@</pre></details>
+</footer>
+</main>
+<script>@LIB@</script>
+<script>@SCRIPT@</script>
+</body>
+</html>

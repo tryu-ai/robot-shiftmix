@@ -51,7 +51,9 @@ function makeViewer({ $, l, node, button, show, resolveClip, onRead, onTime }) {
     const main = working().sort((a, b) => b.el.duration - a.el.duration)[0];
     if (!main) return stop();
     t = Math.min(span, main.el.currentTime);
-    if (main.el.ended || t >= span - 0.001) {
+    // Let the longest stream emit its native end. Pausing within the
+    // last millisecond can prevent the browser from reporting completion.
+    if (main.el.ended) {
       t = span;
       stop();
       return;

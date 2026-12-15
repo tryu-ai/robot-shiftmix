@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; media-src blob:; script-src 'sha256-sxu0lztN4xRzxfEXI80lDT1VCsmpfvDqX6n/AxDpEgQ='; style-src 'sha256-70fS4a2rp2/HKOssvUND/yrVf3VcF3LPXZZo/HJvYbY='; base-uri 'none'; connect-src 'none'; object-src 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; media-src blob:; script-src 'sha256-OTZPrNWX/7GmbKG2KdYRbSpG+Dfjv1YEjdCqqKufMK0='; style-src 'sha256-70fS4a2rp2/HKOssvUND/yrVf3VcF3LPXZZo/HJvYbY='; base-uri 'none'; connect-src 'none'; object-src 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Open LeRobot eval folders. Replay failures, compare matched trials and save time-coded reviews in your browser, offline.">
 <title>Both passed half. Which win disappeared? Replay LeRobot evaluations locally · Trial Pairs</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23142832'/%3E%3Cpath fill='%23bbf36c' d='M7 8l10 8L7 24zM18 8l10 8-10 8z'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/">
 <link rel="alternate" hreflang="en" href="https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/">
 <link rel="alternate" hreflang="zh-CN" href="https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/zh/">
@@ -1357,7 +1358,7 @@ python3 collect.py replay-lost.tsv --a run-A --b run-B --write review.zip</pre>
  </details>
 </section>
 </main>
-<footer><div class="wrap split"><a href="https://tryu-ai.github.io/robot-shiftmix/starts/pairs/">← Trial Pairs</a><span>ShiftMix　/　Apache 2.0</span><a href="https://github.com/tryu-ai/robot-shiftmix/tree/main/starts/pairs/replay/">Code and limits ↗</a></div></footer>
+<footer><div class="wrap split"><a href="https://tryu-ai.github.io/robot-shiftmix/starts/pairs/">← Trial Pairs</a><a href="https://tryu-ai.github.io/robot-shiftmix/minute/" target="_blank" rel="noopener noreferrer">Label video speed ↗</a><a href="https://github.com/tryu-ai/robot-shiftmix/tree/main/starts/pairs/replay/">Code and limits ↗</a></div></footer>
 <!-- Trial Pairs / Replay
 Copyright 2026 tryu-ai. Distributed under the Apache License 2.0.
 Original application, simulator scene, rendered clips, example reports,
@@ -2349,7 +2350,9 @@ function makeViewer({ $, l, node, button, show, resolveClip, onRead, onTime }) {
     const main = working().sort((a, b) => b.el.duration - a.el.duration)[0];
     if (!main) return stop();
     t = Math.min(span, main.el.currentTime);
-    if (main.el.ended || t >= span - 0.001) {
+    // Let the longest stream emit its native end. Pausing within the
+    // last millisecond can prevent the browser from reporting completion.
+    if (main.el.ended) {
       t = span;
       stop();
       return;

@@ -2,7 +2,7 @@
 
 打开 LeRobot 评测目录，比较两轮动作，找出之前成功、这次失败的录像。做真机选型时，换一批任务、改变重试规则或加上时限，看看结论会不会变。所有计算在本机完成。
 
-**[播放 2.6 秒示例](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/zh/)** · [打开我的评测](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/zh/#mine) · [试算任务组合](https://tryu-ai.github.io/robot-shiftmix/#zh) · [English](README.md)
+**[播放 2.6 秒示例](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/zh/)** · [**给录像标倍速和采集时间**](https://tryu-ai.github.io/robot-shiftmix/minute/zh/) · [打开我的评测](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/zh/#mine) · [试算任务组合](https://tryu-ai.github.io/robot-shiftmix/#zh) · [English](README.md)
 
 [![两轮各过两关。相同起点，一轮进圈，另一轮错过。](starts/pairs/replay/cover-zh.png)](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/zh/)
 
@@ -10,6 +10,7 @@
 
 | 想查什么 | 打开 | 复验结果 |
 |---|---|---|
+| 一分钟里能放下多少？ | [给 MP4 加计时条](https://tryu-ai.github.io/robot-shiftmix/minute/zh/) · [换个时限](https://tryu-ai.github.io/robot-shiftmix/minute/zh/#study) | 同样 869 次成功，按播放时长有 869 次在一分钟内，按采集跨度有 207 次，按记录起止有 89 次。[复算](minute/study/README.md) · [本机脚本](minute/README.zh.md) |
 | 该看哪段录像？ | [并排回看](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/zh/) · [按清单取片](starts/pairs/replay/README.zh.md) | 同一份报告里有 10 条 `eval_episode_1.mp4`，按任务目录区分后，4 次成功、6 次失败。[原始出处与播放验证](starts/pairs/replay/study/README.md) |
 | 净增 9 次成功，中间换了哪些？ | [比较两份报告](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/zh/#mine) · [命令行](starts/pairs/README.zh.md) | 从 73/100 到 82/100。按任务、种子和试次编号对齐，22 次转好，13 次变差。[复算和 400 次启动](starts/pairs/study/README.md) |
 | 两次开局一样吗？ | [对比两张图](https://tryu-ai.github.io/robot-shiftmix/starts/zh/#png) · [Python 工具](starts/README.zh.md) | 80 对 LIBERO-PRO 开局中，37 对的稳定状态向量字节相同，其中 33 对主相机画面变化。[方法](starts/study/README.md) |

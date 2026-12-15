@@ -1,0 +1,5319 @@
+{
+  "advance": false,
+  "coverage": {
+    "bimanual-yam": {
+      "clocks": [
+        {
+          "both_sides": 5163,
+          "capture_qualifies": 192,
+          "clock": "frame_seconds",
+          "flips": 579,
+          "median_abs_difference": 36.243333,
+          "median_difference": 36.243333,
+          "other_qualifies": 771,
+          "pairs_changed": 544,
+          "rows": 10326
+        },
+        {
+          "both_sides": 2262,
+          "capture_qualifies": 175,
+          "clock": "start_to_end",
+          "flips": 106,
+          "median_abs_difference": 16.6004,
+          "median_difference": -16.6004,
+          "other_qualifies": 69,
+          "pairs_changed": 105,
+          "rows": 4525
+        }
+      ],
+      "counts": {
+        "all_full": 776,
+        "comparisons": 5372,
+        "complete": 5163,
+        "excluded": {
+          "only_one_side_in_snapshot": 209
+        },
+        "losses": 4289,
+        "missing_created_at": 0,
+        "rows": 10535,
+        "ties": 1997,
+        "wins": 4249
+      },
+      "coverage": {
+        "all_matchups": 74,
+        "early": {
+          "clusters": 6,
+          "matchups": 28,
+          "pairs": 3442,
+          "policies": 8,
+          "prompts": 2650,
+          "scenes": 51,
+          "sites": 2
+        },
+        "eligible_matchups": 10,
+        "eligible_n_early": 2711,
+        "eligible_n_later": 477,
+        "later": {
+          "clusters": 30,
+          "matchups": 74,
+          "pairs": 1721,
+          "policies": 13,
+          "prompts": 1427,
+          "scenes": 56,
+          "sites": 2
+        },
+        "shift": {
+          "matchup": {
+            "early_only_groups": 0,
+            "later_new_groups": 46,
+            "later_pairs_in_new_groups": 1140
+          },
+          "prompts": {
+            "early_only_groups": 2559,
+            "later_new_groups": 1336,
+            "later_pairs_in_new_groups": 1491
+          },
+          "scene": {
+            "early_only_groups": 47,
+            "later_new_groups": 52,
+            "later_pairs_in_new_groups": 1526
+          },
+          "site": {
+            "early_only_groups": 0,
+            "later_new_groups": 0,
+            "later_pairs_in_new_groups": 0
+          }
+        },
+        "split_utc_day": "2026-11-14"
+      }
+    },
+    "franka": {
+      "clocks": [
+        {
+          "both_sides": 4991,
+          "capture_qualifies": 38,
+          "clock": "frame_seconds",
+          "flips": 706,
+          "median_abs_difference": 24.736667,
+          "median_difference": 24.736667,
+          "other_qualifies": 744,
+          "pairs_changed": 690,
+          "rows": 9982
+        },
+        {
+          "both_sides": 929,
+          "capture_qualifies": 13,
+          "clock": "start_to_end",
+          "flips": 7,
+          "median_abs_difference": 12.244206,
+          "median_difference": -12.244206,
+          "other_qualifies": 6,
+          "pairs_changed": 7,
+          "rows": 1858
+        }
+      ],
+      "counts": {
+        "all_full": 860,
+        "comparisons": 5916,
+        "complete": 4991,
+        "excluded": {
+          "only_one_side_in_snapshot": 925
+        },
+        "losses": 4430,
+        "missing_created_at": 0,
+        "rows": 10907,
+        "ties": 1960,
+        "wins": 4517
+      },
+      "coverage": {
+        "all_matchups": 39,
+        "early": {
+          "clusters": 6,
+          "matchups": 28,
+          "pairs": 3327,
+          "policies": 8,
+          "prompts": 2519,
+          "scenes": 22,
+          "sites": 1
+        },
+        "eligible_matchups": 10,
+        "eligible_n_early": 2815,
+        "eligible_n_later": 1489,
+        "later": {
+          "clusters": 5,
+          "matchups": 21,
+          "pairs": 1664,
+          "policies": 7,
+          "prompts": 1216,
+          "scenes": 31,
+          "sites": 1
+        },
+        "shift": {
+          "matchup": {
+            "early_only_groups": 18,
+            "later_new_groups": 11,
+            "later_pairs_in_new_groups": 175
+          },
+          "prompts": {
+            "early_only_groups": 2403,
+            "later_new_groups": 1100,
+            "later_pairs_in_new_groups": 1423
+          },
+          "scene": {
+            "early_only_groups": 20,
+            "later_new_groups": 29,
+            "later_pairs_in_new_groups": 1652
+          },
+          "site": {
+            "early_only_groups": 0,
+            "later_new_groups": 0,
+            "later_pairs_in_new_groups": 0
+          }
+        },
+        "split_utc_day": "2026-10-31"
+      }
+    },
+    "so101": {
+      "clocks": [
+        {
+          "both_sides": 1224,
+          "capture_qualifies": 37,
+          "clock": "frame_seconds",
+          "flips": 105,
+          "median_abs_difference": 91.963333,
+          "median_difference": 91.963333,
+          "other_qualifies": 142,
+          "pairs_changed": 92,
+          "rows": 2448
+        },
+        {
+          "both_sides": 643,
+          "capture_qualifies": 19,
+          "clock": "start_to_end",
+          "flips": 5,
+          "median_abs_difference": 4.632439,
+          "median_difference": -4.632439,
+          "other_qualifies": 14,
+          "pairs_changed": 5,
+          "rows": 1286
+        }
+      ],
+      "counts": {
+        "all_full": 144,
+        "comparisons": 1330,
+        "complete": 1224,
+        "excluded": {
+          "only_one_side_in_snapshot": 106
+        },
+        "losses": 840,
+        "missing_created_at": 0,
+        "rows": 2554,
+        "ties": 927,
+        "wins": 787
+      },
+      "coverage": {
+        "all_matchups": 62,
+        "early": {
+          "clusters": 18,
+          "matchups": 45,
+          "pairs": 816,
+          "policies": 10,
+          "prompts": 798,
+          "scenes": 53,
+          "sites": 1
+        },
+        "eligible_matchups": 0,
+        "eligible_n_early": 0,
+        "eligible_n_later": 0,
+        "later": {
+          "clusters": 12,
+          "matchups": 59,
+          "pairs": 408,
+          "policies": 12,
+          "prompts": 380,
+          "scenes": 23,
+          "sites": 1
+        },
+        "shift": {
+          "matchup": {
+            "early_only_groups": 3,
+            "later_new_groups": 17,
+            "later_pairs_in_new_groups": 178
+          },
+          "prompts": {
+            "early_only_groups": 790,
+            "later_new_groups": 372,
+            "later_pairs_in_new_groups": 397
+          },
+          "scene": {
+            "early_only_groups": 49,
+            "later_new_groups": 19,
+            "later_pairs_in_new_groups": 364
+          },
+          "site": {
+            "early_only_groups": 0,
+            "later_new_groups": 0,
+            "later_pairs_in_new_groups": 0
+          }
+        },
+        "split_utc_day": "2026-11-20"
+      }
+    }
+  },
+  "matrices": {
+    "bimanual-yam": {
+      "full": {
+        "decisive": {
+          "both": 16,
+          "neither": 3512,
+          "other_only": 0,
+          "winner_only": 665
+        },
+        "tie": {
+          "both": 36,
+          "neither": 932,
+          "one": 2
+        }
+      },
+      "minute": {
+        "decisive": {
+          "both": 1,
+          "neither": 4023,
+          "other_only": 0,
+          "winner_only": 169
+        },
+        "tie": {
+          "both": 6,
+          "neither": 955,
+          "one": 9
+        }
+      }
+    },
+    "franka": {
+      "full": {
+        "decisive": {
+          "both": 6,
+          "neither": 3394,
+          "other_only": 1,
+          "winner_only": 708
+        },
+        "tie": {
+          "both": 11,
+          "neither": 870,
+          "one": 1
+        }
+      },
+      "minute": {
+        "decisive": {
+          "both": 0,
+          "neither": 4071,
+          "other_only": 1,
+          "winner_only": 37
+        },
+        "tie": {
+          "both": 0,
+          "neither": 882,
+          "one": 0
+        }
+      }
+    },
+    "pooled": {
+      "full": {
+        "decisive": {
+          "both": 28,
+          "neither": 7580,
+          "other_only": 1,
+          "winner_only": 1469
+        },
+        "tie": {
+          "both": 63,
+          "neither": 2232,
+          "one": 5
+        }
+      },
+      "minute": {
+        "decisive": {
+          "both": 1,
+          "neither": 8846,
+          "other_only": 2,
+          "winner_only": 229
+        },
+        "tie": {
+          "both": 10,
+          "neither": 2276,
+          "one": 14
+        }
+      }
+    },
+    "so101": {
+      "full": {
+        "decisive": {
+          "both": 6,
+          "neither": 674,
+          "other_only": 0,
+          "winner_only": 96
+        },
+        "tie": {
+          "both": 16,
+          "neither": 430,
+          "one": 2
+        }
+      },
+      "minute": {
+        "decisive": {
+          "both": 0,
+          "neither": 752,
+          "other_only": 1,
+          "winner_only": 23
+        },
+        "tie": {
+          "both": 4,
+          "neither": 439,
+          "one": 5
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "all": {
+        "F": 13.0,
+        "F_per100": 0.661241,
+        "H": 13.0,
+        "H_per100": 0.661241,
+        "Q": 14.0,
+        "Q_per100": 0.712106,
+        "R": 10.5,
+        "R_per100": 0.534079,
+        "benefit": 4.5,
+        "delta": 1.0,
+        "harm": 3.5,
+        "n": 1966,
+        "points": 0.050865
+      },
+      "cap": 60,
+      "different_choices": 15,
+      "exhibit": [
+        "franka",
+        "lingbot-vla-v2-6b-droid",
+        "pi05-droid"
+      ],
+      "matchups": [
+        {
+          "early": {
+            "full_x": 10,
+            "full_y": 0,
+            "pairs": 283,
+            "prefer_x": 103,
+            "prefer_y": 123,
+            "qual_x": 1,
+            "qual_y": 0,
+            "ties": 57
+          },
+          "f": 1,
+          "h": -1,
+          "later": {
+            "full_x": 1,
+            "full_y": 0,
+            "pairs": 48,
+            "prefer_x": 19,
+            "prefer_y": 14,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 15
+          },
+          "q": 1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 48,
+            "points": 0.0
+          },
+          "x": "g05-yam",
+          "y": "groot-n17-yam"
+        },
+        {
+          "early": {
+            "full_x": 16,
+            "full_y": 3,
+            "pairs": 266,
+            "prefer_x": 82,
+            "prefer_y": 158,
+            "qual_x": 4,
+            "qual_y": 0,
+            "ties": 26
+          },
+          "f": 1,
+          "h": -1,
+          "later": {
+            "full_x": 2,
+            "full_y": 0,
+            "pairs": 47,
+            "prefer_x": 12,
+            "prefer_y": 26,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 9
+          },
+          "q": 1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 47,
+            "points": 0.0
+          },
+          "x": "g05-yam",
+          "y": "lingbot-vla-v2-6b-yam"
+        },
+        {
+          "early": {
+            "full_x": 19,
+            "full_y": 8,
+            "pairs": 283,
+            "prefer_x": 97,
+            "prefer_y": 110,
+            "qual_x": 1,
+            "qual_y": 1,
+            "ties": 76
+          },
+          "f": 1,
+          "h": -1,
+          "later": {
+            "full_x": 3,
+            "full_y": 0,
+            "pairs": 54,
+            "prefer_x": 16,
+            "prefer_y": 16,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 22
+          },
+          "q": 0,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 54,
+            "points": 0.0
+          },
+          "x": "g05-yam",
+          "y": "molmoact2-yam"
+        },
+        {
+          "early": {
+            "full_x": 13,
+            "full_y": 4,
+            "pairs": 272,
+            "prefer_x": 110,
+            "prefer_y": 115,
+            "qual_x": 1,
+            "qual_y": 2,
+            "ties": 47
+          },
+          "f": 1,
+          "h": -1,
+          "later": {
+            "full_x": 2,
+            "full_y": 0,
+            "pairs": 42,
+            "prefer_x": 17,
+            "prefer_y": 18,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 7
+          },
+          "q": -1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 42,
+            "points": 0.0
+          },
+          "x": "g05-yam",
+          "y": "pi05-yam"
+        },
+        {
+          "early": {
+            "full_x": 0,
+            "full_y": 4,
+            "pairs": 254,
+            "prefer_x": 43,
+            "prefer_y": 162,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 49
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 1,
+            "pairs": 46,
+            "prefer_x": 3,
+            "prefer_y": 33,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 10
+          },
+          "q": 0,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 46,
+            "points": 0.0
+          },
+          "x": "groot-n17-yam",
+          "y": "lingbot-vla-v2-6b-yam"
+        },
+        {
+          "early": {
+            "full_x": 0,
+            "full_y": 11,
+            "pairs": 273,
+            "prefer_x": 98,
+            "prefer_y": 130,
+            "qual_x": 0,
+            "qual_y": 1,
+            "ties": 45
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 0,
+            "pairs": 54,
+            "prefer_x": 14,
+            "prefer_y": 26,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 14
+          },
+          "q": -1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 54,
+            "points": 0.0
+          },
+          "x": "groot-n17-yam",
+          "y": "molmoact2-yam"
+        },
+        {
+          "early": {
+            "full_x": 0,
+            "full_y": 5,
+            "pairs": 269,
+            "prefer_x": 94,
+            "prefer_y": 106,
+            "qual_x": 0,
+            "qual_y": 2,
+            "ties": 69
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 4,
+            "pairs": 46,
+            "prefer_x": 5,
+            "prefer_y": 28,
+            "qual_x": 0,
+            "qual_y": 4,
+            "ties": 13
+          },
+          "q": -1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 4.0,
+            "F_per100": 8.695652,
+            "H": 4.0,
+            "H_per100": 8.695652,
+            "Q": 4.0,
+            "Q_per100": 8.695652,
+            "R": 2.0,
+            "R_per100": 4.347826,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 46,
+            "points": 0.0
+          },
+          "x": "groot-n17-yam",
+          "y": "pi05-yam"
+        },
+        {
+          "early": {
+            "full_x": 6,
+            "full_y": 8,
+            "pairs": 272,
+            "prefer_x": 171,
+            "prefer_y": 72,
+            "qual_x": 0,
+            "qual_y": 3,
+            "ties": 29
+          },
+          "f": -1,
+          "h": 1,
+          "later": {
+            "full_x": 5,
+            "full_y": 0,
+            "pairs": 49,
+            "prefer_x": 37,
+            "prefer_y": 7,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 5
+          },
+          "q": -1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 49,
+            "points": 0.0
+          },
+          "x": "lingbot-vla-v2-6b-yam",
+          "y": "molmoact2-yam"
+        },
+        {
+          "early": {
+            "full_x": 10,
+            "full_y": 6,
+            "pairs": 262,
+            "prefer_x": 163,
+            "prefer_y": 58,
+            "qual_x": 0,
+            "qual_y": 5,
+            "ties": 41
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 0,
+            "full_y": 0,
+            "pairs": 42,
+            "prefer_x": 18,
+            "prefer_y": 13,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 11
+          },
+          "q": -1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 42,
+            "points": 0.0
+          },
+          "x": "lingbot-vla-v2-6b-yam",
+          "y": "pi05-yam"
+        },
+        {
+          "early": {
+            "full_x": 8,
+            "full_y": 5,
+            "pairs": 277,
+            "prefer_x": 115,
+            "prefer_y": 108,
+            "qual_x": 2,
+            "qual_y": 3,
+            "ties": 54
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 0,
+            "full_y": 1,
+            "pairs": 49,
+            "prefer_x": 13,
+            "prefer_y": 25,
+            "qual_x": 0,
+            "qual_y": 1,
+            "ties": 11
+          },
+          "q": -1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 1.0,
+            "Q_per100": 2.040816,
+            "R": 0.5,
+            "R_per100": 1.020408,
+            "benefit": 1.0,
+            "delta": 1.0,
+            "harm": 0.0,
+            "n": 49,
+            "points": 2.040816
+          },
+          "x": "molmoact2-yam",
+          "y": "pi05-yam"
+        },
+        {
+          "early": {
+            "full_x": 25,
+            "full_y": 7,
+            "pairs": 342,
+            "prefer_x": 192,
+            "prefer_y": 83,
+            "qual_x": 1,
+            "qual_y": 1,
+            "ties": 67
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 7,
+            "full_y": 5,
+            "pairs": 83,
+            "prefer_x": 46,
+            "prefer_y": 25,
+            "qual_x": 0,
+            "qual_y": 5,
+            "ties": 12
+          },
+          "q": 0,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 2.5,
+            "Q_per100": 3.012048,
+            "R": 2.5,
+            "R_per100": 3.012048,
+            "benefit": 2.5,
+            "delta": 2.5,
+            "harm": 0.0,
+            "n": 83,
+            "points": 3.012048
+          },
+          "x": "g05-droid",
+          "y": "gr00t-n17-droid"
+        },
+        {
+          "early": {
+            "full_x": 35,
+            "full_y": 3,
+            "pairs": 342,
+            "prefer_x": 215,
+            "prefer_y": 71,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 56
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 6,
+            "full_y": 3,
+            "pairs": 86,
+            "prefer_x": 50,
+            "prefer_y": 27,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 9
+          },
+          "q": 0,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 86,
+            "points": 0.0
+          },
+          "x": "g05-droid",
+          "y": "lingbot-vla-v2-6b-droid"
+        },
+        {
+          "early": {
+            "full_x": 46,
+            "full_y": 45,
+            "pairs": 359,
+            "prefer_x": 158,
+            "prefer_y": 153,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 48
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 4,
+            "full_y": 15,
+            "pairs": 86,
+            "prefer_x": 28,
+            "prefer_y": 53,
+            "qual_x": 0,
+            "qual_y": 1,
+            "ties": 5
+          },
+          "q": 0,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.5,
+            "Q_per100": 0.581395,
+            "R": 0.5,
+            "R_per100": 0.581395,
+            "benefit": 0.5,
+            "delta": 0.5,
+            "harm": 0.0,
+            "n": 86,
+            "points": 0.581395
+          },
+          "x": "g05-droid",
+          "y": "molmoact2-droid"
+        },
+        {
+          "early": {
+            "full_x": 7,
+            "full_y": 1,
+            "pairs": 153,
+            "prefer_x": 60,
+            "prefer_y": 47,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 46
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 31,
+            "full_y": 2,
+            "pairs": 285,
+            "prefer_x": 199,
+            "prefer_y": 46,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 40
+          },
+          "q": 0,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 285,
+            "points": 0.0
+          },
+          "x": "g05-droid",
+          "y": "pi05-droid"
+        },
+        {
+          "early": {
+            "full_x": 1,
+            "full_y": 2,
+            "pairs": 339,
+            "prefer_x": 91,
+            "prefer_y": 121,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 127
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 1,
+            "full_y": 1,
+            "pairs": 78,
+            "prefer_x": 23,
+            "prefer_y": 38,
+            "qual_x": 1,
+            "qual_y": 0,
+            "ties": 17
+          },
+          "q": 0,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.5,
+            "Q_per100": 0.641026,
+            "R": 0.5,
+            "R_per100": 0.641026,
+            "benefit": 0.5,
+            "delta": 0.5,
+            "harm": 0.0,
+            "n": 78,
+            "points": 0.641026
+          },
+          "x": "gr00t-n17-droid",
+          "y": "lingbot-vla-v2-6b-droid"
+        },
+        {
+          "early": {
+            "full_x": 4,
+            "full_y": 63,
+            "pairs": 315,
+            "prefer_x": 41,
+            "prefer_y": 239,
+            "qual_x": 1,
+            "qual_y": 0,
+            "ties": 35
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 28,
+            "pairs": 104,
+            "prefer_x": 9,
+            "prefer_y": 91,
+            "qual_x": 0,
+            "qual_y": 2,
+            "ties": 4
+          },
+          "q": 1,
+          "robot": "franka",
+          "score": {
+            "F": 2.0,
+            "F_per100": 1.923077,
+            "H": 2.0,
+            "H_per100": 1.923077,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 1.0,
+            "R_per100": 0.961538,
+            "benefit": 0.0,
+            "delta": -2.0,
+            "harm": 2.0,
+            "n": 104,
+            "points": -1.923077
+          },
+          "x": "gr00t-n17-droid",
+          "y": "molmoact2-droid"
+        },
+        {
+          "early": {
+            "full_x": 17,
+            "full_y": 9,
+            "pairs": 258,
+            "prefer_x": 174,
+            "prefer_y": 48,
+            "qual_x": 16,
+            "qual_y": 0,
+            "ties": 36
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 2,
+            "full_y": 0,
+            "pairs": 171,
+            "prefer_x": 94,
+            "prefer_y": 54,
+            "qual_x": 2,
+            "qual_y": 0,
+            "ties": 23
+          },
+          "q": 1,
+          "robot": "franka",
+          "score": {
+            "F": 2.0,
+            "F_per100": 1.169591,
+            "H": 2.0,
+            "H_per100": 1.169591,
+            "Q": 2.0,
+            "Q_per100": 1.169591,
+            "R": 1.0,
+            "R_per100": 0.584795,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 171,
+            "points": 0.0
+          },
+          "x": "gr00t-n17-droid",
+          "y": "pi05-droid"
+        },
+        {
+          "early": {
+            "full_x": 1,
+            "full_y": 43,
+            "pairs": 340,
+            "prefer_x": 44,
+            "prefer_y": 242,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 54
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 23,
+            "pairs": 86,
+            "prefer_x": 6,
+            "prefer_y": 71,
+            "qual_x": 0,
+            "qual_y": 3,
+            "ties": 9
+          },
+          "q": 0,
+          "robot": "franka",
+          "score": {
+            "F": 3.0,
+            "F_per100": 3.488372,
+            "H": 3.0,
+            "H_per100": 3.488372,
+            "Q": 1.5,
+            "Q_per100": 1.744186,
+            "R": 1.5,
+            "R_per100": 1.744186,
+            "benefit": 0.0,
+            "delta": -1.5,
+            "harm": 1.5,
+            "n": 86,
+            "points": -1.744186
+          },
+          "x": "lingbot-vla-v2-6b-droid",
+          "y": "molmoact2-droid"
+        },
+        {
+          "early": {
+            "full_x": 3,
+            "full_y": 2,
+            "pairs": 152,
+            "prefer_x": 73,
+            "prefer_y": 29,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 50
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 6,
+            "full_y": 4,
+            "pairs": 290,
+            "prefer_x": 142,
+            "prefer_y": 67,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 81
+          },
+          "q": 0,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 290,
+            "points": 0.0
+          },
+          "x": "lingbot-vla-v2-6b-droid",
+          "y": "pi05-droid"
+        },
+        {
+          "early": {
+            "full_x": 56,
+            "full_y": 2,
+            "pairs": 215,
+            "prefer_x": 167,
+            "prefer_y": 24,
+            "qual_x": 2,
+            "qual_y": 0,
+            "ties": 24
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 55,
+            "full_y": 4,
+            "pairs": 220,
+            "prefer_x": 185,
+            "prefer_y": 21,
+            "qual_x": 2,
+            "qual_y": 0,
+            "ties": 14
+          },
+          "q": 1,
+          "robot": "franka",
+          "score": {
+            "F": 2.0,
+            "F_per100": 0.909091,
+            "H": 2.0,
+            "H_per100": 0.909091,
+            "Q": 2.0,
+            "Q_per100": 0.909091,
+            "R": 1.0,
+            "R_per100": 0.454545,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 220,
+            "points": 0.0
+          },
+          "x": "molmoact2-droid",
+          "y": "pi05-droid"
+        }
+      ],
+      "robots": {
+        "bimanual-yam": {
+          "F": 4.0,
+          "F_per100": 0.838574,
+          "H": 4.0,
+          "H_per100": 0.838574,
+          "Q": 5.0,
+          "Q_per100": 1.048218,
+          "R": 2.5,
+          "R_per100": 0.524109,
+          "benefit": 1.0,
+          "delta": 1.0,
+          "harm": 0.0,
+          "n": 477,
+          "points": 0.209644
+        },
+        "franka": {
+          "F": 9.0,
+          "F_per100": 0.604433,
+          "H": 9.0,
+          "H_per100": 0.604433,
+          "Q": 9.0,
+          "Q_per100": 0.604433,
+          "R": 8.0,
+          "R_per100": 0.537273,
+          "benefit": 3.5,
+          "delta": 0.0,
+          "harm": 3.5,
+          "n": 1489,
+          "points": 0.0
+        },
+        "so101": {
+          "delta": null,
+          "n": 0,
+          "points": null
+        }
+      },
+      "sensitivity": {
+        "by_site": {
+          "FrodoBots": {
+            "F": 13.0,
+            "F_per100": 0.676731,
+            "H": 13.0,
+            "H_per100": 0.676731,
+            "Q": 14.0,
+            "Q_per100": 0.728787,
+            "R": 10.5,
+            "R_per100": 0.54659,
+            "benefit": 4.5,
+            "delta": 1.0,
+            "harm": 3.5,
+            "n": 1921,
+            "points": 0.052056
+          },
+          "NUS": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 45,
+            "points": 0.0
+          }
+        },
+        "cluster_band": [
+          -0.607287,
+          0.44016
+        ],
+        "clusters": 23,
+        "largest_cluster": 978,
+        "leave_cluster": [
+          -0.050607,
+          0.234604
+        ],
+        "leave_matchup": [
+          -0.07966,
+          0.161117
+        ],
+        "matchup_weighted": 0.130401,
+        "robot_weighted": 0.104822,
+        "unseen": {
+          "F": 11.0,
+          "F_per100": 0.677757,
+          "H": 11.0,
+          "H_per100": 0.677757,
+          "Q": 10.5,
+          "Q_per100": 0.64695,
+          "R": 8.5,
+          "R_per100": 0.523722,
+          "benefit": 3.0,
+          "delta": -0.5,
+          "harm": 3.5,
+          "n": 1623,
+          "points": -0.030807
+        }
+      }
+    },
+    {
+      "all": {
+        "F": 3.0,
+        "F_per100": 0.152594,
+        "H": 3.0,
+        "H_per100": 0.152594,
+        "Q": 2.0,
+        "Q_per100": 0.101729,
+        "R": 2.0,
+        "R_per100": 0.101729,
+        "benefit": 0.5,
+        "delta": -1.0,
+        "harm": 1.5,
+        "n": 1966,
+        "points": -0.050865
+      },
+      "cap": 30,
+      "different_choices": 18,
+      "exhibit": [
+        "franka",
+        "lingbot-vla-v2-6b-droid",
+        "pi05-droid"
+      ],
+      "matchups": [
+        {
+          "early": {
+            "full_x": 10,
+            "full_y": 0,
+            "pairs": 283,
+            "prefer_x": 103,
+            "prefer_y": 123,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 57
+          },
+          "f": 1,
+          "h": -1,
+          "later": {
+            "full_x": 1,
+            "full_y": 0,
+            "pairs": 48,
+            "prefer_x": 19,
+            "prefer_y": 14,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 15
+          },
+          "q": 0,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 48,
+            "points": 0.0
+          },
+          "x": "g05-yam",
+          "y": "groot-n17-yam"
+        },
+        {
+          "early": {
+            "full_x": 16,
+            "full_y": 3,
+            "pairs": 266,
+            "prefer_x": 82,
+            "prefer_y": 158,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 26
+          },
+          "f": 1,
+          "h": -1,
+          "later": {
+            "full_x": 2,
+            "full_y": 0,
+            "pairs": 47,
+            "prefer_x": 12,
+            "prefer_y": 26,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 9
+          },
+          "q": 0,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 47,
+            "points": 0.0
+          },
+          "x": "g05-yam",
+          "y": "lingbot-vla-v2-6b-yam"
+        },
+        {
+          "early": {
+            "full_x": 19,
+            "full_y": 8,
+            "pairs": 283,
+            "prefer_x": 97,
+            "prefer_y": 110,
+            "qual_x": 0,
+            "qual_y": 1,
+            "ties": 76
+          },
+          "f": 1,
+          "h": -1,
+          "later": {
+            "full_x": 3,
+            "full_y": 0,
+            "pairs": 54,
+            "prefer_x": 16,
+            "prefer_y": 16,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 22
+          },
+          "q": -1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 54,
+            "points": 0.0
+          },
+          "x": "g05-yam",
+          "y": "molmoact2-yam"
+        },
+        {
+          "early": {
+            "full_x": 13,
+            "full_y": 4,
+            "pairs": 272,
+            "prefer_x": 110,
+            "prefer_y": 115,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 47
+          },
+          "f": 1,
+          "h": -1,
+          "later": {
+            "full_x": 2,
+            "full_y": 0,
+            "pairs": 42,
+            "prefer_x": 17,
+            "prefer_y": 18,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 7
+          },
+          "q": 0,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 42,
+            "points": 0.0
+          },
+          "x": "g05-yam",
+          "y": "pi05-yam"
+        },
+        {
+          "early": {
+            "full_x": 0,
+            "full_y": 4,
+            "pairs": 254,
+            "prefer_x": 43,
+            "prefer_y": 162,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 49
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 1,
+            "pairs": 46,
+            "prefer_x": 3,
+            "prefer_y": 33,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 10
+          },
+          "q": 0,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 46,
+            "points": 0.0
+          },
+          "x": "groot-n17-yam",
+          "y": "lingbot-vla-v2-6b-yam"
+        },
+        {
+          "early": {
+            "full_x": 0,
+            "full_y": 11,
+            "pairs": 273,
+            "prefer_x": 98,
+            "prefer_y": 130,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 45
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 0,
+            "pairs": 54,
+            "prefer_x": 14,
+            "prefer_y": 26,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 14
+          },
+          "q": 0,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 54,
+            "points": 0.0
+          },
+          "x": "groot-n17-yam",
+          "y": "molmoact2-yam"
+        },
+        {
+          "early": {
+            "full_x": 0,
+            "full_y": 5,
+            "pairs": 269,
+            "prefer_x": 94,
+            "prefer_y": 106,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 69
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 4,
+            "pairs": 46,
+            "prefer_x": 5,
+            "prefer_y": 28,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 13
+          },
+          "q": 0,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 46,
+            "points": 0.0
+          },
+          "x": "groot-n17-yam",
+          "y": "pi05-yam"
+        },
+        {
+          "early": {
+            "full_x": 6,
+            "full_y": 8,
+            "pairs": 272,
+            "prefer_x": 171,
+            "prefer_y": 72,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 29
+          },
+          "f": -1,
+          "h": 1,
+          "later": {
+            "full_x": 5,
+            "full_y": 0,
+            "pairs": 49,
+            "prefer_x": 37,
+            "prefer_y": 7,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 5
+          },
+          "q": 0,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 49,
+            "points": 0.0
+          },
+          "x": "lingbot-vla-v2-6b-yam",
+          "y": "molmoact2-yam"
+        },
+        {
+          "early": {
+            "full_x": 10,
+            "full_y": 6,
+            "pairs": 262,
+            "prefer_x": 163,
+            "prefer_y": 58,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 41
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 0,
+            "full_y": 0,
+            "pairs": 42,
+            "prefer_x": 18,
+            "prefer_y": 13,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 11
+          },
+          "q": 0,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 42,
+            "points": 0.0
+          },
+          "x": "lingbot-vla-v2-6b-yam",
+          "y": "pi05-yam"
+        },
+        {
+          "early": {
+            "full_x": 8,
+            "full_y": 5,
+            "pairs": 277,
+            "prefer_x": 115,
+            "prefer_y": 108,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 54
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 0,
+            "full_y": 1,
+            "pairs": 49,
+            "prefer_x": 13,
+            "prefer_y": 25,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 11
+          },
+          "q": 0,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 49,
+            "points": 0.0
+          },
+          "x": "molmoact2-yam",
+          "y": "pi05-yam"
+        },
+        {
+          "early": {
+            "full_x": 25,
+            "full_y": 7,
+            "pairs": 342,
+            "prefer_x": 192,
+            "prefer_y": 83,
+            "qual_x": 1,
+            "qual_y": 0,
+            "ties": 67
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 7,
+            "full_y": 5,
+            "pairs": 83,
+            "prefer_x": 46,
+            "prefer_y": 25,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 12
+          },
+          "q": 1,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 83,
+            "points": 0.0
+          },
+          "x": "g05-droid",
+          "y": "gr00t-n17-droid"
+        },
+        {
+          "early": {
+            "full_x": 35,
+            "full_y": 3,
+            "pairs": 342,
+            "prefer_x": 215,
+            "prefer_y": 71,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 56
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 6,
+            "full_y": 3,
+            "pairs": 86,
+            "prefer_x": 50,
+            "prefer_y": 27,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 9
+          },
+          "q": 0,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 86,
+            "points": 0.0
+          },
+          "x": "g05-droid",
+          "y": "lingbot-vla-v2-6b-droid"
+        },
+        {
+          "early": {
+            "full_x": 46,
+            "full_y": 45,
+            "pairs": 359,
+            "prefer_x": 158,
+            "prefer_y": 153,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 48
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 4,
+            "full_y": 15,
+            "pairs": 86,
+            "prefer_x": 28,
+            "prefer_y": 53,
+            "qual_x": 0,
+            "qual_y": 1,
+            "ties": 5
+          },
+          "q": 0,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.5,
+            "Q_per100": 0.581395,
+            "R": 0.5,
+            "R_per100": 0.581395,
+            "benefit": 0.5,
+            "delta": 0.5,
+            "harm": 0.0,
+            "n": 86,
+            "points": 0.581395
+          },
+          "x": "g05-droid",
+          "y": "molmoact2-droid"
+        },
+        {
+          "early": {
+            "full_x": 7,
+            "full_y": 1,
+            "pairs": 153,
+            "prefer_x": 60,
+            "prefer_y": 47,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 46
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 31,
+            "full_y": 2,
+            "pairs": 285,
+            "prefer_x": 199,
+            "prefer_y": 46,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 40
+          },
+          "q": 0,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 285,
+            "points": 0.0
+          },
+          "x": "g05-droid",
+          "y": "pi05-droid"
+        },
+        {
+          "early": {
+            "full_x": 1,
+            "full_y": 2,
+            "pairs": 339,
+            "prefer_x": 91,
+            "prefer_y": 121,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 127
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 1,
+            "full_y": 1,
+            "pairs": 78,
+            "prefer_x": 23,
+            "prefer_y": 38,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 17
+          },
+          "q": 0,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 78,
+            "points": 0.0
+          },
+          "x": "gr00t-n17-droid",
+          "y": "lingbot-vla-v2-6b-droid"
+        },
+        {
+          "early": {
+            "full_x": 4,
+            "full_y": 63,
+            "pairs": 315,
+            "prefer_x": 41,
+            "prefer_y": 239,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 35
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 28,
+            "pairs": 104,
+            "prefer_x": 9,
+            "prefer_y": 91,
+            "qual_x": 0,
+            "qual_y": 1,
+            "ties": 4
+          },
+          "q": 0,
+          "robot": "franka",
+          "score": {
+            "F": 1.0,
+            "F_per100": 0.961538,
+            "H": 1.0,
+            "H_per100": 0.961538,
+            "Q": 0.5,
+            "Q_per100": 0.480769,
+            "R": 0.5,
+            "R_per100": 0.480769,
+            "benefit": 0.0,
+            "delta": -0.5,
+            "harm": 0.5,
+            "n": 104,
+            "points": -0.480769
+          },
+          "x": "gr00t-n17-droid",
+          "y": "molmoact2-droid"
+        },
+        {
+          "early": {
+            "full_x": 17,
+            "full_y": 9,
+            "pairs": 258,
+            "prefer_x": 174,
+            "prefer_y": 48,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 36
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 2,
+            "full_y": 0,
+            "pairs": 171,
+            "prefer_x": 94,
+            "prefer_y": 54,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 23
+          },
+          "q": 0,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 171,
+            "points": 0.0
+          },
+          "x": "gr00t-n17-droid",
+          "y": "pi05-droid"
+        },
+        {
+          "early": {
+            "full_x": 1,
+            "full_y": 43,
+            "pairs": 340,
+            "prefer_x": 44,
+            "prefer_y": 242,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 54
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 23,
+            "pairs": 86,
+            "prefer_x": 6,
+            "prefer_y": 71,
+            "qual_x": 0,
+            "qual_y": 1,
+            "ties": 9
+          },
+          "q": 0,
+          "robot": "franka",
+          "score": {
+            "F": 1.0,
+            "F_per100": 1.162791,
+            "H": 1.0,
+            "H_per100": 1.162791,
+            "Q": 0.5,
+            "Q_per100": 0.581395,
+            "R": 0.5,
+            "R_per100": 0.581395,
+            "benefit": 0.0,
+            "delta": -0.5,
+            "harm": 0.5,
+            "n": 86,
+            "points": -0.581395
+          },
+          "x": "lingbot-vla-v2-6b-droid",
+          "y": "molmoact2-droid"
+        },
+        {
+          "early": {
+            "full_x": 3,
+            "full_y": 2,
+            "pairs": 152,
+            "prefer_x": 73,
+            "prefer_y": 29,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 50
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 6,
+            "full_y": 4,
+            "pairs": 290,
+            "prefer_x": 142,
+            "prefer_y": 67,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 81
+          },
+          "q": 0,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 290,
+            "points": 0.0
+          },
+          "x": "lingbot-vla-v2-6b-droid",
+          "y": "pi05-droid"
+        },
+        {
+          "early": {
+            "full_x": 56,
+            "full_y": 2,
+            "pairs": 215,
+            "prefer_x": 167,
+            "prefer_y": 24,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 24
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 55,
+            "full_y": 4,
+            "pairs": 220,
+            "prefer_x": 185,
+            "prefer_y": 21,
+            "qual_x": 1,
+            "qual_y": 0,
+            "ties": 14
+          },
+          "q": 0,
+          "robot": "franka",
+          "score": {
+            "F": 1.0,
+            "F_per100": 0.454545,
+            "H": 1.0,
+            "H_per100": 0.454545,
+            "Q": 0.5,
+            "Q_per100": 0.227273,
+            "R": 0.5,
+            "R_per100": 0.227273,
+            "benefit": 0.0,
+            "delta": -0.5,
+            "harm": 0.5,
+            "n": 220,
+            "points": -0.227273
+          },
+          "x": "molmoact2-droid",
+          "y": "pi05-droid"
+        }
+      ],
+      "robots": {
+        "bimanual-yam": {
+          "F": 0.0,
+          "F_per100": 0.0,
+          "H": 0.0,
+          "H_per100": 0.0,
+          "Q": 0.0,
+          "Q_per100": 0.0,
+          "R": 0.0,
+          "R_per100": 0.0,
+          "benefit": 0.0,
+          "delta": 0.0,
+          "harm": 0.0,
+          "n": 477,
+          "points": 0.0
+        },
+        "franka": {
+          "F": 3.0,
+          "F_per100": 0.201478,
+          "H": 3.0,
+          "H_per100": 0.201478,
+          "Q": 2.0,
+          "Q_per100": 0.134318,
+          "R": 2.0,
+          "R_per100": 0.134318,
+          "benefit": 0.5,
+          "delta": -1.0,
+          "harm": 1.5,
+          "n": 1489,
+          "points": -0.067159
+        },
+        "so101": {
+          "delta": null,
+          "n": 0,
+          "points": null
+        }
+      },
+      "sensitivity": {
+        "by_site": {
+          "FrodoBots": {
+            "F": 3.0,
+            "F_per100": 0.156169,
+            "H": 3.0,
+            "H_per100": 0.156169,
+            "Q": 2.0,
+            "Q_per100": 0.104112,
+            "R": 2.0,
+            "R_per100": 0.104112,
+            "benefit": 0.5,
+            "delta": -1.0,
+            "harm": 1.5,
+            "n": 1921,
+            "points": -0.052056
+          },
+          "NUS": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 45,
+            "points": 0.0
+          }
+        },
+        "cluster_band": [
+          -0.236407,
+          0.0
+        ],
+        "clusters": 23,
+        "largest_cluster": 978,
+        "leave_cluster": [
+          -0.101215,
+          0.0
+        ],
+        "leave_matchup": [
+          -0.079787,
+          -0.026596
+        ],
+        "matchup_weighted": -0.035402,
+        "robot_weighted": -0.03358,
+        "unseen": {
+          "F": 3.0,
+          "F_per100": 0.184843,
+          "H": 3.0,
+          "H_per100": 0.184843,
+          "Q": 2.0,
+          "Q_per100": 0.123229,
+          "R": 2.0,
+          "R_per100": 0.123229,
+          "benefit": 0.5,
+          "delta": -1.0,
+          "harm": 1.5,
+          "n": 1623,
+          "points": -0.061614
+        }
+      }
+    },
+    {
+      "all": {
+        "F": 121.0,
+        "F_per100": 6.154629,
+        "H": 118.0,
+        "H_per100": 6.002035,
+        "Q": 146.0,
+        "Q_per100": 7.426246,
+        "R": 79.0,
+        "R_per100": 4.018311,
+        "benefit": 33.0,
+        "delta": 28.0,
+        "harm": 5.0,
+        "n": 1966,
+        "points": 1.424212
+      },
+      "cap": 90,
+      "different_choices": 11,
+      "exhibit": [
+        "franka",
+        "lingbot-vla-v2-6b-droid",
+        "pi05-droid"
+      ],
+      "matchups": [
+        {
+          "early": {
+            "full_x": 10,
+            "full_y": 0,
+            "pairs": 283,
+            "prefer_x": 103,
+            "prefer_y": 123,
+            "qual_x": 3,
+            "qual_y": 0,
+            "ties": 57
+          },
+          "f": 1,
+          "h": -1,
+          "later": {
+            "full_x": 1,
+            "full_y": 0,
+            "pairs": 48,
+            "prefer_x": 19,
+            "prefer_y": 14,
+            "qual_x": 1,
+            "qual_y": 0,
+            "ties": 15
+          },
+          "q": 1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 1.0,
+            "F_per100": 2.083333,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 1.0,
+            "Q_per100": 2.083333,
+            "R": 0.5,
+            "R_per100": 1.041667,
+            "benefit": 1.0,
+            "delta": 1.0,
+            "harm": 0.0,
+            "n": 48,
+            "points": 2.083333
+          },
+          "x": "g05-yam",
+          "y": "groot-n17-yam"
+        },
+        {
+          "early": {
+            "full_x": 16,
+            "full_y": 3,
+            "pairs": 266,
+            "prefer_x": 82,
+            "prefer_y": 158,
+            "qual_x": 8,
+            "qual_y": 1,
+            "ties": 26
+          },
+          "f": 1,
+          "h": -1,
+          "later": {
+            "full_x": 2,
+            "full_y": 0,
+            "pairs": 47,
+            "prefer_x": 12,
+            "prefer_y": 26,
+            "qual_x": 2,
+            "qual_y": 0,
+            "ties": 9
+          },
+          "q": 1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 2.0,
+            "F_per100": 4.255319,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 2.0,
+            "Q_per100": 4.255319,
+            "R": 1.0,
+            "R_per100": 2.12766,
+            "benefit": 2.0,
+            "delta": 2.0,
+            "harm": 0.0,
+            "n": 47,
+            "points": 4.255319
+          },
+          "x": "g05-yam",
+          "y": "lingbot-vla-v2-6b-yam"
+        },
+        {
+          "early": {
+            "full_x": 19,
+            "full_y": 8,
+            "pairs": 283,
+            "prefer_x": 97,
+            "prefer_y": 110,
+            "qual_x": 7,
+            "qual_y": 6,
+            "ties": 76
+          },
+          "f": 1,
+          "h": -1,
+          "later": {
+            "full_x": 3,
+            "full_y": 0,
+            "pairs": 54,
+            "prefer_x": 16,
+            "prefer_y": 16,
+            "qual_x": 3,
+            "qual_y": 0,
+            "ties": 22
+          },
+          "q": 1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 3.0,
+            "F_per100": 5.555556,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 3.0,
+            "Q_per100": 5.555556,
+            "R": 1.5,
+            "R_per100": 2.777778,
+            "benefit": 3.0,
+            "delta": 3.0,
+            "harm": 0.0,
+            "n": 54,
+            "points": 5.555556
+          },
+          "x": "g05-yam",
+          "y": "molmoact2-yam"
+        },
+        {
+          "early": {
+            "full_x": 13,
+            "full_y": 4,
+            "pairs": 272,
+            "prefer_x": 110,
+            "prefer_y": 115,
+            "qual_x": 3,
+            "qual_y": 4,
+            "ties": 47
+          },
+          "f": 1,
+          "h": -1,
+          "later": {
+            "full_x": 2,
+            "full_y": 0,
+            "pairs": 42,
+            "prefer_x": 17,
+            "prefer_y": 18,
+            "qual_x": 2,
+            "qual_y": 0,
+            "ties": 7
+          },
+          "q": -1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 2.0,
+            "F_per100": 4.761905,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 1.0,
+            "R_per100": 2.380952,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 42,
+            "points": 0.0
+          },
+          "x": "g05-yam",
+          "y": "pi05-yam"
+        },
+        {
+          "early": {
+            "full_x": 0,
+            "full_y": 4,
+            "pairs": 254,
+            "prefer_x": 43,
+            "prefer_y": 162,
+            "qual_x": 0,
+            "qual_y": 3,
+            "ties": 49
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 1,
+            "pairs": 46,
+            "prefer_x": 3,
+            "prefer_y": 33,
+            "qual_x": 0,
+            "qual_y": 1,
+            "ties": 10
+          },
+          "q": -1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 1.0,
+            "F_per100": 2.173913,
+            "H": 1.0,
+            "H_per100": 2.173913,
+            "Q": 1.0,
+            "Q_per100": 2.173913,
+            "R": 0.5,
+            "R_per100": 1.086957,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 46,
+            "points": 0.0
+          },
+          "x": "groot-n17-yam",
+          "y": "lingbot-vla-v2-6b-yam"
+        },
+        {
+          "early": {
+            "full_x": 0,
+            "full_y": 11,
+            "pairs": 273,
+            "prefer_x": 98,
+            "prefer_y": 130,
+            "qual_x": 0,
+            "qual_y": 7,
+            "ties": 45
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 0,
+            "pairs": 54,
+            "prefer_x": 14,
+            "prefer_y": 26,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 14
+          },
+          "q": -1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 54,
+            "points": 0.0
+          },
+          "x": "groot-n17-yam",
+          "y": "molmoact2-yam"
+        },
+        {
+          "early": {
+            "full_x": 0,
+            "full_y": 5,
+            "pairs": 269,
+            "prefer_x": 94,
+            "prefer_y": 106,
+            "qual_x": 0,
+            "qual_y": 5,
+            "ties": 69
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 4,
+            "pairs": 46,
+            "prefer_x": 5,
+            "prefer_y": 28,
+            "qual_x": 0,
+            "qual_y": 4,
+            "ties": 13
+          },
+          "q": -1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 4.0,
+            "F_per100": 8.695652,
+            "H": 4.0,
+            "H_per100": 8.695652,
+            "Q": 4.0,
+            "Q_per100": 8.695652,
+            "R": 2.0,
+            "R_per100": 4.347826,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 46,
+            "points": 0.0
+          },
+          "x": "groot-n17-yam",
+          "y": "pi05-yam"
+        },
+        {
+          "early": {
+            "full_x": 6,
+            "full_y": 8,
+            "pairs": 272,
+            "prefer_x": 171,
+            "prefer_y": 72,
+            "qual_x": 4,
+            "qual_y": 6,
+            "ties": 29
+          },
+          "f": -1,
+          "h": 1,
+          "later": {
+            "full_x": 5,
+            "full_y": 0,
+            "pairs": 49,
+            "prefer_x": 37,
+            "prefer_y": 7,
+            "qual_x": 5,
+            "qual_y": 0,
+            "ties": 5
+          },
+          "q": -1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 5.0,
+            "H_per100": 10.204082,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 2.5,
+            "R_per100": 5.102041,
+            "benefit": 0.0,
+            "delta": -5.0,
+            "harm": 5.0,
+            "n": 49,
+            "points": -10.204082
+          },
+          "x": "lingbot-vla-v2-6b-yam",
+          "y": "molmoact2-yam"
+        },
+        {
+          "early": {
+            "full_x": 10,
+            "full_y": 6,
+            "pairs": 262,
+            "prefer_x": 163,
+            "prefer_y": 58,
+            "qual_x": 4,
+            "qual_y": 6,
+            "ties": 41
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 0,
+            "full_y": 0,
+            "pairs": 42,
+            "prefer_x": 18,
+            "prefer_y": 13,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 11
+          },
+          "q": -1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 42,
+            "points": 0.0
+          },
+          "x": "lingbot-vla-v2-6b-yam",
+          "y": "pi05-yam"
+        },
+        {
+          "early": {
+            "full_x": 8,
+            "full_y": 5,
+            "pairs": 277,
+            "prefer_x": 115,
+            "prefer_y": 108,
+            "qual_x": 6,
+            "qual_y": 5,
+            "ties": 54
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 0,
+            "full_y": 1,
+            "pairs": 49,
+            "prefer_x": 13,
+            "prefer_y": 25,
+            "qual_x": 0,
+            "qual_y": 1,
+            "ties": 11
+          },
+          "q": 1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.5,
+            "R_per100": 1.020408,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 49,
+            "points": 0.0
+          },
+          "x": "molmoact2-yam",
+          "y": "pi05-yam"
+        },
+        {
+          "early": {
+            "full_x": 25,
+            "full_y": 7,
+            "pairs": 342,
+            "prefer_x": 192,
+            "prefer_y": 83,
+            "qual_x": 1,
+            "qual_y": 7,
+            "ties": 67
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 7,
+            "full_y": 5,
+            "pairs": 83,
+            "prefer_x": 46,
+            "prefer_y": 25,
+            "qual_x": 0,
+            "qual_y": 5,
+            "ties": 12
+          },
+          "q": -1,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 5.0,
+            "Q_per100": 6.024096,
+            "R": 2.5,
+            "R_per100": 3.012048,
+            "benefit": 5.0,
+            "delta": 5.0,
+            "harm": 0.0,
+            "n": 83,
+            "points": 6.024096
+          },
+          "x": "g05-droid",
+          "y": "gr00t-n17-droid"
+        },
+        {
+          "early": {
+            "full_x": 35,
+            "full_y": 3,
+            "pairs": 342,
+            "prefer_x": 215,
+            "prefer_y": 71,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 56
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 6,
+            "full_y": 3,
+            "pairs": 86,
+            "prefer_x": 50,
+            "prefer_y": 27,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 9
+          },
+          "q": 0,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 86,
+            "points": 0.0
+          },
+          "x": "g05-droid",
+          "y": "lingbot-vla-v2-6b-droid"
+        },
+        {
+          "early": {
+            "full_x": 46,
+            "full_y": 45,
+            "pairs": 359,
+            "prefer_x": 158,
+            "prefer_y": 153,
+            "qual_x": 2,
+            "qual_y": 42,
+            "ties": 48
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 4,
+            "full_y": 15,
+            "pairs": 86,
+            "prefer_x": 28,
+            "prefer_y": 53,
+            "qual_x": 0,
+            "qual_y": 15,
+            "ties": 5
+          },
+          "q": -1,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 15.0,
+            "Q_per100": 17.44186,
+            "R": 7.5,
+            "R_per100": 8.72093,
+            "benefit": 15.0,
+            "delta": 15.0,
+            "harm": 0.0,
+            "n": 86,
+            "points": 17.44186
+          },
+          "x": "g05-droid",
+          "y": "molmoact2-droid"
+        },
+        {
+          "early": {
+            "full_x": 7,
+            "full_y": 1,
+            "pairs": 153,
+            "prefer_x": 60,
+            "prefer_y": 47,
+            "qual_x": 0,
+            "qual_y": 1,
+            "ties": 46
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 31,
+            "full_y": 2,
+            "pairs": 285,
+            "prefer_x": 199,
+            "prefer_y": 46,
+            "qual_x": 0,
+            "qual_y": 2,
+            "ties": 40
+          },
+          "q": -1,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 2.0,
+            "Q_per100": 0.701754,
+            "R": 1.0,
+            "R_per100": 0.350877,
+            "benefit": 2.0,
+            "delta": 2.0,
+            "harm": 0.0,
+            "n": 285,
+            "points": 0.701754
+          },
+          "x": "g05-droid",
+          "y": "pi05-droid"
+        },
+        {
+          "early": {
+            "full_x": 1,
+            "full_y": 2,
+            "pairs": 339,
+            "prefer_x": 91,
+            "prefer_y": 121,
+            "qual_x": 1,
+            "qual_y": 0,
+            "ties": 127
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 1,
+            "full_y": 1,
+            "pairs": 78,
+            "prefer_x": 23,
+            "prefer_y": 38,
+            "qual_x": 1,
+            "qual_y": 0,
+            "ties": 17
+          },
+          "q": 1,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 1.0,
+            "Q_per100": 1.282051,
+            "R": 0.5,
+            "R_per100": 0.641026,
+            "benefit": 1.0,
+            "delta": 1.0,
+            "harm": 0.0,
+            "n": 78,
+            "points": 1.282051
+          },
+          "x": "gr00t-n17-droid",
+          "y": "lingbot-vla-v2-6b-droid"
+        },
+        {
+          "early": {
+            "full_x": 4,
+            "full_y": 63,
+            "pairs": 315,
+            "prefer_x": 41,
+            "prefer_y": 239,
+            "qual_x": 4,
+            "qual_y": 59,
+            "ties": 35
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 28,
+            "pairs": 104,
+            "prefer_x": 9,
+            "prefer_y": 91,
+            "qual_x": 0,
+            "qual_y": 28,
+            "ties": 4
+          },
+          "q": -1,
+          "robot": "franka",
+          "score": {
+            "F": 28.0,
+            "F_per100": 26.923077,
+            "H": 28.0,
+            "H_per100": 26.923077,
+            "Q": 28.0,
+            "Q_per100": 26.923077,
+            "R": 14.0,
+            "R_per100": 13.461538,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 104,
+            "points": 0.0
+          },
+          "x": "gr00t-n17-droid",
+          "y": "molmoact2-droid"
+        },
+        {
+          "early": {
+            "full_x": 17,
+            "full_y": 9,
+            "pairs": 258,
+            "prefer_x": 174,
+            "prefer_y": 48,
+            "qual_x": 17,
+            "qual_y": 9,
+            "ties": 36
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 2,
+            "full_y": 0,
+            "pairs": 171,
+            "prefer_x": 94,
+            "prefer_y": 54,
+            "qual_x": 2,
+            "qual_y": 0,
+            "ties": 23
+          },
+          "q": 1,
+          "robot": "franka",
+          "score": {
+            "F": 2.0,
+            "F_per100": 1.169591,
+            "H": 2.0,
+            "H_per100": 1.169591,
+            "Q": 2.0,
+            "Q_per100": 1.169591,
+            "R": 1.0,
+            "R_per100": 0.584795,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 171,
+            "points": 0.0
+          },
+          "x": "gr00t-n17-droid",
+          "y": "pi05-droid"
+        },
+        {
+          "early": {
+            "full_x": 1,
+            "full_y": 43,
+            "pairs": 340,
+            "prefer_x": 44,
+            "prefer_y": 242,
+            "qual_x": 0,
+            "qual_y": 38,
+            "ties": 54
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 23,
+            "pairs": 86,
+            "prefer_x": 6,
+            "prefer_y": 71,
+            "qual_x": 0,
+            "qual_y": 23,
+            "ties": 9
+          },
+          "q": -1,
+          "robot": "franka",
+          "score": {
+            "F": 23.0,
+            "F_per100": 26.744186,
+            "H": 23.0,
+            "H_per100": 26.744186,
+            "Q": 23.0,
+            "Q_per100": 26.744186,
+            "R": 11.5,
+            "R_per100": 13.372093,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 86,
+            "points": 0.0
+          },
+          "x": "lingbot-vla-v2-6b-droid",
+          "y": "molmoact2-droid"
+        },
+        {
+          "early": {
+            "full_x": 3,
+            "full_y": 2,
+            "pairs": 152,
+            "prefer_x": 73,
+            "prefer_y": 29,
+            "qual_x": 0,
+            "qual_y": 2,
+            "ties": 50
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 6,
+            "full_y": 4,
+            "pairs": 290,
+            "prefer_x": 142,
+            "prefer_y": 67,
+            "qual_x": 0,
+            "qual_y": 4,
+            "ties": 81
+          },
+          "q": -1,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 4.0,
+            "Q_per100": 1.37931,
+            "R": 2.0,
+            "R_per100": 0.689655,
+            "benefit": 4.0,
+            "delta": 4.0,
+            "harm": 0.0,
+            "n": 290,
+            "points": 1.37931
+          },
+          "x": "lingbot-vla-v2-6b-droid",
+          "y": "pi05-droid"
+        },
+        {
+          "early": {
+            "full_x": 56,
+            "full_y": 2,
+            "pairs": 215,
+            "prefer_x": 167,
+            "prefer_y": 24,
+            "qual_x": 51,
+            "qual_y": 2,
+            "ties": 24
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 55,
+            "full_y": 4,
+            "pairs": 220,
+            "prefer_x": 185,
+            "prefer_y": 21,
+            "qual_x": 55,
+            "qual_y": 4,
+            "ties": 14
+          },
+          "q": 1,
+          "robot": "franka",
+          "score": {
+            "F": 55.0,
+            "F_per100": 25.0,
+            "H": 55.0,
+            "H_per100": 25.0,
+            "Q": 55.0,
+            "Q_per100": 25.0,
+            "R": 29.5,
+            "R_per100": 13.409091,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 220,
+            "points": 0.0
+          },
+          "x": "molmoact2-droid",
+          "y": "pi05-droid"
+        }
+      ],
+      "robots": {
+        "bimanual-yam": {
+          "F": 13.0,
+          "F_per100": 2.725367,
+          "H": 10.0,
+          "H_per100": 2.096436,
+          "Q": 11.0,
+          "Q_per100": 2.30608,
+          "R": 9.5,
+          "R_per100": 1.991614,
+          "benefit": 6.0,
+          "delta": 1.0,
+          "harm": 5.0,
+          "n": 477,
+          "points": 0.209644
+        },
+        "franka": {
+          "F": 108.0,
+          "F_per100": 7.25319,
+          "H": 108.0,
+          "H_per100": 7.25319,
+          "Q": 135.0,
+          "Q_per100": 9.066488,
+          "R": 69.5,
+          "R_per100": 4.667562,
+          "benefit": 27.0,
+          "delta": 27.0,
+          "harm": 0.0,
+          "n": 1489,
+          "points": 1.813298
+        },
+        "so101": {
+          "delta": null,
+          "n": 0,
+          "points": null
+        }
+      },
+      "sensitivity": {
+        "by_site": {
+          "FrodoBots": {
+            "F": 121.0,
+            "F_per100": 6.298803,
+            "H": 118.0,
+            "H_per100": 6.142634,
+            "Q": 146.0,
+            "Q_per100": 7.600208,
+            "R": 79.0,
+            "R_per100": 4.112441,
+            "benefit": 33.0,
+            "delta": 28.0,
+            "harm": 5.0,
+            "n": 1921,
+            "points": 1.457574
+          },
+          "NUS": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 45,
+            "points": 0.0
+          }
+        },
+        "cluster_band": [
+          0.0,
+          2.290076
+        ],
+        "clusters": 23,
+        "largest_cluster": 978,
+        "leave_cluster": [
+          1.218097,
+          1.724138
+        ],
+        "leave_matchup": [
+          0.691489,
+          1.72144
+        ],
+        "matchup_weighted": 1.42596,
+        "robot_weighted": 1.011471,
+        "unseen": {
+          "F": 105.0,
+          "F_per100": 6.469501,
+          "H": 105.0,
+          "H_per100": 6.469501,
+          "Q": 128.0,
+          "Q_per100": 7.88663,
+          "R": 68.0,
+          "R_per100": 4.189772,
+          "benefit": 27.0,
+          "delta": 23.0,
+          "harm": 4.0,
+          "n": 1623,
+          "points": 1.417129
+        }
+      }
+    },
+    {
+      "all": {
+        "F": 121.0,
+        "F_per100": 6.154629,
+        "H": 118.0,
+        "H_per100": 6.002035,
+        "Q": 148.0,
+        "Q_per100": 7.527976,
+        "R": 79.0,
+        "R_per100": 4.018311,
+        "benefit": 35.0,
+        "delta": 30.0,
+        "harm": 5.0,
+        "n": 1966,
+        "points": 1.525941
+      },
+      "cap": 120,
+      "different_choices": 10,
+      "exhibit": [
+        "franka",
+        "lingbot-vla-v2-6b-droid",
+        "pi05-droid"
+      ],
+      "matchups": [
+        {
+          "early": {
+            "full_x": 10,
+            "full_y": 0,
+            "pairs": 283,
+            "prefer_x": 103,
+            "prefer_y": 123,
+            "qual_x": 7,
+            "qual_y": 0,
+            "ties": 57
+          },
+          "f": 1,
+          "h": -1,
+          "later": {
+            "full_x": 1,
+            "full_y": 0,
+            "pairs": 48,
+            "prefer_x": 19,
+            "prefer_y": 14,
+            "qual_x": 1,
+            "qual_y": 0,
+            "ties": 15
+          },
+          "q": 1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 1.0,
+            "F_per100": 2.083333,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 1.0,
+            "Q_per100": 2.083333,
+            "R": 0.5,
+            "R_per100": 1.041667,
+            "benefit": 1.0,
+            "delta": 1.0,
+            "harm": 0.0,
+            "n": 48,
+            "points": 2.083333
+          },
+          "x": "g05-yam",
+          "y": "groot-n17-yam"
+        },
+        {
+          "early": {
+            "full_x": 16,
+            "full_y": 3,
+            "pairs": 266,
+            "prefer_x": 82,
+            "prefer_y": 158,
+            "qual_x": 13,
+            "qual_y": 2,
+            "ties": 26
+          },
+          "f": 1,
+          "h": -1,
+          "later": {
+            "full_x": 2,
+            "full_y": 0,
+            "pairs": 47,
+            "prefer_x": 12,
+            "prefer_y": 26,
+            "qual_x": 2,
+            "qual_y": 0,
+            "ties": 9
+          },
+          "q": 1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 2.0,
+            "F_per100": 4.255319,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 2.0,
+            "Q_per100": 4.255319,
+            "R": 1.0,
+            "R_per100": 2.12766,
+            "benefit": 2.0,
+            "delta": 2.0,
+            "harm": 0.0,
+            "n": 47,
+            "points": 4.255319
+          },
+          "x": "g05-yam",
+          "y": "lingbot-vla-v2-6b-yam"
+        },
+        {
+          "early": {
+            "full_x": 19,
+            "full_y": 8,
+            "pairs": 283,
+            "prefer_x": 97,
+            "prefer_y": 110,
+            "qual_x": 14,
+            "qual_y": 6,
+            "ties": 76
+          },
+          "f": 1,
+          "h": -1,
+          "later": {
+            "full_x": 3,
+            "full_y": 0,
+            "pairs": 54,
+            "prefer_x": 16,
+            "prefer_y": 16,
+            "qual_x": 3,
+            "qual_y": 0,
+            "ties": 22
+          },
+          "q": 1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 3.0,
+            "F_per100": 5.555556,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 3.0,
+            "Q_per100": 5.555556,
+            "R": 1.5,
+            "R_per100": 2.777778,
+            "benefit": 3.0,
+            "delta": 3.0,
+            "harm": 0.0,
+            "n": 54,
+            "points": 5.555556
+          },
+          "x": "g05-yam",
+          "y": "molmoact2-yam"
+        },
+        {
+          "early": {
+            "full_x": 13,
+            "full_y": 4,
+            "pairs": 272,
+            "prefer_x": 110,
+            "prefer_y": 115,
+            "qual_x": 9,
+            "qual_y": 4,
+            "ties": 47
+          },
+          "f": 1,
+          "h": -1,
+          "later": {
+            "full_x": 2,
+            "full_y": 0,
+            "pairs": 42,
+            "prefer_x": 17,
+            "prefer_y": 18,
+            "qual_x": 2,
+            "qual_y": 0,
+            "ties": 7
+          },
+          "q": 1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 2.0,
+            "F_per100": 4.761905,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 2.0,
+            "Q_per100": 4.761905,
+            "R": 1.0,
+            "R_per100": 2.380952,
+            "benefit": 2.0,
+            "delta": 2.0,
+            "harm": 0.0,
+            "n": 42,
+            "points": 4.761905
+          },
+          "x": "g05-yam",
+          "y": "pi05-yam"
+        },
+        {
+          "early": {
+            "full_x": 0,
+            "full_y": 4,
+            "pairs": 254,
+            "prefer_x": 43,
+            "prefer_y": 162,
+            "qual_x": 0,
+            "qual_y": 4,
+            "ties": 49
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 1,
+            "pairs": 46,
+            "prefer_x": 3,
+            "prefer_y": 33,
+            "qual_x": 0,
+            "qual_y": 1,
+            "ties": 10
+          },
+          "q": -1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 1.0,
+            "F_per100": 2.173913,
+            "H": 1.0,
+            "H_per100": 2.173913,
+            "Q": 1.0,
+            "Q_per100": 2.173913,
+            "R": 0.5,
+            "R_per100": 1.086957,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 46,
+            "points": 0.0
+          },
+          "x": "groot-n17-yam",
+          "y": "lingbot-vla-v2-6b-yam"
+        },
+        {
+          "early": {
+            "full_x": 0,
+            "full_y": 11,
+            "pairs": 273,
+            "prefer_x": 98,
+            "prefer_y": 130,
+            "qual_x": 0,
+            "qual_y": 10,
+            "ties": 45
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 0,
+            "pairs": 54,
+            "prefer_x": 14,
+            "prefer_y": 26,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 14
+          },
+          "q": -1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 54,
+            "points": 0.0
+          },
+          "x": "groot-n17-yam",
+          "y": "molmoact2-yam"
+        },
+        {
+          "early": {
+            "full_x": 0,
+            "full_y": 5,
+            "pairs": 269,
+            "prefer_x": 94,
+            "prefer_y": 106,
+            "qual_x": 0,
+            "qual_y": 5,
+            "ties": 69
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 4,
+            "pairs": 46,
+            "prefer_x": 5,
+            "prefer_y": 28,
+            "qual_x": 0,
+            "qual_y": 4,
+            "ties": 13
+          },
+          "q": -1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 4.0,
+            "F_per100": 8.695652,
+            "H": 4.0,
+            "H_per100": 8.695652,
+            "Q": 4.0,
+            "Q_per100": 8.695652,
+            "R": 2.0,
+            "R_per100": 4.347826,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 46,
+            "points": 0.0
+          },
+          "x": "groot-n17-yam",
+          "y": "pi05-yam"
+        },
+        {
+          "early": {
+            "full_x": 6,
+            "full_y": 8,
+            "pairs": 272,
+            "prefer_x": 171,
+            "prefer_y": 72,
+            "qual_x": 5,
+            "qual_y": 7,
+            "ties": 29
+          },
+          "f": -1,
+          "h": 1,
+          "later": {
+            "full_x": 5,
+            "full_y": 0,
+            "pairs": 49,
+            "prefer_x": 37,
+            "prefer_y": 7,
+            "qual_x": 5,
+            "qual_y": 0,
+            "ties": 5
+          },
+          "q": -1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 5.0,
+            "H_per100": 10.204082,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 2.5,
+            "R_per100": 5.102041,
+            "benefit": 0.0,
+            "delta": -5.0,
+            "harm": 5.0,
+            "n": 49,
+            "points": -10.204082
+          },
+          "x": "lingbot-vla-v2-6b-yam",
+          "y": "molmoact2-yam"
+        },
+        {
+          "early": {
+            "full_x": 10,
+            "full_y": 6,
+            "pairs": 262,
+            "prefer_x": 163,
+            "prefer_y": 58,
+            "qual_x": 9,
+            "qual_y": 6,
+            "ties": 41
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 0,
+            "full_y": 0,
+            "pairs": 42,
+            "prefer_x": 18,
+            "prefer_y": 13,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 11
+          },
+          "q": 1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 42,
+            "points": 0.0
+          },
+          "x": "lingbot-vla-v2-6b-yam",
+          "y": "pi05-yam"
+        },
+        {
+          "early": {
+            "full_x": 8,
+            "full_y": 5,
+            "pairs": 277,
+            "prefer_x": 115,
+            "prefer_y": 108,
+            "qual_x": 8,
+            "qual_y": 5,
+            "ties": 54
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 0,
+            "full_y": 1,
+            "pairs": 49,
+            "prefer_x": 13,
+            "prefer_y": 25,
+            "qual_x": 0,
+            "qual_y": 1,
+            "ties": 11
+          },
+          "q": 1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.5,
+            "R_per100": 1.020408,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 49,
+            "points": 0.0
+          },
+          "x": "molmoact2-yam",
+          "y": "pi05-yam"
+        },
+        {
+          "early": {
+            "full_x": 25,
+            "full_y": 7,
+            "pairs": 342,
+            "prefer_x": 192,
+            "prefer_y": 83,
+            "qual_x": 1,
+            "qual_y": 7,
+            "ties": 67
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 7,
+            "full_y": 5,
+            "pairs": 83,
+            "prefer_x": 46,
+            "prefer_y": 25,
+            "qual_x": 0,
+            "qual_y": 5,
+            "ties": 12
+          },
+          "q": -1,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 5.0,
+            "Q_per100": 6.024096,
+            "R": 2.5,
+            "R_per100": 3.012048,
+            "benefit": 5.0,
+            "delta": 5.0,
+            "harm": 0.0,
+            "n": 83,
+            "points": 6.024096
+          },
+          "x": "g05-droid",
+          "y": "gr00t-n17-droid"
+        },
+        {
+          "early": {
+            "full_x": 35,
+            "full_y": 3,
+            "pairs": 342,
+            "prefer_x": 215,
+            "prefer_y": 71,
+            "qual_x": 1,
+            "qual_y": 0,
+            "ties": 56
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 6,
+            "full_y": 3,
+            "pairs": 86,
+            "prefer_x": 50,
+            "prefer_y": 27,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 9
+          },
+          "q": 1,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 86,
+            "points": 0.0
+          },
+          "x": "g05-droid",
+          "y": "lingbot-vla-v2-6b-droid"
+        },
+        {
+          "early": {
+            "full_x": 46,
+            "full_y": 45,
+            "pairs": 359,
+            "prefer_x": 158,
+            "prefer_y": 153,
+            "qual_x": 3,
+            "qual_y": 45,
+            "ties": 48
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 4,
+            "full_y": 15,
+            "pairs": 86,
+            "prefer_x": 28,
+            "prefer_y": 53,
+            "qual_x": 0,
+            "qual_y": 15,
+            "ties": 5
+          },
+          "q": -1,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 15.0,
+            "Q_per100": 17.44186,
+            "R": 7.5,
+            "R_per100": 8.72093,
+            "benefit": 15.0,
+            "delta": 15.0,
+            "harm": 0.0,
+            "n": 86,
+            "points": 17.44186
+          },
+          "x": "g05-droid",
+          "y": "molmoact2-droid"
+        },
+        {
+          "early": {
+            "full_x": 7,
+            "full_y": 1,
+            "pairs": 153,
+            "prefer_x": 60,
+            "prefer_y": 47,
+            "qual_x": 0,
+            "qual_y": 1,
+            "ties": 46
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 31,
+            "full_y": 2,
+            "pairs": 285,
+            "prefer_x": 199,
+            "prefer_y": 46,
+            "qual_x": 0,
+            "qual_y": 2,
+            "ties": 40
+          },
+          "q": -1,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 2.0,
+            "Q_per100": 0.701754,
+            "R": 1.0,
+            "R_per100": 0.350877,
+            "benefit": 2.0,
+            "delta": 2.0,
+            "harm": 0.0,
+            "n": 285,
+            "points": 0.701754
+          },
+          "x": "g05-droid",
+          "y": "pi05-droid"
+        },
+        {
+          "early": {
+            "full_x": 1,
+            "full_y": 2,
+            "pairs": 339,
+            "prefer_x": 91,
+            "prefer_y": 121,
+            "qual_x": 1,
+            "qual_y": 0,
+            "ties": 127
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 1,
+            "full_y": 1,
+            "pairs": 78,
+            "prefer_x": 23,
+            "prefer_y": 38,
+            "qual_x": 1,
+            "qual_y": 0,
+            "ties": 17
+          },
+          "q": 1,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 1.0,
+            "Q_per100": 1.282051,
+            "R": 0.5,
+            "R_per100": 0.641026,
+            "benefit": 1.0,
+            "delta": 1.0,
+            "harm": 0.0,
+            "n": 78,
+            "points": 1.282051
+          },
+          "x": "gr00t-n17-droid",
+          "y": "lingbot-vla-v2-6b-droid"
+        },
+        {
+          "early": {
+            "full_x": 4,
+            "full_y": 63,
+            "pairs": 315,
+            "prefer_x": 41,
+            "prefer_y": 239,
+            "qual_x": 4,
+            "qual_y": 63,
+            "ties": 35
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 28,
+            "pairs": 104,
+            "prefer_x": 9,
+            "prefer_y": 91,
+            "qual_x": 0,
+            "qual_y": 28,
+            "ties": 4
+          },
+          "q": -1,
+          "robot": "franka",
+          "score": {
+            "F": 28.0,
+            "F_per100": 26.923077,
+            "H": 28.0,
+            "H_per100": 26.923077,
+            "Q": 28.0,
+            "Q_per100": 26.923077,
+            "R": 14.0,
+            "R_per100": 13.461538,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 104,
+            "points": 0.0
+          },
+          "x": "gr00t-n17-droid",
+          "y": "molmoact2-droid"
+        },
+        {
+          "early": {
+            "full_x": 17,
+            "full_y": 9,
+            "pairs": 258,
+            "prefer_x": 174,
+            "prefer_y": 48,
+            "qual_x": 17,
+            "qual_y": 9,
+            "ties": 36
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 2,
+            "full_y": 0,
+            "pairs": 171,
+            "prefer_x": 94,
+            "prefer_y": 54,
+            "qual_x": 2,
+            "qual_y": 0,
+            "ties": 23
+          },
+          "q": 1,
+          "robot": "franka",
+          "score": {
+            "F": 2.0,
+            "F_per100": 1.169591,
+            "H": 2.0,
+            "H_per100": 1.169591,
+            "Q": 2.0,
+            "Q_per100": 1.169591,
+            "R": 1.0,
+            "R_per100": 0.584795,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 171,
+            "points": 0.0
+          },
+          "x": "gr00t-n17-droid",
+          "y": "pi05-droid"
+        },
+        {
+          "early": {
+            "full_x": 1,
+            "full_y": 43,
+            "pairs": 340,
+            "prefer_x": 44,
+            "prefer_y": 242,
+            "qual_x": 0,
+            "qual_y": 43,
+            "ties": 54
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 23,
+            "pairs": 86,
+            "prefer_x": 6,
+            "prefer_y": 71,
+            "qual_x": 0,
+            "qual_y": 23,
+            "ties": 9
+          },
+          "q": -1,
+          "robot": "franka",
+          "score": {
+            "F": 23.0,
+            "F_per100": 26.744186,
+            "H": 23.0,
+            "H_per100": 26.744186,
+            "Q": 23.0,
+            "Q_per100": 26.744186,
+            "R": 11.5,
+            "R_per100": 13.372093,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 86,
+            "points": 0.0
+          },
+          "x": "lingbot-vla-v2-6b-droid",
+          "y": "molmoact2-droid"
+        },
+        {
+          "early": {
+            "full_x": 3,
+            "full_y": 2,
+            "pairs": 152,
+            "prefer_x": 73,
+            "prefer_y": 29,
+            "qual_x": 0,
+            "qual_y": 2,
+            "ties": 50
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 6,
+            "full_y": 4,
+            "pairs": 290,
+            "prefer_x": 142,
+            "prefer_y": 67,
+            "qual_x": 0,
+            "qual_y": 4,
+            "ties": 81
+          },
+          "q": -1,
+          "robot": "franka",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 4.0,
+            "Q_per100": 1.37931,
+            "R": 2.0,
+            "R_per100": 0.689655,
+            "benefit": 4.0,
+            "delta": 4.0,
+            "harm": 0.0,
+            "n": 290,
+            "points": 1.37931
+          },
+          "x": "lingbot-vla-v2-6b-droid",
+          "y": "pi05-droid"
+        },
+        {
+          "early": {
+            "full_x": 56,
+            "full_y": 2,
+            "pairs": 215,
+            "prefer_x": 167,
+            "prefer_y": 24,
+            "qual_x": 56,
+            "qual_y": 2,
+            "ties": 24
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 55,
+            "full_y": 4,
+            "pairs": 220,
+            "prefer_x": 185,
+            "prefer_y": 21,
+            "qual_x": 55,
+            "qual_y": 4,
+            "ties": 14
+          },
+          "q": 1,
+          "robot": "franka",
+          "score": {
+            "F": 55.0,
+            "F_per100": 25.0,
+            "H": 55.0,
+            "H_per100": 25.0,
+            "Q": 55.0,
+            "Q_per100": 25.0,
+            "R": 29.5,
+            "R_per100": 13.409091,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 220,
+            "points": 0.0
+          },
+          "x": "molmoact2-droid",
+          "y": "pi05-droid"
+        }
+      ],
+      "robots": {
+        "bimanual-yam": {
+          "F": 13.0,
+          "F_per100": 2.725367,
+          "H": 10.0,
+          "H_per100": 2.096436,
+          "Q": 13.0,
+          "Q_per100": 2.725367,
+          "R": 9.5,
+          "R_per100": 1.991614,
+          "benefit": 8.0,
+          "delta": 3.0,
+          "harm": 5.0,
+          "n": 477,
+          "points": 0.628931
+        },
+        "franka": {
+          "F": 108.0,
+          "F_per100": 7.25319,
+          "H": 108.0,
+          "H_per100": 7.25319,
+          "Q": 135.0,
+          "Q_per100": 9.066488,
+          "R": 69.5,
+          "R_per100": 4.667562,
+          "benefit": 27.0,
+          "delta": 27.0,
+          "harm": 0.0,
+          "n": 1489,
+          "points": 1.813298
+        },
+        "so101": {
+          "delta": null,
+          "n": 0,
+          "points": null
+        }
+      },
+      "sensitivity": {
+        "by_site": {
+          "FrodoBots": {
+            "F": 121.0,
+            "F_per100": 6.298803,
+            "H": 118.0,
+            "H_per100": 6.142634,
+            "Q": 148.0,
+            "Q_per100": 7.704321,
+            "R": 79.0,
+            "R_per100": 4.112441,
+            "benefit": 35.0,
+            "delta": 30.0,
+            "harm": 5.0,
+            "n": 1921,
+            "points": 1.561687
+          },
+          "NUS": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 45,
+            "points": 0.0
+          }
+        },
+        "cluster_band": [
+          0.0,
+          2.434457
+        ],
+        "clusters": 23,
+        "largest_cluster": 978,
+        "leave_cluster": [
+          1.334107,
+          1.835373
+        ],
+        "leave_matchup": [
+          0.797872,
+          1.825769
+        ],
+        "matchup_weighted": 1.664055,
+        "robot_weighted": 1.221114,
+        "unseen": {
+          "F": 105.0,
+          "F_per100": 6.469501,
+          "H": 105.0,
+          "H_per100": 6.469501,
+          "Q": 128.0,
+          "Q_per100": 7.88663,
+          "R": 68.0,
+          "R_per100": 4.189772,
+          "benefit": 27.0,
+          "delta": 23.0,
+          "harm": 4.0,
+          "n": 1623,
+          "points": 1.417129
+        }
+      }
+    },
+    {
+      "all": {
+        "F": 176.0,
+        "F_per100": 8.952187,
+        "H": 173.0,
+        "H_per100": 8.799593,
+        "Q": 176.0,
+        "Q_per100": 8.952187,
+        "R": 108.0,
+        "R_per100": 5.493388,
+        "benefit": 8.0,
+        "delta": 3.0,
+        "harm": 5.0,
+        "n": 1966,
+        "points": 0.152594
+      },
+      "cap": null,
+      "different_choices": 5,
+      "exhibit": [
+        "bimanual-yam",
+        "g05-yam",
+        "molmoact2-yam"
+      ],
+      "matchups": [
+        {
+          "early": {
+            "full_x": 10,
+            "full_y": 0,
+            "pairs": 283,
+            "prefer_x": 103,
+            "prefer_y": 123,
+            "qual_x": 10,
+            "qual_y": 0,
+            "ties": 57
+          },
+          "f": 1,
+          "h": -1,
+          "later": {
+            "full_x": 1,
+            "full_y": 0,
+            "pairs": 48,
+            "prefer_x": 19,
+            "prefer_y": 14,
+            "qual_x": 1,
+            "qual_y": 0,
+            "ties": 15
+          },
+          "q": 1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 1.0,
+            "F_per100": 2.083333,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 1.0,
+            "Q_per100": 2.083333,
+            "R": 0.5,
+            "R_per100": 1.041667,
+            "benefit": 1.0,
+            "delta": 1.0,
+            "harm": 0.0,
+            "n": 48,
+            "points": 2.083333
+          },
+          "x": "g05-yam",
+          "y": "groot-n17-yam"
+        },
+        {
+          "early": {
+            "full_x": 16,
+            "full_y": 3,
+            "pairs": 266,
+            "prefer_x": 82,
+            "prefer_y": 158,
+            "qual_x": 16,
+            "qual_y": 3,
+            "ties": 26
+          },
+          "f": 1,
+          "h": -1,
+          "later": {
+            "full_x": 2,
+            "full_y": 0,
+            "pairs": 47,
+            "prefer_x": 12,
+            "prefer_y": 26,
+            "qual_x": 2,
+            "qual_y": 0,
+            "ties": 9
+          },
+          "q": 1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 2.0,
+            "F_per100": 4.255319,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 2.0,
+            "Q_per100": 4.255319,
+            "R": 1.0,
+            "R_per100": 2.12766,
+            "benefit": 2.0,
+            "delta": 2.0,
+            "harm": 0.0,
+            "n": 47,
+            "points": 4.255319
+          },
+          "x": "g05-yam",
+          "y": "lingbot-vla-v2-6b-yam"
+        },
+        {
+          "early": {
+            "full_x": 19,
+            "full_y": 8,
+            "pairs": 283,
+            "prefer_x": 97,
+            "prefer_y": 110,
+            "qual_x": 19,
+            "qual_y": 8,
+            "ties": 76
+          },
+          "f": 1,
+          "h": -1,
+          "later": {
+            "full_x": 3,
+            "full_y": 0,
+            "pairs": 54,
+            "prefer_x": 16,
+            "prefer_y": 16,
+            "qual_x": 3,
+            "qual_y": 0,
+            "ties": 22
+          },
+          "q": 1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 3.0,
+            "F_per100": 5.555556,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 3.0,
+            "Q_per100": 5.555556,
+            "R": 1.5,
+            "R_per100": 2.777778,
+            "benefit": 3.0,
+            "delta": 3.0,
+            "harm": 0.0,
+            "n": 54,
+            "points": 5.555556
+          },
+          "x": "g05-yam",
+          "y": "molmoact2-yam"
+        },
+        {
+          "early": {
+            "full_x": 13,
+            "full_y": 4,
+            "pairs": 272,
+            "prefer_x": 110,
+            "prefer_y": 115,
+            "qual_x": 13,
+            "qual_y": 4,
+            "ties": 47
+          },
+          "f": 1,
+          "h": -1,
+          "later": {
+            "full_x": 2,
+            "full_y": 0,
+            "pairs": 42,
+            "prefer_x": 17,
+            "prefer_y": 18,
+            "qual_x": 2,
+            "qual_y": 0,
+            "ties": 7
+          },
+          "q": 1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 2.0,
+            "F_per100": 4.761905,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 2.0,
+            "Q_per100": 4.761905,
+            "R": 1.0,
+            "R_per100": 2.380952,
+            "benefit": 2.0,
+            "delta": 2.0,
+            "harm": 0.0,
+            "n": 42,
+            "points": 4.761905
+          },
+          "x": "g05-yam",
+          "y": "pi05-yam"
+        },
+        {
+          "early": {
+            "full_x": 0,
+            "full_y": 4,
+            "pairs": 254,
+            "prefer_x": 43,
+            "prefer_y": 162,
+            "qual_x": 0,
+            "qual_y": 4,
+            "ties": 49
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 1,
+            "pairs": 46,
+            "prefer_x": 3,
+            "prefer_y": 33,
+            "qual_x": 0,
+            "qual_y": 1,
+            "ties": 10
+          },
+          "q": -1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 1.0,
+            "F_per100": 2.173913,
+            "H": 1.0,
+            "H_per100": 2.173913,
+            "Q": 1.0,
+            "Q_per100": 2.173913,
+            "R": 0.5,
+            "R_per100": 1.086957,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 46,
+            "points": 0.0
+          },
+          "x": "groot-n17-yam",
+          "y": "lingbot-vla-v2-6b-yam"
+        },
+        {
+          "early": {
+            "full_x": 0,
+            "full_y": 11,
+            "pairs": 273,
+            "prefer_x": 98,
+            "prefer_y": 130,
+            "qual_x": 0,
+            "qual_y": 11,
+            "ties": 45
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 0,
+            "pairs": 54,
+            "prefer_x": 14,
+            "prefer_y": 26,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 14
+          },
+          "q": -1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 54,
+            "points": 0.0
+          },
+          "x": "groot-n17-yam",
+          "y": "molmoact2-yam"
+        },
+        {
+          "early": {
+            "full_x": 0,
+            "full_y": 5,
+            "pairs": 269,
+            "prefer_x": 94,
+            "prefer_y": 106,
+            "qual_x": 0,
+            "qual_y": 5,
+            "ties": 69
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 4,
+            "pairs": 46,
+            "prefer_x": 5,
+            "prefer_y": 28,
+            "qual_x": 0,
+            "qual_y": 4,
+            "ties": 13
+          },
+          "q": -1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 4.0,
+            "F_per100": 8.695652,
+            "H": 4.0,
+            "H_per100": 8.695652,
+            "Q": 4.0,
+            "Q_per100": 8.695652,
+            "R": 2.0,
+            "R_per100": 4.347826,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 46,
+            "points": 0.0
+          },
+          "x": "groot-n17-yam",
+          "y": "pi05-yam"
+        },
+        {
+          "early": {
+            "full_x": 6,
+            "full_y": 8,
+            "pairs": 272,
+            "prefer_x": 171,
+            "prefer_y": 72,
+            "qual_x": 6,
+            "qual_y": 8,
+            "ties": 29
+          },
+          "f": -1,
+          "h": 1,
+          "later": {
+            "full_x": 5,
+            "full_y": 0,
+            "pairs": 49,
+            "prefer_x": 37,
+            "prefer_y": 7,
+            "qual_x": 5,
+            "qual_y": 0,
+            "ties": 5
+          },
+          "q": -1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 5.0,
+            "H_per100": 10.204082,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 2.5,
+            "R_per100": 5.102041,
+            "benefit": 0.0,
+            "delta": -5.0,
+            "harm": 5.0,
+            "n": 49,
+            "points": -10.204082
+          },
+          "x": "lingbot-vla-v2-6b-yam",
+          "y": "molmoact2-yam"
+        },
+        {
+          "early": {
+            "full_x": 10,
+            "full_y": 6,
+            "pairs": 262,
+            "prefer_x": 163,
+            "prefer_y": 58,
+            "qual_x": 10,
+            "qual_y": 6,
+            "ties": 41
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 0,
+            "full_y": 0,
+            "pairs": 42,
+            "prefer_x": 18,
+            "prefer_y": 13,
+            "qual_x": 0,
+            "qual_y": 0,
+            "ties": 11
+          },
+          "q": 1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 42,
+            "points": 0.0
+          },
+          "x": "lingbot-vla-v2-6b-yam",
+          "y": "pi05-yam"
+        },
+        {
+          "early": {
+            "full_x": 8,
+            "full_y": 5,
+            "pairs": 277,
+            "prefer_x": 115,
+            "prefer_y": 108,
+            "qual_x": 8,
+            "qual_y": 5,
+            "ties": 54
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 0,
+            "full_y": 1,
+            "pairs": 49,
+            "prefer_x": 13,
+            "prefer_y": 25,
+            "qual_x": 0,
+            "qual_y": 1,
+            "ties": 11
+          },
+          "q": 1,
+          "robot": "bimanual-yam",
+          "score": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.5,
+            "R_per100": 1.020408,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 49,
+            "points": 0.0
+          },
+          "x": "molmoact2-yam",
+          "y": "pi05-yam"
+        },
+        {
+          "early": {
+            "full_x": 25,
+            "full_y": 7,
+            "pairs": 342,
+            "prefer_x": 192,
+            "prefer_y": 83,
+            "qual_x": 25,
+            "qual_y": 7,
+            "ties": 67
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 7,
+            "full_y": 5,
+            "pairs": 83,
+            "prefer_x": 46,
+            "prefer_y": 25,
+            "qual_x": 7,
+            "qual_y": 5,
+            "ties": 12
+          },
+          "q": 1,
+          "robot": "franka",
+          "score": {
+            "F": 7.0,
+            "F_per100": 8.433735,
+            "H": 7.0,
+            "H_per100": 8.433735,
+            "Q": 7.0,
+            "Q_per100": 8.433735,
+            "R": 6.0,
+            "R_per100": 7.228916,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 83,
+            "points": 0.0
+          },
+          "x": "g05-droid",
+          "y": "gr00t-n17-droid"
+        },
+        {
+          "early": {
+            "full_x": 35,
+            "full_y": 3,
+            "pairs": 342,
+            "prefer_x": 215,
+            "prefer_y": 71,
+            "qual_x": 35,
+            "qual_y": 3,
+            "ties": 56
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 6,
+            "full_y": 3,
+            "pairs": 86,
+            "prefer_x": 50,
+            "prefer_y": 27,
+            "qual_x": 6,
+            "qual_y": 3,
+            "ties": 9
+          },
+          "q": 1,
+          "robot": "franka",
+          "score": {
+            "F": 6.0,
+            "F_per100": 6.976744,
+            "H": 6.0,
+            "H_per100": 6.976744,
+            "Q": 6.0,
+            "Q_per100": 6.976744,
+            "R": 4.5,
+            "R_per100": 5.232558,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 86,
+            "points": 0.0
+          },
+          "x": "g05-droid",
+          "y": "lingbot-vla-v2-6b-droid"
+        },
+        {
+          "early": {
+            "full_x": 46,
+            "full_y": 45,
+            "pairs": 359,
+            "prefer_x": 158,
+            "prefer_y": 153,
+            "qual_x": 46,
+            "qual_y": 45,
+            "ties": 48
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 4,
+            "full_y": 15,
+            "pairs": 86,
+            "prefer_x": 28,
+            "prefer_y": 53,
+            "qual_x": 4,
+            "qual_y": 15,
+            "ties": 5
+          },
+          "q": 1,
+          "robot": "franka",
+          "score": {
+            "F": 4.0,
+            "F_per100": 4.651163,
+            "H": 4.0,
+            "H_per100": 4.651163,
+            "Q": 4.0,
+            "Q_per100": 4.651163,
+            "R": 9.5,
+            "R_per100": 11.046512,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 86,
+            "points": 0.0
+          },
+          "x": "g05-droid",
+          "y": "molmoact2-droid"
+        },
+        {
+          "early": {
+            "full_x": 7,
+            "full_y": 1,
+            "pairs": 153,
+            "prefer_x": 60,
+            "prefer_y": 47,
+            "qual_x": 7,
+            "qual_y": 1,
+            "ties": 46
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 31,
+            "full_y": 2,
+            "pairs": 285,
+            "prefer_x": 199,
+            "prefer_y": 46,
+            "qual_x": 31,
+            "qual_y": 2,
+            "ties": 40
+          },
+          "q": 1,
+          "robot": "franka",
+          "score": {
+            "F": 31.0,
+            "F_per100": 10.877193,
+            "H": 31.0,
+            "H_per100": 10.877193,
+            "Q": 31.0,
+            "Q_per100": 10.877193,
+            "R": 16.5,
+            "R_per100": 5.789474,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 285,
+            "points": 0.0
+          },
+          "x": "g05-droid",
+          "y": "pi05-droid"
+        },
+        {
+          "early": {
+            "full_x": 1,
+            "full_y": 2,
+            "pairs": 339,
+            "prefer_x": 91,
+            "prefer_y": 121,
+            "qual_x": 1,
+            "qual_y": 2,
+            "ties": 127
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 1,
+            "full_y": 1,
+            "pairs": 78,
+            "prefer_x": 23,
+            "prefer_y": 38,
+            "qual_x": 1,
+            "qual_y": 1,
+            "ties": 17
+          },
+          "q": -1,
+          "robot": "franka",
+          "score": {
+            "F": 1.0,
+            "F_per100": 1.282051,
+            "H": 1.0,
+            "H_per100": 1.282051,
+            "Q": 1.0,
+            "Q_per100": 1.282051,
+            "R": 1.0,
+            "R_per100": 1.282051,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 78,
+            "points": 0.0
+          },
+          "x": "gr00t-n17-droid",
+          "y": "lingbot-vla-v2-6b-droid"
+        },
+        {
+          "early": {
+            "full_x": 4,
+            "full_y": 63,
+            "pairs": 315,
+            "prefer_x": 41,
+            "prefer_y": 239,
+            "qual_x": 4,
+            "qual_y": 63,
+            "ties": 35
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 28,
+            "pairs": 104,
+            "prefer_x": 9,
+            "prefer_y": 91,
+            "qual_x": 0,
+            "qual_y": 28,
+            "ties": 4
+          },
+          "q": -1,
+          "robot": "franka",
+          "score": {
+            "F": 28.0,
+            "F_per100": 26.923077,
+            "H": 28.0,
+            "H_per100": 26.923077,
+            "Q": 28.0,
+            "Q_per100": 26.923077,
+            "R": 14.0,
+            "R_per100": 13.461538,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 104,
+            "points": 0.0
+          },
+          "x": "gr00t-n17-droid",
+          "y": "molmoact2-droid"
+        },
+        {
+          "early": {
+            "full_x": 17,
+            "full_y": 9,
+            "pairs": 258,
+            "prefer_x": 174,
+            "prefer_y": 48,
+            "qual_x": 17,
+            "qual_y": 9,
+            "ties": 36
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 2,
+            "full_y": 0,
+            "pairs": 171,
+            "prefer_x": 94,
+            "prefer_y": 54,
+            "qual_x": 2,
+            "qual_y": 0,
+            "ties": 23
+          },
+          "q": 1,
+          "robot": "franka",
+          "score": {
+            "F": 2.0,
+            "F_per100": 1.169591,
+            "H": 2.0,
+            "H_per100": 1.169591,
+            "Q": 2.0,
+            "Q_per100": 1.169591,
+            "R": 1.0,
+            "R_per100": 0.584795,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 171,
+            "points": 0.0
+          },
+          "x": "gr00t-n17-droid",
+          "y": "pi05-droid"
+        },
+        {
+          "early": {
+            "full_x": 1,
+            "full_y": 43,
+            "pairs": 340,
+            "prefer_x": 44,
+            "prefer_y": 242,
+            "qual_x": 1,
+            "qual_y": 43,
+            "ties": 54
+          },
+          "f": -1,
+          "h": -1,
+          "later": {
+            "full_x": 0,
+            "full_y": 23,
+            "pairs": 86,
+            "prefer_x": 6,
+            "prefer_y": 71,
+            "qual_x": 0,
+            "qual_y": 23,
+            "ties": 9
+          },
+          "q": -1,
+          "robot": "franka",
+          "score": {
+            "F": 23.0,
+            "F_per100": 26.744186,
+            "H": 23.0,
+            "H_per100": 26.744186,
+            "Q": 23.0,
+            "Q_per100": 26.744186,
+            "R": 11.5,
+            "R_per100": 13.372093,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 86,
+            "points": 0.0
+          },
+          "x": "lingbot-vla-v2-6b-droid",
+          "y": "molmoact2-droid"
+        },
+        {
+          "early": {
+            "full_x": 3,
+            "full_y": 2,
+            "pairs": 152,
+            "prefer_x": 73,
+            "prefer_y": 29,
+            "qual_x": 3,
+            "qual_y": 2,
+            "ties": 50
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 6,
+            "full_y": 4,
+            "pairs": 290,
+            "prefer_x": 142,
+            "prefer_y": 67,
+            "qual_x": 6,
+            "qual_y": 4,
+            "ties": 81
+          },
+          "q": 1,
+          "robot": "franka",
+          "score": {
+            "F": 6.0,
+            "F_per100": 2.068966,
+            "H": 6.0,
+            "H_per100": 2.068966,
+            "Q": 6.0,
+            "Q_per100": 2.068966,
+            "R": 5.0,
+            "R_per100": 1.724138,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 290,
+            "points": 0.0
+          },
+          "x": "lingbot-vla-v2-6b-droid",
+          "y": "pi05-droid"
+        },
+        {
+          "early": {
+            "full_x": 56,
+            "full_y": 2,
+            "pairs": 215,
+            "prefer_x": 167,
+            "prefer_y": 24,
+            "qual_x": 56,
+            "qual_y": 2,
+            "ties": 24
+          },
+          "f": 1,
+          "h": 1,
+          "later": {
+            "full_x": 55,
+            "full_y": 4,
+            "pairs": 220,
+            "prefer_x": 185,
+            "prefer_y": 21,
+            "qual_x": 55,
+            "qual_y": 4,
+            "ties": 14
+          },
+          "q": 1,
+          "robot": "franka",
+          "score": {
+            "F": 55.0,
+            "F_per100": 25.0,
+            "H": 55.0,
+            "H_per100": 25.0,
+            "Q": 55.0,
+            "Q_per100": 25.0,
+            "R": 29.5,
+            "R_per100": 13.409091,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 220,
+            "points": 0.0
+          },
+          "x": "molmoact2-droid",
+          "y": "pi05-droid"
+        }
+      ],
+      "robots": {
+        "bimanual-yam": {
+          "F": 13.0,
+          "F_per100": 2.725367,
+          "H": 10.0,
+          "H_per100": 2.096436,
+          "Q": 13.0,
+          "Q_per100": 2.725367,
+          "R": 9.5,
+          "R_per100": 1.991614,
+          "benefit": 8.0,
+          "delta": 3.0,
+          "harm": 5.0,
+          "n": 477,
+          "points": 0.628931
+        },
+        "franka": {
+          "F": 163.0,
+          "F_per100": 10.946944,
+          "H": 163.0,
+          "H_per100": 10.946944,
+          "Q": 163.0,
+          "Q_per100": 10.946944,
+          "R": 98.5,
+          "R_per100": 6.615178,
+          "benefit": 0.0,
+          "delta": 0.0,
+          "harm": 0.0,
+          "n": 1489,
+          "points": 0.0
+        },
+        "so101": {
+          "delta": null,
+          "n": 0,
+          "points": null
+        }
+      },
+      "sensitivity": {
+        "by_site": {
+          "FrodoBots": {
+            "F": 176.0,
+            "F_per100": 9.161895,
+            "H": 173.0,
+            "H_per100": 9.005726,
+            "Q": 176.0,
+            "Q_per100": 9.161895,
+            "R": 108.0,
+            "R_per100": 5.622072,
+            "benefit": 8.0,
+            "delta": 3.0,
+            "harm": 5.0,
+            "n": 1921,
+            "points": 0.156169
+          },
+          "NUS": {
+            "F": 0.0,
+            "F_per100": 0.0,
+            "H": 0.0,
+            "H_per100": 0.0,
+            "Q": 0.0,
+            "Q_per100": 0.0,
+            "R": 0.0,
+            "R_per100": 0.0,
+            "benefit": 0.0,
+            "delta": 0.0,
+            "harm": 0.0,
+            "n": 45,
+            "points": 0.0
+          }
+        },
+        "cluster_band": [
+          -0.700188,
+          1.188982
+        ],
+        "clusters": 23,
+        "largest_cluster": 978,
+        "leave_cluster": [
+          -0.176263,
+          0.333704
+        ],
+        "leave_matchup": [
+          0.0,
+          0.417319
+        ],
+        "matchup_weighted": 0.322602,
+        "robot_weighted": 0.314465,
+        "unseen": {
+          "F": 151.0,
+          "F_per100": 9.303758,
+          "H": 151.0,
+          "H_per100": 9.303758,
+          "Q": 151.0,
+          "Q_per100": 9.303758,
+          "R": 92.0,
+          "R_per100": 5.668515,
+          "benefit": 4.0,
+          "delta": 0.0,
+          "harm": 4.0,
+          "n": 1623,
+          "points": 0.0
+        }
+      }
+    }
+  ]
+}
