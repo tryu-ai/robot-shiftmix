@@ -2,6 +2,8 @@
 
 **[Try the task mixer ↗](https://tryu-ai.github.io/robot-shiftmix/#en)** · [中文体验](https://tryu-ai.github.io/robot-shiftmix/#zh)
 
+**[Up nine. Lost thirteen.](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/)** Two public LeRobot reports go from 73 to 82 successes out of 100. On matching task, seed and episode index, 22 trials improved and 13 went the other way. [Compare your own eval_info.json files](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/#mine), [test a different key](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/#tie) or [use the CLI](starts/pairs/README.md). [Reports and 400 resets](starts/pairs/study/README.md)
+
 **[Same seed, same state, different scene?](https://tryu-ai.github.io/robot-shiftmix/starts/)** In 80 paired LIBERO-PRO starts, 37 matched on settled state bytes. The main camera changed in 33 of those 37. [Compare two PNGs](https://tryu-ai.github.io/robot-shiftmix/starts/#png), [reconcile two logs with a plan](https://tryu-ai.github.io/robot-shiftmix/starts/#logs) or [try the Python kit](starts/README.md) before loading a policy. [Evidence and limits](starts/study/README.md)
 
 **[Would one win be enough?](https://tryu-ai.github.io/robot-shiftmix/tries/)** Two robot designers each cleared 8 of the same 11 courses. Requiring all three records to show success leaves 6 and 8. Inspect [188 real trials](https://tryu-ai.github.io/robot-shiftmix/tries/#all), check your own table, or separate [first successes from handoffs](https://tryu-ai.github.io/robot-shiftmix/tries/#flow). [Cohorts and limits](tries/study/README.md) · [RoboBuilder credit](tries/NOTICE)

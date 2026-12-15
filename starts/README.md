@@ -2,6 +2,8 @@
 
 **[Compare two PNGs](https://tryu-ai.github.io/robot-shiftmix/starts/#png) · [Check paired logs](https://tryu-ai.github.io/robot-shiftmix/starts/#logs) · [Find a task](https://tryu-ai.github.io/robot-shiftmix/starts/#banks) · [Download the Python kit](https://tryu-ai.github.io/robot-shiftmix/starts/startcheck.zip) · [中文](README.zh.md)**
 
+Already have two LeRobot `eval_info.json` files? [Trial Pairs](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/#mine) locates gains and losses and flags missing trial IDs. See [400 independent resets](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/#probe) on the LeRobot wrapper.
+
 Same task, same seed, same settled state bytes. The stove is 15.62 mm away from its first position. The main view differs at 7,590 of 65,536 pixels. [Move the threshold](https://tryu-ai.github.io/robot-shiftmix/starts/#first) or inspect a separate [nine-pixel counterexample](https://tryu-ai.github.io/robot-shiftmix/starts/#tiny).
 
 If you are comparing two policies, save what each saw **before its first action**. These checks work without a model. You can run them before spending time on a full evaluation.

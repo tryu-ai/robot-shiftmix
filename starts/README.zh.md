@@ -2,6 +2,8 @@
 
 **[比两张 PNG](https://tryu-ai.github.io/robot-shiftmix/starts/zh/#png) · [核对两份清单](https://tryu-ai.github.io/robot-shiftmix/starts/zh/#logs) · [查任务](https://tryu-ai.github.io/robot-shiftmix/starts/zh/#banks) · [下载 Python 工具包](https://tryu-ai.github.io/robot-shiftmix/starts/startcheck.zip) · [English](README.md)**
 
+如果已有两份 LeRobot `eval_info.json`，可用 [Trial Pairs](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/zh/#mine) 定位哪些试次从成功变为失败，检查缺失的编号。另有 [LeRobot 环境的 400 次独立启动记录](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/zh/#probe)。
+
 任务、种子、稳定后的状态向量全都相同，两次开局的灶台却相差 15.62 毫米。主画面 65,536 个像素里，有 7,590 个值不同。[拖动阈值看差异](https://tryu-ai.github.io/robot-shiftmix/starts/zh/#first)，也看看[只差九个像素的反例](https://tryu-ai.github.io/robot-shiftmix/starts/zh/#tiny)。
 
 比较两个策略前，先留下**各自第一次出手前**看到的画面。可以在加载模型之前做这一步。

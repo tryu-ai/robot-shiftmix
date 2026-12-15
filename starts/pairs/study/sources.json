@@ -1,0 +1,38 @@
+{
+  "cases": {
+    "nine": [
+      86,
+      87
+    ],
+    "tie": [
+      83,
+      87
+    ],
+    "old": [
+      44,
+      42
+    ]
+  },
+  "files": {
+    "42": {
+      "source": "https://github.com/athorneak13/adam-vla-libero/blob/7481b93ad88a55071bcb4b04c78abf322ba859c8/results/raw/lora-checks/040000/eval_info.json",
+      "blob": "f9cc88c7baa3da2b646f90c9bbd038687b93c41e"
+    },
+    "44": {
+      "source": "https://github.com/athorneak13/adam-vla-libero/blob/7481b93ad88a55071bcb4b04c78abf322ba859c8/results/raw/lora-checks/025000/eval_info.json",
+      "blob": "e1025ebe37d77e570fe14bed6ed8a19257a406ff"
+    },
+    "83": {
+      "source": "https://github.com/exploreanand/smolvla-libero/blob/e99d0241709a591848c9f870c185036263aa1b39/results/ours_eval/ours_nas1_seed3000/eval_info.json",
+      "blob": "921cda7d4097ce92e930ecad050b0104772883cf"
+    },
+    "86": {
+      "source": "https://github.com/exploreanand/smolvla-libero/blob/e99d0241709a591848c9f870c185036263aa1b39/results/ours_l40s/oursL40S_nas1_seed1000/eval_info.json",
+      "blob": "029f3d1221f399de66782ef1f2cefc6480260d20"
+    },
+    "87": {
+      "source": "https://github.com/exploreanand/smolvla-libero/blob/e99d0241709a591848c9f870c185036263aa1b39/results/ours_l40s/oursL40S_nas10_seed1000/eval_info.json",
+      "blob": "26b49fe8da9823a0b0f8e9634e062d1fbf3985d8"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+<section class="evidence" id="probe" aria-labelledby="probe-title">
+ <div class="kicker">02　/　LIBERO-SPATIAL　·　[[400 次独立启动|400 FRESH STARTS]]</div>
+ <h2 id="probe-title">[[种子相同，画面就相同吗？|Does the same seed give the same view?]]</h2>
+ <p class="sub">[[用 LeRobot 直接启动 10 个任务，每个取 10 个起点。每个起点都做一次基准，再分别原样重复、只改种子、只换初始状态行。看主相机第一帧有多少对发生变化。|Ten tasks, ten starts each. For every reference we ran three fresh resets in LeRobot. We kept both inputs, changed only the seed or changed only the initial state row. Then we checked the first returned main camera frame.]]</p>
+ <div class="radio" role="group" aria-label="[[主相机差异阈值|Main camera threshold]]">
+ <button id="one" type="button" aria-pressed="true">[[忽略一级色差|Ignore one level]]</button><button id="exact" type="button" aria-pressed="false">[[逐像素精确比对|Exact pixels]]</button>
+ </div>
+ <div class="maps" id="map-list" aria-live="polite">
+ @MAPS@
+ </div>
+ <p id="reading" class="small"></p>
+ <p class="note">[[只改种子时，100 对里的固定物体位姿都变了，其中 42 对的稳定后状态向量仍逐字节相同。只换状态行时，固定物体位姿都没变，但画面全部改变。|Changing only the seed changed fixture poses in all 100 pairs. In 42, the settled state vectors still matched byte for byte. Changing only the initial row left fixture poses unchanged and changed every camera pair.]]</p>
+ <p class="sub">[[这是另做的重置实验。报告里没有原始开局画面，无法反推它们当时看到了什么。建议下一轮记下任务版本、种子、实际加载的状态行和第一帧指纹。|This is a separate reset experiment. The report counts cannot tell us what the original runs saw. For the next run, record the task revision, seed, loaded row and first-frame fingerprint.]]</p>
+ <div class="actions"><a class="btn primary" href="@PARENT@#tools">[[核对两张 PNG 与开局清单|Check PNGs and start logs]] ↗</a><a href="@STUDY@">[[复算数据与限制|Reproduction and limits]] ↗</a></div>
+ <details class="help"><summary>[[如何读取这些数字|How to read these counts]]</summary>
+ <p>[[每个视图都是 256 × 256。图只呈现任务 0、序号 0 的通道最大绝对差，亮色代表变化，图下是该例的变化像素数。卡片大数字统计全部 100 对中至少一个像素超过所选阈值的对数。|Each 256 × 256 map shows maximum absolute RGB channel differences for task 0, slot 0 only. Brighter means more change. The caption counts changed pixels for that example. The large count covers all 100 pairs with any pixel above the selected threshold.]]</p>
+ <p>[[使用 LeRobot <code>56d1c5b</code> 的 <code>LiberoEnv</code>，hf-libero 0.1.5，开启初始状态和硬重置，等待 10 步。每次在新进程中只重置一次。对序号 i，基准为种子 1000+i、状态行 i。另两组分别改为 3000+i 或 (i+1) mod 10。未运行策略，也未测试真实机器人。|LeRobot <code>56d1c5b</code> with <code>LiberoEnv</code>, hf-libero 0.1.5, hard reset, initial states enabled and ten settling steps. One reset per fresh process. Slot i uses seed 1000+i and row i. We replace the seed with 3000+i or the row with (i+1) mod 10. No policy evaluation or robot hardware.]]</p>
+ <p><a href="@ADAPTER@">[[环境源码|Environment source]] ↗</a>　<a href="@EVAL@">[[评测报告字段|Report fields]] ↗</a>　<a href="@PLAN@">[[本地实验计划|Local study plan]] ↗</a></p>
+ </details>
+ </section>

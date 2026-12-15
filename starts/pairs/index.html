@@ -1,0 +1,2714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'sha256-/T0GNLIRePFlRn3ebIvM6AUvqTcQ5mAWDbFhfba+iqI='; script-src 'sha256-6+2oA8loNmVJw5XzD1cV0fwW2AxVmBriLG1AILFIUpE='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Up nine. Lost thirteen. Compare two LeRobot eval_info.json files · Trial Pairs</title>
+<meta name="description" content="Reconcile gains and losses across two LeRobot reports. Check seeds, episode indices, missing keys and the limits of older logs. Offline CSV export.">
+<meta property="og:title" content="Up nine. Lost thirteen.">
+<meta property="og:image" content="https://tryu-ai.github.io/robot-shiftmix/starts/pairs/cover.png">
+<meta property="og:image:alt" content="100 matched keys. 60 kept, 22 gained, 13 lost and 5 missed both times.">
+<meta property="og:description" content="Find the switches hidden in two success rates, locally in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tryu-ai.github.io/robot-shiftmix/starts/pairs/">
+<link rel="canonical" href="https://tryu-ai.github.io/robot-shiftmix/starts/pairs/">
+<link rel="alternate" hreflang="en" href="https://tryu-ai.github.io/robot-shiftmix/starts/pairs/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tryu-ai.github.io/robot-shiftmix/starts/pairs/zh/">
+<link rel="icon" href="data:,">
+<style>:root {
+  --night: #092323;
+  --glass: #143334;
+  --ink: #102c2b;
+  --line: #d2ded7;
+  --inset: #355150;
+  --muted: #506764;
+  --sea: #006457;
+  --lime: #d5fc72;
+  --mint: #92f0d6;
+  --pap: #f6f8f2;
+  --white: #ffffff;
+  --coral: #ffac91;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  background: var(--pap);
+  color: var(--ink);
+  scroll-padding-top: 20px;
+}
+body {
+  margin: 0;
+  font:
+    16px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei",
+    Arial,
+    sans-serif;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+  font-variant-numeric: tabular-nums;
+}
+body:lang(zh) {
+  line-height: 1.72;
+}
+a {
+  color: var(--sea);
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+select,
+.btn,
+.drop,
+summary {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+button,
+select,
+.btn {
+  padding: 11px 18px;
+  min-height: 44px;
+  line-height: 1.25;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid #b3c5be;
+  border-radius: 10px;
+  font-weight: 620;
+  font-size: 15px;
+}
+button:not(:disabled):hover,
+select:hover,
+.drop:hover,
+.drop.over {
+  border-color: var(--sea);
+  box-shadow: 0 0 0 1px var(--sea);
+}
+button:active:not(:disabled),
+.btn:active {
+  transform: translateY(1px);
+}
+button:focus-visible,
+select:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+.scroller:focus-visible,
+.drop:focus-within {
+  outline: 3px solid #14897e;
+  outline-offset: 4px;
+}
+.dark a:focus-visible,
+.dark summary:focus-visible,
+.dark .scroller:focus-visible {
+  outline-color: var(--lime);
+}
+p,
+h1,
+h2,
+h3,
+ul,
+figure {
+  margin: 0;
+}
+code,
+.kicker {
+  font-family: var(--mono);
+}
+code {
+  font-size: 0.93em;
+}
+.skip {
+  position: absolute;
+  z-index: 10;
+  top: -100px;
+  left: 10px;
+  background: white;
+  padding: 12px;
+}
+.skip:focus {
+  top: 10px;
+}
+.wrap {
+  width: min(1140px, 91%);
+  margin: auto;
+}
+.dark {
+  color: #f8fff9;
+  background: var(--night);
+}
+.dark a {
+  color: inherit;
+}
+header,
+nav,
+.brand,
+.actions,
+.bar,
+.hero-foot,
+.edge,
+.buttons,
+.settings,
+footer,
+.radio,
+#choices {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+header,
+.bar,
+.hero-foot,
+.edge,
+footer {
+  justify-content: space-between;
+}
+header {
+  height: 78px;
+  border-bottom: 1px solid var(--inset);
+}
+nav {
+  gap: 26px;
+  color: #d5e3de;
+  font-size: 15px;
+}
+header a,
+.btn,
+#choices a {
+  text-decoration: none;
+}
+nav a:hover,
+.dark a:hover {
+  color: var(--lime);
+}
+#lang {
+  border: 1px solid #50726e;
+  border-radius: 24px;
+  min-width: 72px;
+  text-align: center;
+  padding: 5px 15px;
+}
+.brand {
+  gap: 11px;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+.brand span {
+  display: grid;
+  grid-template-columns: repeat(2, 11px);
+  grid-auto-rows: 11px;
+  gap: 3px;
+}
+.brand i {
+  border-radius: 3px;
+  background: var(--lime);
+}
+.brand i:nth-child(2) {
+  background: var(--coral);
+}
+.brand i:nth-child(3) {
+  background: var(--mint);
+}
+.brand i:nth-child(4) {
+  background: transparent;
+  border: 2px solid #7d9e9a;
+}
+#choices {
+  margin: 36px auto 8px;
+  gap: 6px;
+  display: inline-flex;
+  padding: 5px;
+  border-radius: 14px;
+  background: #173738;
+}
+#choices a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 8px 18px;
+  min-height: 42px;
+  border-radius: 10px;
+  color: #cae1de;
+  font-weight: 650;
+  font-size: 15px;
+}
+#choices small,
+.edge,
+.legend strong,
+.interval,
+.stats strong,
+.stats span,
+.maps strong {
+  font-family: var(--mono);
+}
+#choices small {
+  font-size: 12px;
+  opacity: 0.83;
+}
+#choices a[aria-current="true"] {
+  background: var(--lime);
+  color: var(--ink);
+}
+#choices a[aria-current="false"]:hover {
+  background: #285354;
+}
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+  align-items: center;
+  padding: 16px 0 38px;
+}
+.lead {
+  padding-top: 8px;
+}
+.kicker {
+  font-size: 13px;
+  font-weight: 680;
+  color: var(--sea);
+  letter-spacing: 0.065em;
+}
+.lead .kicker {
+  color: var(--mint);
+}
+h1 {
+  font-size: clamp(55px, 5.75vw, 80px);
+  line-height: 1.05;
+  letter-spacing: -0.031em;
+  font-weight: 710;
+  margin: 18px 0 20px;
+}
+h1:lang(zh) {
+  font-size: clamp(44px, 4.85vw, 68px);
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+}
+em {
+  color: var(--coral);
+  font-style: normal;
+}
+#explain {
+  font-size: clamp(17px, 1.41vw, 20px);
+  color: #c8ded9;
+  max-width: 47ch;
+  min-height: 4.8em;
+}
+.actions {
+  margin-top: 26px;
+  gap: 22px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 15px 22px;
+  font-size: 16px;
+}
+a.bright {
+  background: var(--lime);
+  color: var(--night);
+  border-color: var(--lime);
+}
+a.bright:hover {
+  background: #e8ffa7;
+  color: var(--night);
+  border-color: #e8ffa7;
+}
+#reason {
+  color: #e8f1ef;
+  font-size: 15px;
+}
+#visual {
+  background: var(--glass);
+  border: 1px solid var(--inset);
+  padding: 20px 26px;
+  border-radius: 22px;
+}
+.edge {
+  color: #d7eee9;
+  font-size: 14px;
+  gap: 8px;
+}
+.edge strong {
+  color: var(--lime);
+  font-size: 17px;
+}
+.edge.low {
+  color: #b6d1cc;
+  font:
+    13px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    Arial,
+    sans-serif;
+  margin-top: 0;
+}
+#source {
+  display: flex;
+  gap: 16px;
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: 14px;
+}
+#source a {
+  padding: 3px 0;
+  text-decoration: none;
+}
+#graph {
+  margin: 14px auto;
+  border-block: 1px solid #3b5656;
+  padding: 22px 0;
+}
+.matrix {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  align-items: center;
+  gap: 8%;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  aspect-ratio: 1;
+}
+.tiles i,
+.mark {
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  line-height: 1;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 14px;
+  color: #092c29;
+}
+.tiles i {
+  font-size: clamp(11px, 1.18vw, 16px);
+}
+.kept {
+  background: var(--mint);
+}
+.gained {
+  background: var(--lime);
+}
+.lost {
+  background: var(--coral);
+}
+.tiles .missed,
+.mark.missed {
+  color: var(--white);
+  background: #46615e;
+}
+.mark {
+  width: 22px;
+  height: 22px;
+}
+.legend {
+  list-style: none;
+  padding: 0;
+}
+.legend li {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+}
+.legend li + li {
+  border-top: 1px solid var(--inset);
+}
+.legend strong {
+  font-size: 24px;
+  letter-spacing: -0.045em;
+}
+.legend span {
+  font-size: 15px;
+}
+.intervals {
+  aspect-ratio: 1.83;
+  display: grid;
+  gap: 8px;
+}
+.interval {
+  display: grid;
+  grid-template-columns: 32px 1fr 52px;
+  gap: 12px;
+  align-items: center;
+}
+.interval > span + span {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 7px;
+}
+.interval i {
+  background: #314e4d;
+  border-radius: 5px;
+  height: 18px;
+}
+.interval i.possible {
+  background: var(--coral);
+}
+.interval strong {
+  text-align: right;
+}
+.hero-foot {
+  border-top: 1px solid var(--inset);
+  padding-top: 20px;
+  color: #b7cfcb;
+  font-size: 15px;
+}
+.hero-foot a {
+  color: var(--lime);
+}
+#case-detail {
+  padding: 8px 0 24px;
+  color: #c9deda;
+  font-size: 14px;
+}
+#case-detail summary {
+  width: fit-content;
+}
+#case-detail p {
+  margin: 12px 0;
+}
+summary {
+  font-weight: 630;
+  padding: 8px 0;
+}
+noscript {
+  display: block;
+  padding: 22px;
+}
+h2 {
+  font-size: clamp(32px, 3.7vw, 48px);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  margin-top: 10px;
+}
+h2:lang(zh) {
+  letter-spacing: -0.033em;
+  line-height: 1.32;
+}
+h3 {
+  font-size: 22px;
+  letter-spacing: -0.025em;
+}
+.tool,
+.evidence {
+  padding: 62px 0;
+  border-bottom: 1px solid var(--line);
+}
+.bar {
+  align-items: flex-end;
+}
+.buttons {
+  gap: 10px;
+}
+button.primary,
+.btn.primary,
+.radio button[aria-pressed="true"] {
+  color: white;
+  background: var(--sea);
+  border-color: var(--sea);
+}
+button.primary:hover,
+.btn.primary:hover {
+  background: #004c43;
+}
+.sub {
+  max-width: 78ch;
+  color: var(--muted);
+  margin-top: 14px;
+  font-size: 17px;
+}
+.files {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin: 25px 0 20px;
+}
+.drop {
+  background: white;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 22px 24px;
+  gap: 18px;
+  border: 1.5px dashed #7c9c8e;
+  border-radius: 16px;
+  align-self: stretch;
+  overflow: hidden;
+}
+.drop input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.drop strong,
+.drop > span > span {
+  display: block;
+}
+.drop > span > span {
+  color: var(--muted);
+  font-size: 15px;
+}
+.drop > span {
+  min-width: 0;
+}
+.drop b {
+  font: 700 22px var(--mono);
+  background: #e8f1eb;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  flex: none;
+}
+.drop.ready,
+.drop.over {
+  border: 1.5px solid var(--sea);
+  background: #edf9e8;
+}
+.ready b {
+  background: var(--sea);
+  color: white;
+}
+#swap {
+  padding: 6px;
+  height: 48px;
+  font-size: 23px;
+  border-radius: 50%;
+}
+.settings {
+  gap: 12px;
+}
+.settings label {
+  font-weight: 630;
+}
+.settings select {
+  max-width: 100%;
+  padding-right: 25px;
+  cursor: pointer;
+}
+#hint,
+#status,
+.small {
+  font-size: 14px;
+  color: var(--muted);
+}
+#status:not(:empty),
+.small {
+  margin-top: 18px;
+}
+.note,
+.warn {
+  background: #e0f1eb;
+  padding: 14px 20px;
+  margin-top: 15px;
+  border-left: 4px solid var(--sea);
+  color: #13473c;
+}
+.warn,
+#status.warn {
+  background: #fff0de;
+  border-color: #a7541d;
+  color: #7e3603;
+}
+.help {
+  margin-top: 25px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.help p {
+  max-width: 85ch;
+  margin: 10px 0;
+  color: var(--muted);
+}
+.stats,
+.flat {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+.stats > div {
+  background: var(--night);
+  color: white;
+  padding: 20px;
+  border-radius: 14px;
+}
+.stats strong,
+.maps strong {
+  display: block;
+  font-size: clamp(24px, 2.5vw, 39px);
+  letter-spacing: -0.035em;
+}
+.stats small,
+.stats span {
+  color: #b8d4d0;
+  font-size: 14px;
+}
+.stats span {
+  display: block;
+}
+.stats > div:last-child strong {
+  color: var(--lime);
+}
+.legend.flat li {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 10px 18px;
+  border-radius: 10px;
+}
+.under {
+  margin-top: 34px;
+}
+.scroller {
+  margin: 14px 0;
+  max-height: 390px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+table {
+  width: 100%;
+  font-size: 14px;
+  border-collapse: collapse;
+  white-space: nowrap;
+  background: white;
+}
+th,
+td {
+  text-align: right;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+th:first-child {
+  text-align: left;
+}
+tbody th {
+  font-family: var(--mono);
+  font-weight: 500;
+}
+thead th {
+  background: #e4eee6;
+  position: sticky;
+  top: 0;
+}
+tr:last-child td,
+tr:last-child th {
+  border-bottom: none;
+}
+tbody tr:hover th,
+tbody tr:hover td {
+  background: #f2f8f5;
+}
+.dark .scroller {
+  border-color: var(--inset);
+}
+.dark table {
+  color: #e2f1ef;
+  background: #143334;
+}
+.dark th,
+.dark td {
+  border-color: var(--inset);
+}
+.dark thead th,
+.dark tbody tr:hover td,
+.dark tbody tr:hover th {
+  background: #234a49;
+}
+.radio {
+  gap: 8px;
+  margin: 26px 0 16px;
+}
+.maps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.maps figure {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: white;
+}
+.maps canvas {
+  width: 100%;
+  aspect-ratio: 1;
+  display: block;
+  border-radius: 10px;
+  margin: 10px auto 12px;
+}
+.maps figcaption {
+  color: var(--muted);
+  font-size: 15px;
+}
+.maps strong {
+  color: var(--sea);
+}
+footer {
+  font-size: 14px;
+  color: var(--muted);
+  padding: 28px 0 44px;
+}
+
+@media (max-width: 1050px) {
+  .intro {
+    gap: 4%;
+    grid-template-columns: 0.93fr 1.07fr;
+  }
+  #visual {
+    padding: 16px 18px;
+  }
+  .matrix {
+    gap: 6%;
+    grid-template-columns: 1.35fr 1fr;
+  }
+  .tiles {
+    gap: 3px;
+  }
+  .tiles i {
+    border-radius: 3px;
+  }
+  .legend li {
+    gap: 6px;
+    padding: 8px 0;
+  }
+  .legend strong {
+    font-size: 21px;
+  }
+  .legend span {
+    font-size: 14px;
+  }
+  .actions {
+    gap: 14px;
+  }
+  h1 {
+    font-size: 5.8vw;
+  }
+  .legend.flat li {
+    padding: 10px 12px;
+  }
+}
+@media (max-width: 850px) {
+  .intro {
+    display: block;
+    padding-top: 8px;
+    padding-bottom: 22px;
+  }
+  #visual {
+    margin: 30px auto 0;
+    padding: 22px 26px;
+  }
+  #choices {
+    margin-top: 24px;
+  }
+  header {
+    height: 68px;
+  }
+  .wrap {
+    max-width: 675px;
+  }
+  h1,
+  h1:lang(zh) {
+    font-size: clamp(40px, 8.5vw, 60px);
+  }
+  #explain {
+    min-height: unset;
+    max-width: none;
+  }
+  .legend li {
+    padding: 14px 0;
+    gap: 12px;
+  }
+  .legend strong {
+    font-size: 25px;
+  }
+  .legend span {
+    font-size: 16px;
+  }
+  .tiles i {
+    font-size: 17px;
+    border-radius: 6px;
+  }
+  .tiles {
+    gap: 5px;
+  }
+  .matrix {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 10%;
+  }
+  .actions {
+    margin-top: 20px;
+  }
+  .stats,
+  .flat {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .files {
+    gap: 10px;
+  }
+  .drop {
+    padding: 16px;
+    gap: 12px;
+  }
+  .drop b {
+    width: 36px;
+    height: 40px;
+  }
+  .tool,
+  .evidence {
+    padding: 40px 0;
+  }
+  .maps {
+    gap: 10px;
+  }
+  .maps figure {
+    padding: 14px;
+  }
+  .maps h3 {
+    font-size: 17px;
+  }
+  .maps figcaption {
+    font-size: 13px;
+  }
+  nav {
+    gap: 16px;
+  }
+  .git {
+    display: none;
+  }
+}
+@media (max-width: 610px) {
+  .wrap {
+    width: 91%;
+  }
+  header {
+    gap: 8px;
+  }
+  .brand {
+    font-size: 19px;
+    gap: 8px;
+  }
+  .brand span {
+    grid-template-columns: repeat(2, 9px);
+    grid-auto-rows: 9px;
+  }
+  nav {
+    gap: 12px;
+    font-size: 14px;
+  }
+  nav a[href="#probe"] {
+    display: none;
+  }
+  #lang {
+    min-width: unset;
+    padding: 6px 11px;
+  }
+  #choices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    padding: 4px;
+  }
+  #choices a {
+    padding: 6px;
+    gap: 6px;
+    font-size: 14px;
+  }
+  #choices small {
+    display: none;
+  }
+  h1,
+  h1:lang(zh) {
+    font-size: clamp(34px, 10.2vw, 54px);
+    margin: 12px 0 16px;
+  }
+  .kicker {
+    font-size: 12px;
+  }
+  #explain,
+  .sub {
+    font-size: 16px;
+  }
+  .actions {
+    gap: 14px;
+    font-size: 14px;
+  }
+  .btn {
+    font-size: 15px;
+    gap: 14px;
+    padding: 13px 17px;
+  }
+  #visual {
+    padding: 16px 15px;
+    margin-top: 24px;
+    border-radius: 16px;
+  }
+  #graph {
+    padding: 18px 0;
+    margin: 12px 0;
+  }
+  .matrix {
+    gap: 6%;
+    grid-template-columns: 1.27fr 1fr;
+  }
+  .tiles {
+    gap: 2px;
+  }
+  .tiles i {
+    font-size: 11px;
+    border-radius: 3px;
+  }
+  .legend li {
+    padding: 7px 0;
+    grid-template-columns: 17px 1fr auto;
+    gap: 6px;
+  }
+  .mark {
+    width: 17px;
+    height: 17px;
+    font-size: 12px;
+    border-radius: 4px;
+  }
+  .legend strong {
+    font-size: 20px;
+  }
+  .legend span {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .edge {
+    font-size: 13px;
+  }
+  .edge strong {
+    font-size: 15px;
+  }
+  #source {
+    gap: 12px;
+  }
+  .hero-foot {
+    gap: 8px;
+  }
+  #case-detail {
+    padding-bottom: 16px;
+  }
+  .intervals {
+    gap: 6px;
+  }
+  .interval {
+    gap: 6px;
+    grid-template-columns: 25px 1fr 40px;
+  }
+  .interval > span + span {
+    gap: 4px;
+  }
+  .interval i {
+    height: 15px;
+  }
+  h2 {
+    font-size: 30px;
+  }
+  .buttons button,
+  .radio button {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+  .files {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  #swap {
+    width: 43px;
+    height: 43px;
+    min-height: 42px;
+    justify-self: end;
+    margin: -11px 12px;
+    z-index: 1;
+    font-size: 19px;
+    transform: rotate(90deg);
+  }
+  .settings {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .stats,
+  .flat {
+    gap: 8px;
+  }
+  .stats > div {
+    padding: 14px;
+  }
+  .stats small,
+  .stats span {
+    font-size: 13px;
+  }
+  .flat strong {
+    font-size: 19px;
+  }
+  .legend.flat li {
+    padding: 10px;
+  }
+  th,
+  td {
+    padding: 9px 10px;
+  }
+  .maps {
+    grid-template-columns: 1fr;
+  }
+  .maps figure {
+    display: grid;
+    grid-template-columns: 1fr 40%;
+    align-items: center;
+    gap: 4px 10px;
+  }
+  .maps canvas {
+    grid-column: 2;
+    grid-row: 1/4;
+    margin: 0;
+  }
+  .maps h3 {
+    align-self: end;
+  }
+  .maps figcaption {
+    align-self: start;
+  }
+  .radio {
+    gap: 6px;
+  }
+  footer {
+    gap: 10px;
+  }
+}
+@media (max-width: 390px) {
+  #choices a {
+    font-size: 13px;
+    padding: 5px 1px;
+  }
+  .edge.low {
+    font-size: 12px;
+  }
+  #visual {
+    padding: 14px 12px;
+  }
+  .edge {
+    font-size: 12px;
+  }
+  .edge strong {
+    font-size: 14px;
+  }
+  .matrix {
+    gap: 5%;
+  }
+  .legend li {
+    padding: 5px 0;
+    gap: 5px;
+  }
+  .legend strong {
+    font-size: 17px;
+  }
+  .legend span {
+    font-size: 12px;
+  }
+  .tiles i {
+    font-size: 10px;
+  }
+  nav {
+    gap: 9px;
+  }
+  nav a[href="#mine"] {
+    display: none;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  #reason {
+    font-size: 14px;
+  }
+  button {
+    font-size: 13px;
+  }
+  .radio button,
+  .buttons button {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  .stats strong {
+    font-size: 21px;
+  }
+}
+@media print {
+  .drop,
+  header,
+  #case-detail,
+  #choices,
+  .actions,
+  #source,
+  .radio,
+  .buttons,
+  .files,
+  .help,
+  .settings,
+  footer,
+  #rows {
+    display: none;
+  }
+  .scroller {
+    max-height: none;
+    overflow: visible;
+  }
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #visual,
+  .maps,
+  .stats,
+  .flat {
+    break-inside: avoid;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#mine">Skip to report comparison</a>
+<div class="dark">
+<header class="wrap">
+ <a href="#nine" class="brand"><span aria-hidden="true"><i></i><i></i><i></i><i></i></span>Trial Pairs</a>
+ <nav><a href="#mine">Compare</a><a href="#probe">Reset test</a><a href="https://github.com/tryu-ai/robot-shiftmix/tree/main/starts/pairs" class="git">GitHub ↗</a><a href="zh/index.html" id="lang">中文</a></nav>
+</header>
+<main class="wrap" id="cases">
+ <div id="choices" role="group" aria-label="Select a comparison">
+ <a href="#nine" data-case="nine" aria-current="true"><small>01</small> Net +9</a>
+ <a href="#tie" data-case="tie"><small>02</small> Both 82%</a>
+ <a href="#old" data-case="old"><small>03</small> Older logs</a>
+ </div>
+ <section class="intro" aria-live="polite" aria-atomic="true">
+ <div class="lead">
+  <p class="kicker" id="info">LIBERO-SPATIAL　/　PUBLIC REPORTS</p>
+  <h1 id="title">Up nine.<br>Lost <em>thirteen.</em></h1>
+  <p id="explain">From 73/100 to 82/100. Matching task, seed and episode index reveals 22 new successes and 13 earlier successes that turned into failures.</p>
+  <div class="actions"><a class="btn bright" href="#mine">Compare my reports <span aria-hidden="true">↓</span></a><a id="reason" href="#probe">Why two keys?</a></div>
+ </div>
+ <div id="visual">
+  <div class="edge"><span id="keymark"></span><strong id="case-score"></strong></div>
+  <div id="graph"></div>
+  <div class="edge low"><span id="caption"></span><span id="source"><a id="sourceA" rel="noreferrer" href="https://github.com/exploreanand/smolvla-libero/blob/e99d0241709a591848c9f870c185036263aa1b39/results/ours_l40s/oursL40S_nas1_seed1000/eval_info.json">A ↗</a><a id="sourceB" rel="noreferrer" href="https://github.com/exploreanand/smolvla-libero/blob/e99d0241709a591848c9f870c185036263aa1b39/results/ours_l40s/oursL40S_nas10_seed1000/eval_info.json">B ↗</a></span></div>
+ </div>
+ </section>
+ <div class="hero-foot"><span id="condition">Matching identifiers do not establish identical starting images.</span>
+ <a id="rows" href="#details">See task breakdown ↓</a></div>
+ <details id="case-detail"><summary id="details">Case notes and task counts</summary>
+ <p id="case-note"></p>
+ <div id="case-table"></div>
+ <p>Examples selected after seeing the results. Recounts only. No policy rerun, causal inference or ranking. <a href="https://github.com/tryu-ai/robot-shiftmix/blob/main/starts/pairs/study/README.md">Five sources and reproduction ↗</a></p>
+ </details>
+ </main>
+</div>
+<noscript>Enable JavaScript for comparisons or use the CLI in the repository.</noscript>
+<div class="wrap">
+ <section class="tool" id="mine" aria-labelledby="mine-title">
+ <div class="bar"><div><div class="kicker">01　/　EVAL_INFO.JSON</div><h2 id="mine-title">Where did the wins move?</h2></div>
+ <div class="buttons"><button id="demo" type="button">Try 8 synthetic trials</button><button type="button" id="clear">Clear</button></div></div>
+ <p class="sub">Pick baseline and candidate LeRobot reports or drop both JSON files into one box. Read locally without uploads. Up to 16 MiB per file.</p>
+ <div class="files">
+ <label class="drop" for="left"><b>A</b><span><strong>Baseline</strong><span id="fileA">Choose or drop JSON</span></span><input autocomplete="off" type="file" id="left" accept=".json,application/json"></label>
+ <button type="button" id="swap" title="Swap A and B" aria-label="Swap A and B" disabled>⇄</button>
+ <label class="drop" for="right"><b>B</b><span><strong>Candidate</strong><span id="fileB">Choose or drop JSON</span></span><input autocomplete="off" type="file" id="right" accept=".json,application/json"></label>
+ </div>
+ <div class="settings">
+ <label for="by">Within a task, match by</label>
+ <select id="by" autocomplete="off"><option value="both">Seed + episode index</option><option value="slot">Episode index alone</option><option value="seed">Seed alone</option><option value="state">Seed + initial state ID</option></select>
+ <span id="hint">Each key must occur once on each side.</span>
+ </div>
+ <div id="status" role="status"></div>
+ <div id="result" hidden>
+ <div id="headline"></div>
+ <div id="outcome"></div>
+ <div id="advice"></div>
+ <div class="bar under"><h3>Tasks to revisit</h3>
+ <div class="buttons"><button id="brief" type="button">Save count summary</button><button id="export" class="primary" type="button">Trial CSV ↓</button></div></div>
+ <div id="task-table"></div>
+ <div id="unresolved"></div>
+ <details id="inspect"><summary>Inspect lost trials</summary><div id="lost"></div></details>
+ <p class="small">The summary omits file and task names. The CSV includes task and trial identifiers. Check it before sharing. Changing language or refreshing clears inputs.</p>
+ </div>
+ <details class="help"><summary>Supported fields and interpretation</summary>
+ <p>Tasks are keyed by <code>task_group</code> and integer <code>task_id</code>. Reads boolean <code>success</code>, <code>seed</code>, <code>episode_ix</code> or <code>episode_index</code> and optional <code>metrics.init_state_id</code> in <code>per_task[].metrics.per_episode[]</code>. Older <code>metrics.successes</code> supports task totals only.</p>
+ <p>Index means the recorded episode number. Scenes can also depend on task revision, state bank, ordering and environment. The tool does not infer keys from array positions or know whether evaluators use the same numbering. Each report may contain 50,000 trials and 2,048 tasks.</p>
+ <p><a href="https://github.com/tryu-ai/robot-shiftmix/blob/main/starts/pairs/README.md">Full input guide and CLI ↗</a>　<a id="before" download="before.json" href="#mine">Synthetic A ↓</a>　<a id="after" download="after.json" href="#mine">Synthetic B ↓</a></p>
+ </details>
+ </section>
+ <section class="evidence" id="probe" aria-labelledby="probe-title">
+ <div class="kicker">02　/　LIBERO-SPATIAL　·　400 FRESH STARTS</div>
+ <h2 id="probe-title">Does the same seed give the same view?</h2>
+ <p class="sub">Ten tasks, ten starts each. For every reference we ran three fresh resets in LeRobot. We kept both inputs, changed only the seed or changed only the initial state row. Then we checked the first returned main camera frame.</p>
+ <div class="radio" role="group" aria-label="Main camera threshold">
+ <button id="one" type="button" aria-pressed="true">Ignore one level</button><button id="exact" type="button" aria-pressed="false">Exact pixels</button>
+ </div>
+ <div class="maps" id="map-list" aria-live="polite">
+ <figure>
+    <h3>Exact repeat</h3>
+    <strong id="repeat-pairs"></strong>
+    <canvas role="img" id="repeat-map" width="256" height="256"></canvas>
+    <figcaption><span id="repeat-pixels"></span></figcaption>
+    </figure>
+<figure>
+    <h3>Seed changed</h3>
+    <strong id="seed-pairs"></strong>
+    <canvas role="img" id="seed-map" width="256" height="256"></canvas>
+    <figcaption><span id="seed-pixels"></span></figcaption>
+    </figure>
+<figure>
+    <h3>Row changed</h3>
+    <strong id="row-pairs"></strong>
+    <canvas role="img" id="row-map" width="256" height="256"></canvas>
+    <figcaption><span id="row-pixels"></span></figcaption>
+    </figure>
+ </div>
+ <p id="reading" class="small"></p>
+ <p class="note">Changing only the seed changed fixture poses in all 100 pairs. In 42, the settled state vectors still matched byte for byte. Changing only the initial row left fixture poses unchanged and changed every camera pair.</p>
+ <p class="sub">This is a separate reset experiment. The report counts cannot tell us what the original runs saw. For the next run, record the task revision, seed, loaded row and first-frame fingerprint.</p>
+ <div class="actions"><a class="btn primary" href="../index.html#tools">Check PNGs and start logs ↗</a><a href="https://github.com/tryu-ai/robot-shiftmix/blob/main/starts/pairs/study/README.md">Reproduction and limits ↗</a></div>
+ <details class="help"><summary>How to read these counts</summary>
+ <p>Each 256 × 256 map shows maximum absolute RGB channel differences for task 0, slot 0 only. Brighter means more change. The caption counts changed pixels for that example. The large count covers all 100 pairs with any pixel above the selected threshold.</p>
+ <p>LeRobot <code>56d1c5b</code> with <code>LiberoEnv</code>, hf-libero 0.1.5, hard reset, initial states enabled and ten settling steps. One reset per fresh process. Slot i uses seed 1000+i and row i. We replace the seed with 3000+i or the row with (i+1) mod 10. No policy evaluation or robot hardware.</p>
+ <p><a href="https://github.com/huggingface/lerobot/blob/56d1c5b1829bb3f06e719f1bd80441bb117de77d/src/lerobot/sim/integrations/libero.py#L375-L387">Environment source ↗</a>　<a href="https://github.com/huggingface/lerobot/blob/8912ef53d00283fb39fcceeeda51c014ad547f6a/src/lerobot/scripts/lerobot_eval.py#L765-L797">Report fields ↗</a>　<a href="https://github.com/tryu-ai/robot-shiftmix/blob/main/starts/pairs/study/reset/plan.md">Local study plan ↗</a></p>
+ </details>
+ </section>
+
+ <footer><div>Trial Pairs　·　<a href="../index.html">Same Start?</a>　/　<a href="https://github.com/tryu-ai/robot-shiftmix/tree/main/starts/pairs">GitHub ↗</a></div><a href="https://github.com/tryu-ai/robot-shiftmix/blob/main/starts/pairs/NOTICE">Credits and licenses ↗</a></footer>
+</div>
+<!-- Trial Pairs · a ShiftMix tool for comparing evaluation reports
+
+Original software, pages, figures, synthetic examples and measurements
+Copyright 2026 tryu-ai. Distributed under the Apache License 2.0 in the
+repository LICENSE. This independent tool has no affiliation with the
+authors of the reports, Hugging Face or the LIBERO project.
+
+study/sources.json identifies five reports from exploreanand/smolvla-libero
+and athorneak13/adam-vla-libero. The comparisons are our own post hoc counts.
+No evaluation report, checkpoint, video, raw camera image, model, asset or
+third-party code is bundled. The original materials retain their own terms.
+
+The reset study used LeRobot, hf-libero 0.1.5 and lerobot/libero-assets.
+LIBERO is Copyright (c) 2023 Lifelong Robot Learning. The hf-libero wheel
+includes the same MIT notice as starts/study/LICENSE-LIBERO-PRO.txt in the
+parent project. See study/README.md for pinned versions and interpretation.
+Product names are used only to identify compatible inputs and sources.
+
+MIT License
+
+Copyright (c) 2023 Lifelong Robot Learning
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+ -->
+<script>// SPDX-License-Identifier: Apache-2.0
+// Compare keys, never inferred row order. This library performs no I/O.
+"use strict";
+const TrialPairs = (() => {
+  const MAX = 16 * 1024 * 1024,
+    MAX_TRIALS = 50000,
+    MAX_TASKS = 2048;
+  const RULES = { both: ["seed", "slot"], seed: ["seed"], slot: ["slot"], state: ["seed", "state"] };
+  const STATUS = ["kept", "gained", "lost", "missed"];
+  const own = (v, k) => Object.hasOwn(v, k);
+  const obj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+  const ok = (condition, code) => {
+    if (!condition) throw Object.assign(new Error(code), { code });
+  };
+  const uint = (x, max = 2147483647) => Number.isSafeInteger(x) && x >= 0 && x <= max;
+  const safeGroup = (g) =>
+    typeof g === "string" && g.length <= 96 && /^[a-zA-Z0-9][a-zA-Z0-9_./:-]*$/.test(g);
+  const count = (v) => v.reduce((n, x) => n + Number(x), 0);
+  function json(raw) {
+    ok(typeof raw === "string" && raw.length > 0 && raw.length <= MAX, "size");
+    if (raw.length > MAX / 3) ok(new TextEncoder().encode(raw).length <= MAX, "size");
+    const s = raw.replace(/^\uFEFF/, "");
+    let v;
+    try {
+      v = JSON.parse(s);
+    } catch {
+      ok(false, "json");
+    }
+    // JSON.parse normally drops earlier values under repeated keys. Reject them,
+    // including differently escaped spellings, before consuming any field.
+    const stack = [];
+    let keys = 0;
+    for (let i = 0; i < s.length; i++) {
+      if (s[i] === '"') {
+        const start = i;
+        while (++i < s.length && s[i] !== '"') if (s[i] === "\\") i++;
+        let after = i + 1;
+        while (/\s/.test(s[after])) after++;
+        if (s[after] === ":") {
+          const key = JSON.parse(s.slice(start, i + 1));
+          const context = stack[stack.length - 1];
+          ok(context && !context.has(key), "duplicate");
+          ok(++keys <= 1200000, "size");
+          context.add(key);
+          if (
+            [
+              "episode_ix",
+              "episode_index",
+              "seed",
+              "task_id",
+              "init_state_id",
+              "n_episodes",
+              "n_success",
+            ].includes(key)
+          ) {
+            let at = after + 1;
+            while (/\s/.test(s[at])) at++;
+            if (/[0-9+-]/.test(s[at])) {
+              let end = at;
+              while (/[0-9eE+.-]/.test(s[end])) end++;
+              ok(/^(?:0|[1-9][0-9]*)(?:\.0+)?$/.test(s.slice(at, end)), "id");
+            }
+          }
+        }
+      } else if (s[i] === "{" || s[i] === "[") {
+        stack.push(s[i] === "{" ? new Set() : null);
+        ok(stack.length <= 48, "size");
+      } else if (s[i] === "}" || s[i] === "]") stack.pop();
+    }
+    ok(obj(v), "layout");
+    return v;
+  }
+  function integer(row, k, max) {
+    const x = row[k];
+    if (x == null) return null;
+    ok(uint(x, max), "id");
+    return x;
+  }
+  function trial(ep, group, id) {
+    ok(obj(ep) && typeof ep.success === "boolean", "label");
+    if (own(ep, "task_id")) ok(ep.task_id === id, "task");
+    if (own(ep, "task_group")) ok(ep.task_group === group, "task");
+    const ix = integer(ep, "episode_ix"),
+      alt = integer(ep, "episode_index");
+    ok(ix === null || alt === null || ix === alt, "id");
+    const slot = ix ?? alt;
+    const seed = integer(ep, "seed", 4294967295);
+    ok(ep.metrics == null || obj(ep.metrics), "layout");
+    const state = integer(ep.metrics || {}, "init_state_id");
+    return { seed, slot, state, win: ep.success };
+  }
+  function verify(t, n, hits) {
+    ok(obj(t), "layout");
+    if (own(t, "n_episodes")) ok(uint(t.n_episodes) && t.n_episodes === n, "totals");
+    if (own(t, "n_success")) ok(uint(t.n_success) && t.n_success === hits, "totals");
+    if (own(t, "pc_success")) {
+      const v = t.pc_success;
+      ok(
+        Number.isFinite(v) && v >= 0 && v <= 100 && Math.abs(v - (hits * 100) / n) <= 0.00500001,
+        "totals",
+      );
+    }
+  }
+  function parse(raw) {
+    const x = json(raw);
+    const tasks = new Map(),
+      groups = new Map();
+    let n = 0,
+      hits = 0,
+      seeded = 0,
+      slots = 0,
+      states = 0,
+      detailed = 0;
+    function add(group, id, records, summary) {
+      ok(safeGroup(group) && uint(id), "task");
+      const key = group + "#" + id;
+      ok(!tasks.has(key), "sameTask");
+      ok(records.length > 0, "empty");
+      ok(n + records.length <= MAX_TRIALS && tasks.size < MAX_TASKS, "size");
+      const k = records.length,
+        s = count(records.map((r) => r.win));
+      verify(summary, k, s);
+      const totals = groups.get(group) || { n: 0, hits: 0 };
+      totals.n += k;
+      totals.hits += s;
+      groups.set(group, totals);
+      tasks.set(key, { group, id, n: k, hits: s, records });
+      n += k;
+      hits += s;
+      for (const r of records) {
+        seeded += Number(r.seed !== null);
+        slots += Number(r.slot !== null);
+        states += Number(r.state !== null);
+      }
+    }
+    let schema;
+    if (Array.isArray(x.per_task)) {
+      schema = "per_task";
+      ok(!own(x, "per_episode"), "layout");
+      ok(x.per_task.length > 0 && x.per_task.length <= MAX_TASKS, "size");
+      for (const t of x.per_task) {
+        ok(obj(t) && obj(t.metrics), "layout");
+        const m = t.metrics;
+        ok(!own(t, "per_episode") && !own(t, "successes"), "layout");
+        const hasList = own(m, "successes"),
+          hasDetail = own(m, "per_episode");
+        ok(hasList || hasDetail, "layout");
+        if (own(m, "task_id")) ok(m.task_id === t.task_id, "task");
+        if (own(m, "task_group")) ok(m.task_group === t.task_group, "task");
+        if (hasList) {
+          ok(Array.isArray(m.successes) && m.successes.length <= MAX_TRIALS, "layout");
+          ok(
+            m.successes.every((v) => typeof v === "boolean"),
+            "label",
+          );
+        }
+        let records;
+        if (hasDetail) {
+          ok(Array.isArray(m.per_episode) && m.per_episode.length <= MAX_TRIALS, "layout");
+          records = m.per_episode.map((ep) => trial(ep, t.task_group, t.task_id));
+          detailed += records.length;
+          if (hasList)
+            ok(
+              records.length === m.successes.length && records.every((r, i) => r.win === m.successes[i]),
+              "conflict",
+            );
+        } else records = m.successes.map((win) => ({ win, slot: null, seed: null, state: null }));
+        add(t.task_group, t.task_id, records, t);
+        verify(m, records.length, count(records.map((r) => r.win)));
+        if (own(m, "aggregated")) verify(m.aggregated, records.length, count(records.map((r) => r.win)));
+      }
+      if (own(x, "overall")) verify(x.overall, n, hits);
+      if (own(x, "per_group")) {
+        ok(obj(x.per_group), "totals");
+        ok(Object.keys(x.per_group).length === groups.size, "totals");
+        for (const [group, t] of groups) {
+          ok(own(x.per_group, group), "totals");
+          verify(x.per_group[group], t.n, t.hits);
+        }
+      }
+    } else if (obj(x.per_task) && Array.isArray(x.per_episode) && safeGroup(x.task)) {
+      // An explicitly grouped layout with redundant top-level and task lists.
+      schema = "grouped";
+      ok(!own(x, "overall") && !own(x, "per_group"), "layout");
+      const flattened = [];
+      for (const [key, t] of Object.entries(x.per_task)) {
+        ok(
+          obj(t) && uint(t.task_id) && key === String(t.task_id) && Array.isArray(t.per_episode),
+          "task",
+        );
+        ok(t.per_episode.length <= MAX_TRIALS, "size");
+        const records = t.per_episode.map((ep) => {
+          ok(obj(ep) && ep.task_id === t.task_id, "task");
+          const r = trial(ep, x.task, t.task_id);
+          flattened.push([t.task_id, r]);
+          return r;
+        });
+        add(x.task, t.task_id, records, own(t, "aggregated") ? t.aggregated : {});
+        verify(t, records.length, count(records.map((r) => r.win)));
+      }
+      ok(n === x.per_episode.length && n > 0, "conflict");
+      const encode = (id, r) => [id, r.slot ?? "", r.seed ?? "", r.state ?? "", Number(r.win)].join("/");
+      const redundant = x.per_episode
+        .map((ep) => {
+          ok(obj(ep) && uint(ep.task_id), "task");
+          return encode(ep.task_id, trial(ep, x.task, ep.task_id));
+        })
+        .sort();
+      ok(
+        flattened
+          .map(([id, r]) => encode(id, r))
+          .sort()
+          .every((v, i) => v === redundant[i]),
+        "conflict",
+      );
+      if (own(x, "aggregated")) verify(x.aggregated, n, hits);
+      detailed = n;
+    } else ok(false, "layout");
+    ok(n > 0, "empty");
+    return { schema, n, hits, seeded, slots, states, detailed, tasks };
+  }
+  const descriptor = (r) =>
+    r ? [r.seed, r.slot, r.state].map((v) => (v === null ? "" : v)) : ["", "", ""];
+  function bucket(rows, fields) {
+    const map = new Map(),
+      missing = [];
+    for (const r of rows) {
+      if (fields.some((k) => r[k] === null)) {
+        missing.push(r);
+        continue;
+      }
+      const key = fields.map((k) => r[k]).join("/");
+      if (!map.has(key)) map.set(key, []);
+      map.get(key).push(r);
+    }
+    return { map, missing };
+  }
+  function join(a, b, rule = "both", keep = false) {
+    ok(own(RULES, rule), "rule");
+    const fields = RULES[rule];
+    const table = [],
+      items = [];
+    const keys = [...new Set([...a.tasks.keys(), ...b.tasks.keys()])];
+    const name = (id) => a.tasks.get(id) || b.tasks.get(id);
+    keys.sort((x, y) =>
+      name(x).group === name(y).group ? name(x).id - name(y).id : name(x).group < name(y).group ? -1 : 1,
+    );
+    const total = {
+      a: a.n,
+      b: b.n,
+      hitA: a.hits,
+      hitB: b.hits,
+      shared: 0,
+      sameSize: 0,
+      onlyA: 0,
+      onlyB: 0,
+    };
+    const metrics = () => ({
+      kept: 0,
+      gained: 0,
+      lost: 0,
+      missed: 0,
+      paired: 0,
+      conflicts: 0,
+      unconfirmedState: 0,
+      missingA: 0,
+      missingB: 0,
+      duplicateA: 0,
+      duplicateB: 0,
+      otherA: 0,
+      otherB: 0,
+      absentA: 0,
+      absentB: 0,
+    });
+    Object.assign(total, metrics());
+    const bounds = { n: 0, tasks: 0, minLost: 0, maxLost: 0, minGained: 0, maxGained: 0 };
+    for (const key of keys) {
+      const left = a.tasks.get(key),
+        right = b.tasks.get(key);
+      const { group, id } = name(key);
+      const t = {
+        group,
+        id,
+        a: left?.n || 0,
+        b: right?.n || 0,
+        hitA: left?.hits || 0,
+        hitB: right?.hits || 0,
+        ...metrics(),
+      };
+      const exportRow = (status, r, s, flags = []) => {
+        if (keep) items.push({ group, id, status, flags, left: r, right: s });
+      };
+      function single(reason, side, rows) {
+        t[reason + side] += rows.length;
+        if (keep)
+          for (const r of rows)
+            exportRow(reason + "_" + side, side === "A" ? r : null, side === "B" ? r : null);
+      }
+      if (!left || !right) {
+        if (!left) {
+          total.onlyB++;
+          single("absent", "B", right.records);
+        } else {
+          total.onlyA++;
+          single("absent", "A", left.records);
+        }
+      } else {
+        total.shared++;
+        if (t.a === t.b) {
+          total.sameSize++;
+          const base = t.a;
+          t.low = Math.max(0, t.hitA - t.hitB);
+          t.high = Math.min(t.hitA, base - t.hitB);
+          bounds.tasks++;
+          bounds.n += base;
+          bounds.minLost += t.low;
+          bounds.maxLost += t.high;
+          bounds.minGained += Math.max(0, t.hitB - t.hitA);
+          bounds.maxGained += Math.min(t.hitB, base - t.hitA);
+        }
+        const x = bucket(left.records, fields),
+          y = bucket(right.records, fields);
+        single("missing", "A", x.missing);
+        single("missing", "B", y.missing);
+        const union = [...new Set([...x.map.keys(), ...y.map.keys()])].sort();
+        for (const k of union) {
+          const l = x.map.get(k) || [],
+            r = y.map.get(k) || [];
+          if (l.length > 1 || r.length > 1) {
+            single("duplicate", "A", l);
+            single("duplicate", "B", r);
+            continue;
+          }
+          if (!l.length || !r.length) {
+            single("other", "A", l);
+            single("other", "B", r);
+            continue;
+          }
+          const u = l[0],
+            v = r[0];
+          const state = u.win ? (v.win ? "kept" : "lost") : v.win ? "gained" : "missed";
+          const flags = ["seed", "slot", "state"].filter(
+            (s) => u[s] !== null && v[s] !== null && u[s] !== v[s],
+          );
+          t.paired++;
+          t[state]++;
+          if (flags.length) t.conflicts++;
+          if (u.state === null || v.state === null) t.unconfirmedState++;
+          exportRow(state, u, v, flags);
+        }
+      }
+      for (const field of Object.keys(metrics())) total[field] += t[field];
+      table.push(t);
+    }
+    for (const r of [total, ...table]) {
+      for (const side of ["A", "B"])
+        ok(
+          r[side.toLowerCase()] ===
+            r.paired +
+              r["missing" + side] +
+              r["duplicate" + side] +
+              r["other" + side] +
+              r["absent" + side],
+          "count",
+        );
+      ok(r.paired === STATUS.reduce((n, k) => n + r[k], 0), "count");
+    }
+    const header = (v) => ({
+      n: v.n,
+      hits: v.hits,
+      tasks: v.tasks.size,
+      seeded: v.seeded,
+      slots: v.slots,
+      states: v.states,
+      detailed: v.detailed,
+      schema: v.schema,
+    });
+    const eligible = a.detailed === 0 && b.detailed === 0 && total.sameSize === table.length;
+    for (const r of [total, ...table]) {
+      if (!r.paired) for (const k of [...STATUS, "conflicts", "unconfirmedState"]) r[k] = null;
+      if (!eligible) {
+        delete r.low;
+        delete r.high;
+      }
+    }
+    return {
+      rule,
+      left: header(a),
+      right: header(b),
+      total,
+      bounds: eligible ? bounds : null,
+      table,
+      ...(keep ? { items } : {}),
+    };
+  }
+  function csv(result) {
+    ok(Array.isArray(result.items), "detail");
+    const fields = [
+      "task_group",
+      "task_id",
+      "key",
+      "outcome",
+      "disagree",
+      "A_seed",
+      "A_episode",
+      "A_state_id",
+      "A_success",
+      "B_seed",
+      "B_episode",
+      "B_state_id",
+      "B_success",
+    ];
+    const lines = [fields.join(",")];
+    for (const x of result.items) {
+      ok(safeGroup(x.group), "task");
+      const row = [
+        x.group,
+        x.id,
+        result.rule,
+        x.status,
+        x.flags.join("|"),
+        ...descriptor(x.left),
+        x.left ? Number(x.left.win) : "",
+        ...descriptor(x.right),
+        x.right ? Number(x.right.win) : "",
+      ];
+      lines.push(row.join(","));
+    }
+    return lines.join("\n") + "\n";
+  }
+  return { MAX, MAX_TASKS, MAX_TRIALS, RULES, parse, join, csv };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = TrialPairs;
+
+const DATA={"cases":{"nine":{"both":{"total":{"a":100,"b":100,"hitA":73,"hitB":82,"shared":10,"sameSize":10,"onlyA":0,"onlyB":0,"kept":60,"gained":22,"lost":13,"missed":5,"paired":100,"conflicts":0,"unconfirmedState":100,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},"bounds":null,"table":[{"group":"libero_spatial","id":0,"a":10,"b":10,"hitA":10,"hitB":9,"kept":9,"gained":0,"lost":1,"missed":0,"paired":10,"conflicts":0,"unconfirmedState":10,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":1,"a":10,"b":10,"hitA":9,"hitB":10,"kept":9,"gained":1,"lost":0,"missed":0,"paired":10,"conflicts":0,"unconfirmedState":10,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":2,"a":10,"b":10,"hitA":7,"hitB":8,"kept":6,"gained":2,"lost":1,"missed":1,"paired":10,"conflicts":0,"unconfirmedState":10,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":3,"a":10,"b":10,"hitA":5,"hitB":9,"kept":5,"gained":4,"lost":0,"missed":1,"paired":10,"conflicts":0,"unconfirmedState":10,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":4,"a":10,"b":10,"hitA":9,"hitB":10,"kept":9,"gained":1,"lost":0,"missed":0,"paired":10,"conflicts":0,"unconfirmedState":10,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":5,"a":10,"b":10,"hitA":5,"hitB":5,"kept":2,"gained":3,"lost":3,"missed":2,"paired":10,"conflicts":0,"unconfirmedState":10,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":6,"a":10,"b":10,"hitA":7,"hitB":9,"kept":6,"gained":3,"lost":1,"missed":0,"paired":10,"conflicts":0,"unconfirmedState":10,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":7,"a":10,"b":10,"hitA":8,"hitB":7,"kept":5,"gained":2,"lost":3,"missed":0,"paired":10,"conflicts":0,"unconfirmedState":10,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":8,"a":10,"b":10,"hitA":5,"hitB":8,"kept":4,"gained":4,"lost":1,"missed":1,"paired":10,"conflicts":0,"unconfirmedState":10,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":9,"a":10,"b":10,"hitA":8,"hitB":7,"kept":5,"gained":2,"lost":3,"missed":0,"paired":10,"conflicts":0,"unconfirmedState":10,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0}]},"seed":"both","slot":"both","state":{"total":{"a":100,"b":100,"hitA":73,"hitB":82,"shared":10,"sameSize":10,"onlyA":0,"onlyB":0,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":100,"missingB":100,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},"bounds":null,"table":[{"group":"libero_spatial","id":0,"a":10,"b":10,"hitA":10,"hitB":9,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":1,"a":10,"b":10,"hitA":9,"hitB":10,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":2,"a":10,"b":10,"hitA":7,"hitB":8,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":3,"a":10,"b":10,"hitA":5,"hitB":9,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":4,"a":10,"b":10,"hitA":9,"hitB":10,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":5,"a":10,"b":10,"hitA":5,"hitB":5,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":6,"a":10,"b":10,"hitA":7,"hitB":9,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":7,"a":10,"b":10,"hitA":8,"hitB":7,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":8,"a":10,"b":10,"hitA":5,"hitB":8,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":9,"a":10,"b":10,"hitA":8,"hitB":7,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0}]}},"tie":{"both":{"total":{"a":100,"b":100,"hitA":82,"hitB":82,"shared":10,"sameSize":10,"onlyA":0,"onlyB":0,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":100,"otherB":100,"absentA":0,"absentB":0},"bounds":null,"table":[{"group":"libero_spatial","id":0,"a":10,"b":10,"hitA":10,"hitB":9,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":10,"otherB":10,"absentA":0,"absentB":0},{"group":"libero_spatial","id":1,"a":10,"b":10,"hitA":10,"hitB":10,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":10,"otherB":10,"absentA":0,"absentB":0},{"group":"libero_spatial","id":2,"a":10,"b":10,"hitA":8,"hitB":8,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":10,"otherB":10,"absentA":0,"absentB":0},{"group":"libero_spatial","id":3,"a":10,"b":10,"hitA":8,"hitB":9,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":10,"otherB":10,"absentA":0,"absentB":0},{"group":"libero_spatial","id":4,"a":10,"b":10,"hitA":7,"hitB":10,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":10,"otherB":10,"absentA":0,"absentB":0},{"group":"libero_spatial","id":5,"a":10,"b":10,"hitA":5,"hitB":5,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":10,"otherB":10,"absentA":0,"absentB":0},{"group":"libero_spatial","id":6,"a":10,"b":10,"hitA":9,"hitB":9,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":10,"otherB":10,"absentA":0,"absentB":0},{"group":"libero_spatial","id":7,"a":10,"b":10,"hitA":8,"hitB":7,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":10,"otherB":10,"absentA":0,"absentB":0},{"group":"libero_spatial","id":8,"a":10,"b":10,"hitA":9,"hitB":8,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":10,"otherB":10,"absentA":0,"absentB":0},{"group":"libero_spatial","id":9,"a":10,"b":10,"hitA":8,"hitB":7,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":10,"otherB":10,"absentA":0,"absentB":0}]},"seed":"both","slot":{"total":{"a":100,"b":100,"hitA":82,"hitB":82,"shared":10,"sameSize":10,"onlyA":0,"onlyB":0,"kept":72,"gained":10,"lost":10,"missed":8,"paired":100,"conflicts":100,"unconfirmedState":100,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},"bounds":null,"table":[{"group":"libero_spatial","id":0,"a":10,"b":10,"hitA":10,"hitB":9,"kept":9,"gained":0,"lost":1,"missed":0,"paired":10,"conflicts":10,"unconfirmedState":10,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":1,"a":10,"b":10,"hitA":10,"hitB":10,"kept":10,"gained":0,"lost":0,"missed":0,"paired":10,"conflicts":10,"unconfirmedState":10,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":2,"a":10,"b":10,"hitA":8,"hitB":8,"kept":7,"gained":1,"lost":1,"missed":1,"paired":10,"conflicts":10,"unconfirmedState":10,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":3,"a":10,"b":10,"hitA":8,"hitB":9,"kept":8,"gained":1,"lost":0,"missed":1,"paired":10,"conflicts":10,"unconfirmedState":10,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":4,"a":10,"b":10,"hitA":7,"hitB":10,"kept":7,"gained":3,"lost":0,"missed":0,"paired":10,"conflicts":10,"unconfirmedState":10,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":5,"a":10,"b":10,"hitA":5,"hitB":5,"kept":3,"gained":2,"lost":2,"missed":3,"paired":10,"conflicts":10,"unconfirmedState":10,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":6,"a":10,"b":10,"hitA":9,"hitB":9,"kept":9,"gained":0,"lost":0,"missed":1,"paired":10,"conflicts":10,"unconfirmedState":10,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":7,"a":10,"b":10,"hitA":8,"hitB":7,"kept":6,"gained":1,"lost":2,"missed":1,"paired":10,"conflicts":10,"unconfirmedState":10,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":8,"a":10,"b":10,"hitA":9,"hitB":8,"kept":8,"gained":0,"lost":1,"missed":1,"paired":10,"conflicts":10,"unconfirmedState":10,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":9,"a":10,"b":10,"hitA":8,"hitB":7,"kept":5,"gained":2,"lost":3,"missed":0,"paired":10,"conflicts":10,"unconfirmedState":10,"missingA":0,"missingB":0,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0}]},"state":{"total":{"a":100,"b":100,"hitA":82,"hitB":82,"shared":10,"sameSize":10,"onlyA":0,"onlyB":0,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":100,"missingB":100,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},"bounds":null,"table":[{"group":"libero_spatial","id":0,"a":10,"b":10,"hitA":10,"hitB":9,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":1,"a":10,"b":10,"hitA":10,"hitB":10,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":2,"a":10,"b":10,"hitA":8,"hitB":8,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":3,"a":10,"b":10,"hitA":8,"hitB":9,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":4,"a":10,"b":10,"hitA":7,"hitB":10,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":5,"a":10,"b":10,"hitA":5,"hitB":5,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":6,"a":10,"b":10,"hitA":9,"hitB":9,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":7,"a":10,"b":10,"hitA":8,"hitB":7,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":8,"a":10,"b":10,"hitA":9,"hitB":8,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},{"group":"libero_spatial","id":9,"a":10,"b":10,"hitA":8,"hitB":7,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0}]}},"old":{"both":{"total":{"a":60,"b":60,"hitA":34,"hitB":34,"shared":6,"sameSize":6,"onlyA":0,"onlyB":0,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":60,"missingB":60,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0},"bounds":{"n":60,"tasks":6,"minLost":3,"maxLost":15,"minGained":3,"maxGained":15},"table":[{"group":"libero_goal","id":0,"a":10,"b":10,"hitA":3,"hitB":1,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0,"low":2,"high":3},{"group":"libero_goal","id":1,"a":10,"b":10,"hitA":7,"hitB":8,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0,"low":0,"high":2},{"group":"libero_goal","id":2,"a":10,"b":10,"hitA":8,"hitB":9,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0,"low":0,"high":1},{"group":"libero_goal","id":5,"a":10,"b":10,"hitA":6,"hitB":5,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0,"low":1,"high":5},{"group":"libero_goal","id":6,"a":10,"b":10,"hitA":2,"hitB":3,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0,"low":0,"high":2},{"group":"libero_goal","id":7,"a":10,"b":10,"hitA":8,"hitB":8,"kept":null,"gained":null,"lost":null,"missed":null,"paired":0,"conflicts":null,"unconfirmedState":null,"missingA":10,"missingB":10,"duplicateA":0,"duplicateB":0,"otherA":0,"otherB":0,"absentA":0,"absentB":0,"low":0,"high":2}]},"seed":"both","slot":"both","state":"both"}},"sources":{"cases":{"nine":[86,87],"tie":[83,87],"old":[44,42]},"files":{"42":{"source":"https://github.com/athorneak13/adam-vla-libero/blob/7481b93ad88a55071bcb4b04c78abf322ba859c8/results/raw/lora-checks/040000/eval_info.json","blob":"f9cc88c7baa3da2b646f90c9bbd038687b93c41e"},"44":{"source":"https://github.com/athorneak13/adam-vla-libero/blob/7481b93ad88a55071bcb4b04c78abf322ba859c8/results/raw/lora-checks/025000/eval_info.json","blob":"e1025ebe37d77e570fe14bed6ed8a19257a406ff"},"83":{"source":"https://github.com/exploreanand/smolvla-libero/blob/e99d0241709a591848c9f870c185036263aa1b39/results/ours_eval/ours_nas1_seed3000/eval_info.json","blob":"921cda7d4097ce92e930ecad050b0104772883cf"},"86":{"source":"https://github.com/exploreanand/smolvla-libero/blob/e99d0241709a591848c9f870c185036263aa1b39/results/ours_l40s/oursL40S_nas1_seed1000/eval_info.json","blob":"029f3d1221f399de66782ef1f2cefc6480260d20"},"87":{"source":"https://github.com/exploreanand/smolvla-libero/blob/e99d0241709a591848c9f870c185036263aa1b39/results/ours_l40s/oursL40S_nas10_seed1000/eval_info.json","blob":"26b49fe8da9823a0b0f8e9634e062d1fbf3985d8"}}},"before":"{\n  \"per_task\": [\n    {\n      \"task_group\": \"practice\",\n      \"task_id\": 0,\n      \"metrics\": {\n        \"per_episode\": [\n          {\n            \"seed\": 100,\n            \"episode_ix\": 0,\n            \"success\": true,\n            \"metrics\": {\n              \"init_state_id\": 0\n            }\n          },\n          {\n            \"seed\": 101,\n            \"episode_ix\": 1,\n            \"success\": true,\n            \"metrics\": {\n              \"init_state_id\": 1\n            }\n          },\n          {\n            \"seed\": 102,\n            \"episode_ix\": 2,\n            \"success\": false,\n            \"metrics\": {\n              \"init_state_id\": 2\n            }\n          },\n          {\n            \"seed\": 103,\n            \"episode_ix\": 3,\n            \"success\": false,\n            \"metrics\": {\n              \"init_state_id\": 3\n            }\n          }\n        ],\n        \"successes\": [\n          true,\n          true,\n          false,\n          false\n        ]\n      }\n    },\n    {\n      \"task_group\": \"practice\",\n      \"task_id\": 1,\n      \"metrics\": {\n        \"per_episode\": [\n          {\n            \"seed\": 100,\n            \"episode_ix\": 0,\n            \"success\": true,\n            \"metrics\": {\n              \"init_state_id\": 0\n            }\n          },\n          {\n            \"seed\": 101,\n            \"episode_ix\": 1,\n            \"success\": true,\n            \"metrics\": {\n              \"init_state_id\": 1\n            }\n          }\n        ],\n        \"successes\": [\n          true,\n          true\n        ]\n      }\n    },\n    {\n      \"task_group\": \"practice\",\n      \"task_id\": 2,\n      \"metrics\": {\n        \"per_episode\": [\n          {\n            \"seed\": 100,\n            \"episode_ix\": 0,\n            \"success\": false,\n            \"metrics\": {\n              \"init_state_id\": 0\n            }\n          },\n          {\n            \"seed\": 101,\n            \"episode_ix\": 1,\n            \"success\": true,\n            \"metrics\": {\n              \"init_state_id\": 1\n            }\n          }\n        ],\n        \"successes\": [\n          false,\n          true\n        ]\n      }\n    }\n  ]\n}\n","after":"{\n  \"per_task\": [\n    {\n      \"task_group\": \"practice\",\n      \"task_id\": 0,\n      \"metrics\": {\n        \"per_episode\": [\n          {\n            \"seed\": 103,\n            \"episode_ix\": 3,\n            \"success\": false,\n            \"metrics\": {\n              \"init_state_id\": 3\n            }\n          },\n          {\n            \"seed\": 102,\n            \"episode_ix\": 2,\n            \"success\": true,\n            \"metrics\": {\n              \"init_state_id\": 2\n            }\n          },\n          {\n            \"seed\": 101,\n            \"episode_ix\": 1,\n            \"success\": false,\n            \"metrics\": {\n              \"init_state_id\": 1\n            }\n          },\n          {\n            \"seed\": 100,\n            \"episode_ix\": 0,\n            \"success\": true,\n            \"metrics\": {\n              \"init_state_id\": 0\n            }\n          }\n        ],\n        \"successes\": [\n          false,\n          true,\n          false,\n          true\n        ]\n      }\n    },\n    {\n      \"task_group\": \"practice\",\n      \"task_id\": 1,\n      \"metrics\": {\n        \"per_episode\": [\n          {\n            \"seed\": 101,\n            \"episode_ix\": 1,\n            \"success\": false,\n            \"metrics\": {\n              \"init_state_id\": 1\n            }\n          },\n          {\n            \"seed\": 100,\n            \"episode_ix\": 0,\n            \"success\": true,\n            \"metrics\": {\n              \"init_state_id\": 0\n            }\n          }\n        ],\n        \"successes\": [\n          false,\n          true\n        ]\n      }\n    },\n    {\n      \"task_group\": \"practice\",\n      \"task_id\": 2,\n      \"metrics\": {\n        \"per_episode\": [\n          {\n            \"seed\": 101,\n            \"episode_ix\": 1,\n            \"success\": false,\n            \"metrics\": {\n              \"init_state_id\": 1\n            }\n          },\n          {\n            \"seed\": 100,\n            \"episode_ix\": 0,\n            \"success\": true,\n            \"metrics\": {\n              \"init_state_id\": 0\n            }\n          }\n        ],\n        \"successes\": [\n          false,\n          true\n        ]\n      }\n    }\n  ]\n}\n","keys":{"repeat":[0,0,0,0],"seed":[100,100,5194,2006],"row":[100,100,6881,5966]},"maps":{"repeat":"AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wAB","row":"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","seed":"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aGlpZ2doTzUAAoiHhQYGBQADAgEBAQIDAQMEBAQegIBBAJoxYzIAAwEBAAEBAQEBAAEBAAIBAQEBAQABAQEBAQEBAAIBAQECAgICAQEBAgICAgICAQEBAQEBAQACAgICAwMXGExmZ2dnZ2hPThoABCKIhTsKBAABBgECAgEBBAECAgMAAQUHBxyBgyEAmzFkMgADAQACAQEBAAQBAQABAQEBAQEBAAMBAQECAgEBAQEBAgICAgICAQIBAAEBAQEBAQEBAhkYTGRkZmZnZ04aGgAHRIR/GAQAAQECAAEBAgEBBgECBQABAgIBBwl/g2UAnDFjMgADAQABAQADAQEBAAIBAQEABAEBAQEBAQABAQIBAQEBAQICAQEBAQABAQEBAQEBARlOT2loZmdmTRoaAAtCf38IAQACAwkLGhkEFxACBQADAgEIfIBkAJ4xSgEAAQEABAEAAQEBAAEBAAQBAQEBAQEBAQEBAQEBAQEBAQEBAgABAQIDAwMDAhpPTmhoaWtPNBoAD2F+fgMAAwIRFDMqG0MuAgkABAEEe31iAJ8wYTEAAwEAAQEBAAQBAQEABQEBAQEBAAIBAQEBAQEAAwEDAwMCGU9paWlpTk4aABM/fX0DAAMCERQzKhtEMwIJAQAEAXx7PwChMDABAAYBAQEBAAUBAQEBAQADAQEAAQEBAAIBAQEBARhMaGlqT08aABcffn0dAAMCERQzKg1EMwABCgEABAJ9fUAAoi9HAAQBAQABAQEBAQACAQEBAQEACAEBAQEBGBhJY2NmThoaABtffVwBAAICCAoQDgYeHgABCgUABD59fUAApDAxAAUBAQADAQEBAQAGAQEBAQEBGRlJY2NKMhkAIF97PAACAQUFBwQBERIFCgUAAwF9fj4ApjAxAAcBAQEBAAQBAQEBAQEBGEpKZEtJGAAlPXk8AQIEBAgEARETBgoJAAIBXX1fIACoGQAFAQAEAQEBAQABAQEBF0hJSUkYACo/PHk/BAMHAgABDhEICQkAAR1efmAAqzEzAAQBAQEBAQEAAxdJYkkYGAAwPHc4GwACBgwIJ2VeXh8AsQEBAQEAAQEBARlMShkYADQednUZAQABBgwUfoNBALIZGQEBAQEaMzQaADl3dlkAAQEBCxV8giEAtiEYAD1DU1QBAAEBCRBZXgYA9RhYWBYAAggAAQsNAPYYXl4UAAIFBAoNAPdHXkYAAgMFCAoA90lfXgEAAQEBBAoA9xhIRhcBAgUEAwD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/APA="},"site":"https://tryu-ai.github.io/robot-shiftmix/starts/pairs/"};
+// SPDX-License-Identifier: Apache-2.0
+"use strict";
+(() => {
+  const P = TrialPairs,
+    $ = (id) => document.getElementById(id);
+  const zh = document.documentElement.lang.startsWith("zh");
+  const t = (a, b) => (zh ? a : b),
+    comma = (n) => n.toLocaleString(zh ? "zh-CN" : "en-US");
+  const node = (tag, txt, cls) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (txt !== null && txt !== undefined) el.textContent = txt;
+    return el;
+  };
+  const set = (key, s) => ($(key).textContent = s);
+  const pct = (hits, n) => (n ? Number(((hits / n) * 100).toFixed(2)) + "%" : "—");
+  const frac = (hits, n) => (n ? comma(hits) + " / " + comma(n) : "—");
+  const signed = (n) => (n > 0 ? "+" + n : String(n));
+  const bands = ["kept", "gained", "lost", "missed"];
+  const names = t(["保住", "新增", "失去", "都没成"], ["Kept", "Gained", "Lost", "Missed both"]);
+  const symbols = ["✓", "+", "−", "·"];
+  const labels = {
+    both: t("种子和序号", "Seed + index"),
+    slot: t("仅序号", "Index only"),
+    seed: t("仅种子", "Seed only"),
+    state: t("种子和初始状态编号", "Seed + state ID"),
+  };
+  const fmtKey = (g, id) => g + " · " + id;
+  function table(head, rows, label) {
+    const div = node("div", null, "scroller");
+    const tbl = node("table");
+    tbl.setAttribute("aria-label", label);
+    const th = tbl.createTHead().insertRow();
+    for (const key of head) {
+      const h = node("th", key);
+      h.scope = "col";
+      th.append(h);
+    }
+    const body = tbl.createTBody();
+    for (const cols of rows) {
+      const row = body.insertRow();
+      cols.forEach((v, i) => {
+        const td = node(i ? "td" : "th", v ?? "—");
+        if (!i) td.scope = "row";
+        row.append(td);
+      });
+    }
+    div.tabIndex = 0;
+    div.setAttribute("role", "region");
+    div.setAttribute("aria-label", label);
+    div.append(tbl);
+    return div;
+  }
+  function renderTable(dest, v) {
+    const range = v.bounds !== null;
+    const header = [
+      t("任务", "Task"),
+      "A",
+      "B",
+      ...(range
+        ? t(["最少失去", "最多失去"], ["Min lost", "Max lost"])
+        : [t("对上", "Pairs"), ...names, t("冲突", "Conflicts")]),
+    ];
+    const ordered = v.table
+      .slice()
+      .sort((a, b) => (b.lost ?? -1) - (a.lost ?? -1) || (b.high ?? 0) - (a.high ?? 0));
+    const cells = ordered.map((r) => [
+      fmtKey(r.group, r.id),
+      frac(r.hitA, r.a),
+      frac(r.hitB, r.b),
+      ...(range ? [r.low, r.high] : [r.paired, ...bands.map((k) => r[k]), r.conflicts]),
+    ]);
+    $(dest).replaceChildren(
+      table(header, cells, t("各任务成功数与对比", "Successes by task and comparison")),
+    );
+  }
+  function legend(v) {
+    const list = node("ul", null, "legend");
+    bands.forEach((k, i) => {
+      const row = node("li");
+      row.append(node("b", symbols[i], "mark " + k), node("span", names[i]), node("strong", v[k]));
+      list.append(row);
+    });
+    return list;
+  }
+  function tiles(v) {
+    const box = node("div", null, "matrix");
+    const plot = node("div", null, "tiles");
+    plot.setAttribute("aria-hidden", "true");
+    bands.forEach((k, i) => {
+      for (let j = 0; j < v[k]; j++) plot.append(node("i", symbols[i], k));
+    });
+    box.append(plot, legend(v));
+    return box;
+  }
+  function intervals(v) {
+    const plot = node("div", null, "intervals");
+    for (const r of v.table) {
+      const row = node("div", null, "interval");
+      const bar = node("span");
+      bar.setAttribute("aria-hidden", "true");
+      for (let j = 0; j <= 10; j++)
+        bar.append(node("i", "", j >= r.low && j <= r.high ? "possible" : ""));
+      row.append(
+        node("span", "#" + r.id),
+        bar,
+        node("strong", r.low === r.high ? r.low : r.low + "–" + r.high),
+      );
+      plot.append(row);
+    }
+    return plot;
+  }
+  let active;
+  function renderCase(k) {
+    active = k;
+    const old = k === "old",
+      tie = k === "tie",
+      by = tie ? "slot" : "both";
+    const e = DATA.cases[k],
+      v = e[e[by] && typeof e[by] === "string" ? e[by] : by],
+      score = v.total;
+    const [a, b] = DATA.sources.cases[k].map((i) => DATA.sources.files[i].source);
+    document
+      .querySelectorAll("[data-case]")
+      .forEach((el) => el.setAttribute("aria-current", el.dataset.case === k ? "true" : "false"));
+    $("sourceA").href = a;
+    $("sourceB").href = b;
+    $("sourceA").ariaLabel = t("公开报告 A", "Source report A");
+    $("sourceB").ariaLabel = t("公开报告 B", "Source report B");
+    set("info", (old ? "LIBERO-GOAL" : "LIBERO-SPATIAL") + "　/　" + t("公开报告", "PUBLIC REPORTS"));
+    const msg = old
+      ? t(
+          [
+            "都是 34 次，",
+            "可能丢了",
+            "3–15 次。",
+            "每份都有 6 个任务，每个任务 10 次。缺了逐次标识。假如两份覆盖了相同的试次，按任务算，至少 3 次、至多 15 次从成功变失败。",
+          ],
+          [
+            "Both 34/60.",
+            "Lost ",
+            "3 to 15?",
+            "Six tasks, ten trials each. No trial keys. If both reports cover the very same trials, the task counts allow anywhere from 3 to 15 earlier successes to become failures.",
+          ],
+        )
+      : tie
+        ? t(
+            [
+              "同得 82 分，",
+              "能对上的有",
+              "几次？",
+              "只按任务和序号，会看到新增 10 次、失去 10 次。加上种子，100 对全部对不上。无法据此确认是哪几次发生了变化。",
+            ],
+            [
+              "Both 82%.",
+              "Zero ",
+              "shared seeds.",
+              "Match task and index alone and you see 10 gains and 10 losses. Add the seed and none of those 100 pairs survives. The switches depend on the rule.",
+            ],
+          )
+        : t(
+            [
+              "多成功 9 次，",
+              "又丢了 ",
+              "13 次。",
+              "从 73/100 到 82/100。在任务、种子和序号都相符的记录里，有 22 次由失败变成功，另有 13 次由成功变失败。",
+            ],
+            [
+              "Up nine.",
+              "Lost ",
+              "thirteen.",
+              "From 73/100 to 82/100. Matching task, seed and episode index reveals 22 new successes and 13 earlier successes that turned into failures.",
+            ],
+          );
+    $("title").replaceChildren(msg[0], node("br"), msg[1], node("em", msg[2]));
+    set("explain", msg[3]);
+    set(
+      "keymark",
+      old
+        ? t("各任务可能失去的次数", "Possible losses by task")
+        : tie
+          ? t("假设只按序号", "Index only · hypothetical")
+          : t("种子 + 序号", "Seed + index"),
+    );
+    set("case-score", score.hitA + " → " + score.hitB + " / " + score.b);
+    $("graph").replaceChildren(old ? intervals(v) : tiles(score));
+    set(
+      "caption",
+      old
+        ? t("亮点表示可能的整数值，横轴 0–10", "Lit marks show possible values from 0 to 10")
+        : t("每格一对，按结果重排", "One pair per tile, grouped by outcome"),
+    );
+    set(
+      "condition",
+      old
+        ? t(
+            "这是带前提的范围，没有观测到逐次变化。",
+            "These are conditional bounds. Individual switches are unknown.",
+          )
+        : tie
+          ? t("按序号对齐的 100 对中，100 对种子不同。", "Seeds differ on all 100 index matches.")
+          : t(
+              "记录相符不保证起始画面相同。",
+              "Matching identifiers do not establish identical starting images.",
+            ),
+    );
+    set(
+      "case-note",
+      old
+        ? t(
+            "公开记录 025000 和 040000。假定同一任务里两份各有 n 次，成功数为 a 和 b。失去次数的下界是 max(0, a − b)，上界是 min(a, n − b)。先逐任务计算，再分别求和。",
+            "Reports 025000 and 040000. With n shared trials and a and b successes, lost trials range from max(0, a − b) to min(a, n − b). Sum the limits over tasks.",
+          )
+        : tie
+          ? t(
+              "为展示对齐规则，特意选了两份不同设置的记录。A 的种子为 3000–3009，B 为 1000–1009。下表仅按任务和试次序号对齐，冲突指种子不同。",
+              "Two different setups chosen to illustrate the rule. A uses seeds 3000–3009 and B uses 1000–1009. This table matches task and index only. Conflicts are seed differences.",
+            )
+          : t(
+              "两份 L40S 报告分别标作 nas1 和 nas10。每个任务的种子都是 1000–1009。报告没有记录实际加载的初始状态行。每一格只表示同一个键的两次成功标签。",
+              "The L40S reports are labeled nas1 and nas10. Each task uses seeds 1000–1009. The loaded row is missing. A tile compares two success labels for a shared key.",
+            ),
+    );
+    renderTable("case-table", v);
+    $("case-detail").open = false;
+  }
+  const defaultLang = $("lang").getAttribute("href");
+  function route() {
+    const id = location.hash.slice(1);
+    const isCase = Object.hasOwn(DATA.cases, id);
+    if (!active || isCase) renderCase(isCase ? id : "nine");
+    if (isCase) window.scrollTo(0, 0);
+    if (id === "details") $("case-detail").open = true;
+    const suffix = ["probe", "mine"].includes(id) ? id : active;
+    $("lang").href =
+      (location.protocol === "file:" ? DATA.site + (zh ? "" : "zh/") : defaultLang) + "#" + suffix;
+  }
+  window.addEventListener("hashchange", route);
+  $("rows").addEventListener("click", () => ($("case-detail").open = true));
+  document.querySelectorAll("[data-case]").forEach((a) =>
+    a.addEventListener("click", () => {
+      if (location.hash === "#" + a.dataset.case) route();
+    }),
+  );
+  route();
+
+  const files = { A: null, B: null },
+    versions = { A: 0, B: 0 };
+  const pick = { A: "left", B: "right" };
+  const examples = { A: DATA.before, B: DATA.after };
+  const instructions = t("选择或拖入 JSON", "Choose or drop JSON");
+  let result = null;
+  const errors = {
+    layout: t(
+      "需要含 per_task 和逐次结果的报告。请检查下方格式说明。",
+      "Expected per_task with outcomes. See Supported fields below.",
+    ),
+    json: t(
+      "文件不是有效的 JSON。请检查是否截断或带有 NaN。",
+      "Invalid JSON. Check for truncation or NaN.",
+    ),
+    size: t(
+      "文件为空或超出大小、层数、任务或试次上限。",
+      "Empty file or a size, depth, task or trial limit was exceeded.",
+    ),
+    duplicate: t("JSON 中出现重复字段名。", "Repeated JSON property."),
+    empty: t("某个任务没有试次。", "A task has no trials."),
+    sameTask: t(
+      "任务在同一报告里重复，请先区分运行批次。",
+      "Duplicate task in a report. Separate the runs first.",
+    ),
+    conflict: t("逐次结果与另一份记录不一致。", "Redundant trial lists disagree."),
+    totals: t("报告汇总与逐次结果不一致。", "Aggregate counts disagree with individual trials."),
+    label: t("每次结果必须是 true 或 false。", "Each outcome must be true or false."),
+    task: t(
+      "任务名、任务编号无效或记录不一致。",
+      "Missing, unsupported or inconsistent task identifiers.",
+    ),
+    id: t(
+      "编号有冲突，或未使用范围内的非负整数。",
+      "IDs conflict or are outside the supported integer range.",
+    ),
+    utf: t("需要 UTF-8 文本。", "UTF-8 text required."),
+    read: t("读取失败，请重新选择文件。", "Read failed. Select the file again."),
+  };
+  function resetResult() {
+    result = null;
+    $("result").hidden = true;
+    for (const k of ["headline", "outcome", "advice", "lost", "task-table", "unresolved"])
+      $(k).replaceChildren();
+    $("inspect").open = false;
+    $("swap").disabled = true;
+  }
+  function pairsView(v) {
+    const { total: x, bounds: b } = v;
+    const list = node("div", null, "stats");
+    const values = [
+      [t("基线 A", "Baseline A"), pct(x.hitA, x.a), frac(x.hitA, x.a)],
+      [t("候选 B", "Candidate B"), pct(x.hitB, x.b), frac(x.hitB, x.b)],
+      [t("唯一对齐", "Unique matches"), comma(x.paired), t("共有任务 ", "Shared tasks ") + x.shared],
+    ];
+    if (x.paired)
+      values.push([
+        t("对齐部分净增", "Net on matches"),
+        signed(x.gained - x.lost),
+        t("新增减失去", "Gained − lost"),
+      ]);
+    else values.push([t("逐次变化", "Switches"), "—", t("无法统计", "Unknown")]);
+    for (const [label, value, detail] of values) {
+      const box = node("div");
+      box.append(node("small", label), node("strong", value), node("span", detail));
+      list.append(box);
+    }
+    $("headline").replaceChildren(list);
+    const advice = $("advice");
+    function note(s, warn = false) {
+      advice.append(node("p", s, warn ? "warn" : "note"));
+    }
+    if (x.paired) {
+      const l = legend(x);
+      l.classList.add("flat");
+      $("outcome").append(l);
+      const unpaired = x.a + x.b - 2 * x.paired;
+      if (unpaired)
+        note(
+          t(
+            "上方两项成功率覆盖各自的完整报告。保住、新增和失去只对应能匹配的 " +
+              x.paired +
+              " 对。未配对的 A 有 " +
+              (x.a - x.paired) +
+              " 次，B 有 " +
+              (x.b - x.paired) +
+              " 次。",
+            "The two rates cover the full reports. Switches cover only " +
+              x.paired +
+              " matches. Unmatched rows include " +
+              (x.a - x.paired) +
+              " in A and " +
+              (x.b - x.paired) +
+              " in B.",
+          ),
+          true,
+        );
+      if (x.conflicts)
+        note(
+          t(
+            x.conflicts +
+              " 对的其他已知编号不一致。这些变化依赖当前对齐规则。请先核对 CSV 中的 disagree 列。",
+            x.conflicts +
+              " pairs disagree on other recorded IDs. Switches depend on this rule. Review the disagree column in the CSV.",
+          ),
+          true,
+        );
+      if (x.unconfirmedState)
+        note(
+          t(
+            x.unconfirmedState +
+              " 对至少一侧没有初始状态编号。复查失败录像前，请先确认实际加载的行和第一帧。",
+            x.unconfirmedState +
+              " pairs lack an initial state ID on at least one side. Check the loaded rows and first frames before interpreting failures.",
+          ),
+        );
+      else
+        note(
+          t(
+            "即使编号一致，也请确认状态库版本、任务定义和第一帧。",
+            "Even with matching IDs, check the state bank revision, task definition and first frame.",
+          ),
+        );
+    } else if (b) {
+      const text = t(
+        "如果每个任务都覆盖了完全相同的试次，失去次数只能限定在 " +
+          b.minLost +
+          "–" +
+          b.maxLost +
+          "，新增在 " +
+          b.minGained +
+          "–" +
+          b.maxGained +
+          "。旧版报告缺少逐次键，无法确认实际变化。",
+        "If each task covers exactly the same trials, losses are bounded by " +
+          b.minLost +
+          "–" +
+          b.maxLost +
+          " and gains by " +
+          b.minGained +
+          "–" +
+          b.maxGained +
+          ". The old reports lack trial keys. Actual switches are unknown.",
+      );
+      note(text, true);
+    } else if (!x.shared)
+      note(
+        t(
+          "没有相同的任务组和编号。请核对任务定义和报告版本。",
+          "No shared group and task ID. Check task definitions and report versions.",
+        ),
+        true,
+      );
+    else if (x.missingA || x.missingB)
+      note(
+        t(
+          "没有可以唯一对齐的记录。缺少必要编号，请核对下方缺项。不可把未观察到的变化记成零。",
+          "No unique match. Check the missing identifiers below. Switches cannot be counted.",
+        ),
+        true,
+      );
+    else
+      note(
+        t(
+          "当前规则下找不到可唯一匹配的试次。检查编号范围和重复项。",
+          "No unique matches under this rule. Check identifier ranges and duplicates.",
+        ),
+        true,
+      );
+    if (v.rule === "slot" || v.rule === "seed")
+      note(
+        t(
+          "当前只用了一个编号。切回双键可检查这种对应关系是否仍成立。",
+          "You are using one ID. Switch back to both to test whether those matches survive.",
+        ),
+        true,
+      );
+    renderTable("task-table", v);
+    const selected = [
+      ["missing", t("缺对齐字段", "Missing keys")],
+      ["duplicate", t("任一侧重复", "Repeated on either side")],
+      ["other", t("对侧无此键", "Key absent opposite")],
+      ["absent", t("对侧无此任务", "Task absent opposite")],
+    ];
+    if (x.a !== x.paired || x.b !== x.paired) {
+      const rows = selected
+        .map(([id, name]) => [name, x[id + "A"], x[id + "B"]])
+        .filter((r) => r[1] || r[2]);
+      $("unresolved").append(
+        table([t("未对齐原因", "Unpaired rows"), "A", "B"], rows, t("未匹配次数", "Unmatched counts")),
+      );
+    }
+    const lost = v.items.filter((r) => r.status === "lost");
+    $("inspect").hidden = lost.length === 0;
+    if (lost.length) {
+      const h = [
+        t("任务", "Task"),
+        "A · seed",
+        "B · seed",
+        "A · ix",
+        "B · ix",
+        "A · state",
+        "B · state",
+      ];
+      $("lost").append(
+        table(
+          h,
+          lost
+            .slice(0, 100)
+            .map((r) => [
+              fmtKey(r.group, r.id),
+              r.left.seed,
+              r.right.seed,
+              r.left.slot,
+              r.right.slot,
+              r.left.state,
+              r.right.state,
+            ]),
+          t("从成功变失败的试次", "Lost trials"),
+        ),
+      );
+      if (lost.length > 100)
+        $("lost").append(
+          node("p", t("仅列前 100 对，CSV 包含全部。", "First 100 shown. CSV includes all.")),
+        );
+    }
+  }
+  function notify(text, bad = false) {
+    $("status").className = bad ? "warn" : "";
+    set("status", text);
+  }
+  function render() {
+    resetResult();
+    const by = $("by").value;
+    set(
+      "hint",
+      by === "state"
+        ? t("需逐次 metrics.init_state_id。", "Requires per-episode metrics.init_state_id.")
+        : by === "both"
+          ? t("仅匹配两侧各出现一次的组合。", "Each key must occur once on each side.")
+          : t("单键仅供交叉核对。", "Use a single key as a cross-check."),
+    );
+    let failed = [],
+      pending = false,
+      selected = 0;
+    for (const s of ["A", "B"]) {
+      const f = files[s];
+      const text = !f
+        ? instructions
+        : f.pending
+          ? t("正在读取…", "Reading…")
+          : f.error
+            ? t("请重新选择", "Select again")
+            : f.name + " · " + f.data.n + t(" 次", " trials");
+      set("file" + s, text);
+      if (f?.pending) pending = true;
+      if (f?.error) failed.push(s + " · " + (errors[f.error] || errors.read));
+      if (f?.data) selected++;
+      $(pick[s]).closest("label").classList.toggle("ready", !!f?.data);
+    }
+    if (failed.length) return notify(failed.join("　"), true);
+    if (pending) return notify(t("正在本机检查…", "Checking locally…"));
+    if (!selected) return notify("");
+    if (selected < 2) return notify(t("再选择一份报告。", "Select the other report."));
+    const x = files.A,
+      y = files.B;
+    const demo = x.example || y.example;
+    try {
+      result = P.join(x.data, y.data, by, true);
+      pairsView(result);
+      $("result").hidden = false;
+      $("swap").disabled = false;
+      const prefix = demo ? t("包含虚构演练数据。", "Includes synthetic practice data. ") : "";
+      notify(
+        prefix +
+          labels[by] +
+          t("，对上 " + result.total.paired + " 对。", " · " + result.total.paired + " unique pairs."),
+        demo,
+      );
+    } catch {
+      resetResult();
+      notify(errors.read, true);
+    }
+  }
+  async function add(s, file) {
+    const ver = ++versions[s];
+    files[s] = { pending: true };
+    render();
+    const fail = (code) => {
+      if (ver === versions[s]) {
+        files[s] = { error: code };
+        render();
+      }
+    };
+    if (!file.size || file.size > P.MAX) return fail("size");
+    let b, raw;
+    try {
+      b = await file.arrayBuffer();
+    } catch {
+      return fail("read");
+    }
+    if (ver !== versions[s]) return;
+    try {
+      raw = new TextDecoder("utf-8", { fatal: true }).decode(b);
+    } catch {
+      return fail("utf");
+    }
+    try {
+      files[s] = { data: P.parse(raw), name: file.name };
+    } catch (e) {
+      return fail(e.code);
+    }
+    render();
+  }
+  function clear() {
+    for (const s of ["A", "B"]) {
+      versions[s]++;
+      files[s] = null;
+      $(pick[s]).value = "";
+    }
+    $("by").value = "both";
+    render();
+  }
+  function removeDemo() {
+    if (files.A?.example || files.B?.example) clear();
+  }
+  for (const s of ["A", "B"]) {
+    const input = $(pick[s]),
+      label = input.closest("label");
+    input.addEventListener("change", () => {
+      const file = input.files[0];
+      input.value = "";
+      if (file) {
+        removeDemo();
+        add(s, file);
+      }
+    });
+    label.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      label.classList.add("over");
+    });
+    label.addEventListener("dragleave", () => label.classList.remove("over"));
+    label.addEventListener("drop", (e) => {
+      e.preventDefault();
+      label.classList.remove("over");
+      const list = Array.from(e.dataTransfer.files);
+      if (list.length === 1) {
+        removeDemo();
+        add(s, list[0]);
+      } else if (list.length === 2) {
+        clear();
+        add("A", list[0]);
+        add("B", list[1]);
+      } else {
+        clear();
+        notify(t("一次拖入一份或两份报告。", "Drop one or two reports."), true);
+      }
+    });
+  }
+  $("demo").addEventListener("click", () => {
+    clear();
+    for (const s of ["A", "B"])
+      files[s] = { data: P.parse(examples[s]), name: t("演练 ", "Practice ") + s, example: true };
+    render();
+  });
+  $("clear").addEventListener("click", clear);
+  $("swap").addEventListener("click", () => {
+    if (result) {
+      [files.A, files.B] = [files.B, files.A];
+      render();
+    }
+  });
+  $("by").addEventListener("change", render);
+  function save(file, text, type) {
+    const url = URL.createObjectURL(new Blob([text], { type: type + ";charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = file;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+  for (const [id, s] of [
+    ["before", "A"],
+    ["after", "B"],
+  ]) {
+    $(id).addEventListener("click", (e) => {
+      e.preventDefault();
+      save(id + ".json", examples[s], "application/json");
+    });
+  }
+  $("export").addEventListener("click", () => {
+    if (result) save("trial-pairs-" + result.rule + ".csv", P.csv(result), "text/csv");
+  });
+  $("brief").addEventListener("click", () => {
+    if (!result) return;
+    const { rule, left, right, total, bounds } = result;
+    const brief = {
+      rule,
+      left,
+      right,
+      total,
+      bounds,
+      synthetic: !!(files.A.example || files.B.example),
+    };
+    save("trial-pairs-counts.json", JSON.stringify(brief, null, 2) + "\n", "application/json");
+  });
+  clear();
+
+  function unpack(code) {
+    const raw = atob(code),
+      out = new Uint8Array(65536);
+    let i = 0;
+    for (let j = 0; j < raw.length; j++) {
+      const v = raw.charCodeAt(j);
+      if (v) out[i++] = v;
+      else i += raw.charCodeAt(++j);
+    }
+    if (i !== 65536) throw Error("map");
+    return out;
+  }
+  function drawMap(arm, threshold) {
+    const c = $(arm + "-map"),
+      ctx = c.getContext("2d");
+    const dif = unpack(DATA.maps[arm]),
+      pixels = ctx.createImageData(256, 256);
+    let changed = 0;
+    for (let i = 0; i < dif.length; i++) {
+      const n = dif[i],
+        j = i * 4;
+      if (n > threshold) {
+        changed++;
+        const k = Math.sqrt(n / 255);
+        pixels.data.set(
+          [Math.round(40 + 207 * k), Math.round(161 + 87 * k), Math.round(155 - 92 * k), 255],
+          j,
+        );
+      } else pixels.data.set([8, 34, 34, 255], j);
+    }
+    ctx.putImageData(pixels, 0, 0);
+    const count = DATA.keys[arm];
+    set(arm + "-pairs", count[threshold] + " / 100");
+    const desc = t(
+      "示例改变 " + comma(changed) + " 像素",
+      comma(changed) + " changed pixels in example",
+    );
+    set(arm + "-pixels", desc);
+    c.setAttribute("aria-label", desc);
+  }
+  function compareMaps(threshold) {
+    for (const arm of ["repeat", "seed", "row"]) drawMap(arm, threshold);
+    $("one").setAttribute("aria-pressed", threshold ? "true" : "false");
+    $("exact").setAttribute("aria-pressed", threshold ? "false" : "true");
+    const m = DATA.keys.seed[threshold + 2];
+    set(
+      "reading",
+      t(
+        "每张图只展示任务 0、序号 0 的差异。只改种子的 100 对中，变化最少的一对也有 " +
+          comma(m) +
+          " 个主相机像素超过阈值（每帧 65,536 个）。",
+        "Maps show only task 0, slot 0. Across 100 seed changes, even the closest pair differed above threshold at " +
+          comma(m) +
+          " of 65,536 main camera pixels.",
+      ),
+    );
+  }
+  $("one").addEventListener("click", () => compareMaps(1));
+  $("exact").addEventListener("click", () => compareMaps(0));
+  compareMaps(1);
+})();
+</script>
+</body>
+</html>

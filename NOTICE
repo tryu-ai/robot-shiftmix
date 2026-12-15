@@ -18,3 +18,7 @@ task-weight and missing-outcome checks. All private CSV examples are fictional.
 
 Same Start? uses independent measurements of public simulator code, including
 the RLinf fork of LIBERO-PRO. See starts/NOTICE and starts/study/LICENSE-LIBERO-PRO.txt.
+
+Trial Pairs uses aggregate counts from five public reports and an independent
+LeRobot reset experiment. For sources, see starts/pairs/NOTICE and
+starts/pairs/study/README.md.

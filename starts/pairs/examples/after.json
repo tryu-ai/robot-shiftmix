@@ -1,0 +1,106 @@
+{
+  "per_task": [
+    {
+      "task_group": "practice",
+      "task_id": 0,
+      "metrics": {
+        "per_episode": [
+          {
+            "seed": 103,
+            "episode_ix": 3,
+            "success": false,
+            "metrics": {
+              "init_state_id": 3
+            }
+          },
+          {
+            "seed": 102,
+            "episode_ix": 2,
+            "success": true,
+            "metrics": {
+              "init_state_id": 2
+            }
+          },
+          {
+            "seed": 101,
+            "episode_ix": 1,
+            "success": false,
+            "metrics": {
+              "init_state_id": 1
+            }
+          },
+          {
+            "seed": 100,
+            "episode_ix": 0,
+            "success": true,
+            "metrics": {
+              "init_state_id": 0
+            }
+          }
+        ],
+        "successes": [
+          false,
+          true,
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "task_group": "practice",
+      "task_id": 1,
+      "metrics": {
+        "per_episode": [
+          {
+            "seed": 101,
+            "episode_ix": 1,
+            "success": false,
+            "metrics": {
+              "init_state_id": 1
+            }
+          },
+          {
+            "seed": 100,
+            "episode_ix": 0,
+            "success": true,
+            "metrics": {
+              "init_state_id": 0
+            }
+          }
+        ],
+        "successes": [
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "task_group": "practice",
+      "task_id": 2,
+      "metrics": {
+        "per_episode": [
+          {
+            "seed": 101,
+            "episode_ix": 1,
+            "success": false,
+            "metrics": {
+              "init_state_id": 1
+            }
+          },
+          {
+            "seed": 100,
+            "episode_ix": 0,
+            "success": true,
+            "metrics": {
+              "init_state_id": 0
+            }
+          }
+        ],
+        "successes": [
+          false,
+          true
+        ]
+      }
+    }
+  ]
+}

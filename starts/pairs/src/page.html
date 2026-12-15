@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="@LANG@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'sha256-@STYLEHASH@'; script-src 'sha256-@HASH@'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>[[多成功 9 次，又丢了哪 13 次？对比两份 LeRobot 评测 · Trial Pairs|Up nine. Lost thirteen. Compare two LeRobot eval_info.json files · Trial Pairs]]</title>
+<meta name="description" content="[[把机器人评测的总分拆成保住、新增、失去和两次都没成功的试次。离线核对种子和序号，导出逐次差异。|Reconcile gains and losses across two LeRobot reports. Check seeds, episode indices, missing keys and the limits of older logs. Offline CSV export.]]">
+<meta property="og:title" content="[[成功总数增加 9 次，还有 13 次从成功变失败？|Up nine. Lost thirteen.]]">
+<meta property="og:image" content="@SITE@@COVER@">
+<meta property="og:image:alt" content="[[两份公开报告中，保住 60 次，新增 22 次，失去 13 次，两次都没成功 5 次。|100 matched keys. 60 kept, 22 gained, 13 lost and 5 missed both times.]]">
+<meta property="og:description" content="[[用两份现成报告，找出藏在成功率里的变化。|Find the switches hidden in two success rates, locally in your browser.]]">
+<meta property="og:type" content="website">
+<meta property="og:url" content="@CANON@">
+<link rel="canonical" href="@CANON@">
+<link rel="alternate" hreflang="en" href="@SITE@">
+<link rel="alternate" hreflang="zh-Hans" href="@SITE@zh/">
+<link rel="icon" href="data:,">
+<style>@CSS@</style>
+</head>
+<body>
+<a class="skip" href="#mine">[[跳到报告对比|Skip to report comparison]]</a>
+<div class="dark">
+<header class="wrap">
+ <a href="#nine" class="brand"><span aria-hidden="true"><i></i><i></i><i></i><i></i></span>Trial Pairs</a>
+ <nav><a href="#mine">[[对比报告|Compare]]</a><a href="#probe">[[实测|Reset test]]</a><a href="@REPO@" class="git">GitHub ↗</a><a href="@ALT@" id="lang">[[English|中文]]</a></nav>
+</header>
+<main class="wrap" id="cases">
+ <div id="choices" role="group" aria-label="[[选择案例|Select a comparison]]">
+ <a href="#nine" data-case="nine" aria-current="true"><small>01</small> [[净增 9 次|Net +9]]</a>
+ <a href="#tie" data-case="tie"><small>02</small> [[同得 82 分|Both 82%]]</a>
+ <a href="#old" data-case="old"><small>03</small> [[旧版报告|Older logs]]</a>
+ </div>
+ <section class="intro" aria-live="polite" aria-atomic="true">
+ <div class="lead">
+  <p class="kicker" id="info">LIBERO-SPATIAL　/　[[公开报告|PUBLIC REPORTS]]</p>
+  <h1 id="title">[[多成功 9 次，<br>又丢了 <em>13 次。</em>|Up nine.<br>Lost <em>thirteen.</em>]]</h1>
+  <p id="explain">[[从 73/100 到 82/100。在任务、种子和序号都相符的记录里，有 22 次由失败变成功，另有 13 次由成功变失败。|From 73/100 to 82/100. Matching task, seed and episode index reveals 22 new successes and 13 earlier successes that turned into failures.]]</p>
+  <div class="actions"><a class="btn bright" href="#mine">[[对比我的报告|Compare my reports]] <span aria-hidden="true">↓</span></a><a id="reason" href="#probe">[[为什么要看两个编号？|Why two keys?]]</a></div>
+ </div>
+ <div id="visual">
+  <div class="edge"><span id="keymark"></span><strong id="case-score"></strong></div>
+  <div id="graph"></div>
+  <div class="edge low"><span id="caption"></span><span id="source"><a id="sourceA" rel="noreferrer" href="@A@">A ↗</a><a id="sourceB" rel="noreferrer" href="@B@">B ↗</a></span></div>
+ </div>
+ </section>
+ <div class="hero-foot"><span id="condition">[[记录相符不保证起始画面相同。|Matching identifiers do not establish identical starting images.]]</span>
+ <a id="rows" href="#details">[[看分任务明细|See task breakdown]] ↓</a></div>
+ <details id="case-detail"><summary id="details">[[案例依据与逐任务数字|Case notes and task counts]]</summary>
+ <p id="case-note"></p>
+ <div id="case-table"></div>
+ <p>[[案例为看到数据后选取的特例。仅重算已有结果，未重跑策略，不能用来推断变化原因或优劣。|Examples selected after seeing the results. Recounts only. No policy rerun, causal inference or ranking.]] <a href="@STUDY@">[[五份原始出处与复算|Five sources and reproduction]] ↗</a></p>
+ </details>
+ </main>
+</div>
+<noscript>[[使用本地对比功能需要 JavaScript，也可以用仓库里的命令行工具。|Enable JavaScript for comparisons or use the CLI in the repository.]]</noscript>
+<div class="wrap">
+ <section class="tool" id="mine" aria-labelledby="mine-title">
+ <div class="bar"><div><div class="kicker">01　/　EVAL_INFO.JSON</div><h2 id="mine-title">[[两份报告，哪些变了？|Where did the wins move?]]</h2></div>
+ <div class="buttons"><button id="demo" type="button">[[用 8 次虚构试验演练|Try 8 synthetic trials]]</button><button type="button" id="clear">[[清空|Clear]]</button></div></div>
+ <p class="sub">[[分别选择基线与候选的 LeRobot 报告，或把两份 JSON 一起拖入框中。仅在本机读取，无上传。每份最多 16 MiB。|Pick baseline and candidate LeRobot reports or drop both JSON files into one box. Read locally without uploads. Up to 16 MiB per file.]]</p>
+ <div class="files">
+ <label class="drop" for="left"><b>A</b><span><strong>[[基线报告|Baseline]]</strong><span id="fileA">[[选择或拖入 JSON|Choose or drop JSON]]</span></span><input autocomplete="off" type="file" id="left" accept=".json,application/json"></label>
+ <button type="button" id="swap" title="[[互换 A 和 B|Swap A and B]]" aria-label="[[互换 A 和 B|Swap A and B]]" disabled>⇄</button>
+ <label class="drop" for="right"><b>B</b><span><strong>[[候选报告|Candidate]]</strong><span id="fileB">[[选择或拖入 JSON|Choose or drop JSON]]</span></span><input autocomplete="off" type="file" id="right" accept=".json,application/json"></label>
+ </div>
+ <div class="settings">
+ <label for="by">[[同一任务内，按什么对齐？|Within a task, match by]]</label>
+ <select id="by" autocomplete="off"><option value="both">[[种子和试次序号|Seed + episode index]]</option><option value="slot">[[仅试次序号|Episode index alone]]</option><option value="seed">[[仅种子|Seed alone]]</option><option value="state">[[种子和初始状态编号|Seed + initial state ID]]</option></select>
+ <span id="hint">[[仅匹配两侧各出现一次的组合。|Each key must occur once on each side.]]</span>
+ </div>
+ <div id="status" role="status"></div>
+ <div id="result" hidden>
+ <div id="headline"></div>
+ <div id="outcome"></div>
+ <div id="advice"></div>
+ <div class="bar under"><h3>[[值得回看的任务|Tasks to revisit]]</h3>
+ <div class="buttons"><button id="brief" type="button">[[导出计数摘要|Save count summary]]</button><button id="export" class="primary" type="button">[[逐次明细 CSV|Trial CSV]] ↓</button></div></div>
+ <div id="task-table"></div>
+ <div id="unresolved"></div>
+ <details id="inspect"><summary>[[查看从成功变失败的试次|Inspect lost trials]]</summary><div id="lost"></div></details>
+ <p class="small">[[摘要只有统计数与规则，不含文件名或任务名。CSV 含任务和试次标识，分享前请检查。切换语言或刷新会清空输入。|The summary omits file and task names. The CSV includes task and trial identifiers. Check it before sharing. Changing language or refreshing clears inputs.]]</p>
+ </div>
+ <details class="help"><summary>[[支持的字段与读数限制|Supported fields and interpretation]]</summary>
+ <p>[[任务由 <code>task_group</code> 和整数 <code>task_id</code> 确定。读取 <code>per_task[].metrics.per_episode[]</code> 下的布尔 <code>success</code>、<code>seed</code>、<code>episode_ix</code> 或 <code>episode_index</code>，以及可选的 <code>metrics.init_state_id</code>。旧版 <code>metrics.successes</code> 只能按任务汇总。|Tasks are keyed by <code>task_group</code> and integer <code>task_id</code>. Reads boolean <code>success</code>, <code>seed</code>, <code>episode_ix</code> or <code>episode_index</code> and optional <code>metrics.init_state_id</code> in <code>per_task[].metrics.per_episode[]</code>. Older <code>metrics.successes</code> supports task totals only.]]</p>
+ <p>[[序号指文件里的试次编号。实际场景还取决于任务版本、状态库、加载顺序和环境。工具不把数组位置当作序号，也无法确认不同评测器的编号含义相同。每份最多 50,000 次、2,048 个任务。|Index means the recorded episode number. Scenes can also depend on task revision, state bank, ordering and environment. The tool does not infer keys from array positions or know whether evaluators use the same numbering. Each report may contain 50,000 trials and 2,048 tasks.]]</p>
+ <p><a href="@GUIDE@">[[完整输入规范与命令行|Full input guide and CLI]] ↗</a>　<a id="before" download="before.json" href="#mine">[[下载虚构 A|Synthetic A]] ↓</a>　<a id="after" download="after.json" href="#mine">[[下载虚构 B|Synthetic B]] ↓</a></p>
+ </details>
+ </section>
+ @PROBE@
+ <footer><div>Trial Pairs　·　<a href="@PARENT@">Same Start?</a>　/　<a href="@REPO@">GitHub ↗</a></div><a href="@CREDIT@">[[来源与许可|Credits and licenses]] ↗</a></footer>
+</div>
+<!-- @CREDITS@ -->
+<script>@JS@</script>
+</body>
+</html>
