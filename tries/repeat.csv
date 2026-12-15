@@ -1,0 +1,16 @@
+case_id,record,result
+C01,0,pass
+C01,1,pass
+C01,2,pass
+C02,1,fail
+C02,2,pass
+C02,3,pass
+C03,2,pass
+C03,4,pass
+C04,0,pass
+C04,1,unknown
+C05,0,fail
+C05,1,fail
+C05,2,fail
+C06,1,pass
+C06,2,fail

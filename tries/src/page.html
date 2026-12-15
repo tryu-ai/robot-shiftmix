@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="[[en||zh-Hans]]">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';form-action 'none';script-src @SCRIPTHASHES@;style-src @STYLEHASH@;img-src 'self' data:;connect-src 'none'">
+<title>[[Three Tries · Would you accept one win?||三次都过吗 · 一次通过够不够？]] — ShiftMix</title>
+<meta name="description" content="[[Inspect 188 real robot attempts behind 67 decisions. Switch the pass rule or check your own trials and handoffs offline.||查看 67 个机器人设计背后的 188 条真机记录，换个验收规则，或离线复核自己的试验和接手记录。]]">
+<meta property="og:title" content="[[Three Tries · They both cleared 8 of 11||三次都过吗 · 同样过了 11 关里的 8 关]]">
+<meta property="og:description" content="[[Which two results change when all three records must show success? Check the original attempts or bring your own.||要求三条记录都成功，哪两关变了？可直接回看证据，或在本机检查自己的表。]]">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tryu-ai.github.io/robot-shiftmix/tries/[[cover.png||cover-zh.png]]">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tryu-ai.github.io/robot-shiftmix/tries/[[||zh/]]">
+<style>@CSS@</style>
+</head>
+<body>
+<a class="skip" href="#compare">[[Go to comparison||跳到比较]]</a>
+<header class="top">
+ <div class="wrap nav">
+ <a href="#start" class="brand"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+ <rect x="0" y="0" width="32" height="32" fill="currentColor" rx="8"/>
+ <path d="M8 22v-9m8 9V8m8 14v-9" stroke="#fffdf8" stroke-linecap="round" stroke-width="4"/><path d="M16 12v-4" stroke="#e2ee70" stroke-linecap="round" stroke-width="4"/>
+ </svg>[[Three Tries||三次都过吗]] <small>ShiftMix</small></a>
+ <nav><a href="#all">[[All 67||全部 67 个]]</a><a href="#method">[[Method||怎么算]]</a><a href="[[zh/index.html||../index.html]]" lang="[[zh-Hans||en]]" id="lang">[[中文||EN]]</a><a href="#mine" class="jump">[[Use my data||用自己的表]] <span aria-hidden="true">↓</span></a></nav>
+ </div>
+</header>
+<main class="wrap" id="start">
+<noscript>[[Open this file in a browser with JavaScript enabled for the interactive comparison.||请用启用 JavaScript 的浏览器打开这份本地文件。]]</noscript>
+<section class="intro">
+ <div class="eyebrow"><span class="lamp"></span>[[Real robot trials||真机试验]] <span class="muted">/</span> RoboBuilder <span class="muted">/</span> L1 + L2</div>
+ <h1 id="headline">[[Both cleared 8 of 11. <em>Once enough?</em>||同样过了 8 关，<em>一次就够吗？</em>]]</h1>
+ <p>[[Two coding agents designed robots for the same obstacle courses. Change how many of three records must show a crossing.||两种编程智能体为相同关卡设计机器人。每个设计都有三条实测记录，改一改过关条件，看看哪几关会变。]]</p>
+</section>
+<section id="compare" class="board" aria-label="[[Compare crossing designs||对照越障设计]]">
+ <div class="bar">
+  <div class="control"><span class="key">[[To pass||通过要求]]</span><div class="segments" id="threshold" role="group" aria-label="[[Successful crossings required||至少几次成功]]">
+   <button data-k="1" aria-pressed="true">[[1 or more||至少 1 次]]</button><button data-k="2" aria-pressed="false">[[2 or more||至少 2 次]]</button><button data-k="3" aria-pressed="false">[[All 3||3 次全过]]</button>
+  </div></div>
+  <label class="control sample"><span class="key">[[Courses||样本]]</span>
+   <select id="sample">
+    <option value="complete">[[11 · Three records each||11 关 · 均有三条]]</option>
+    <option value="consecutive_ids">[[9 · IDs 0, 1, 2 only||9 关 · 编号齐全]]</option>
+    <option value="shared">[[13 · Include gaps||13 关 · 含缺项]]</option>
+   </select>
+  </label>
+ </div>
+ <div id="scope"></div>
+ <div id="duel"></div>
+ <div class="legend">
+   <span><i class="mark P">✓</i> [[Crossed||成功]]</span>
+   <span><i class="mark F">×</i> [[Missed||失败]]</span>
+   <span><i class="mark U">·</i> [[Missing||缺记录]]</span>
+   <span class="outline-key"><i></i> [[Meets rule||满足条件]]</span>
+   <span>[[Select a tile for the source.||点小格看原始记录。]]</span>
+ </div>
+ <div id="callout" role="status"></div>
+ <div id="peek" hidden></div>
+ <details id="expanded"><summary>[[See all four agents on these courses||同一批关卡，展开看四种方案]]</summary><div id="four"></div></details>
+</section>
+<p class="fine">[[An independent reanalysis of the ||独立复算自 ]]<a href="@PAPER@" target="_blank" rel="noopener noreferrer">[[RoboBuilder paper||RoboBuilder 论文]] ↗</a>[[ and published records. These are recorded outcomes from selected builds. They do not estimate future reliability.||及配套公开记录。这里比较选定设计留下的结果，不能推算未来可靠性。]]</p>
+<section id="all">
+ <div class="section-title"><div>
+ <div class="eyebrow">01　/　[[Evidence review||证据复查]]</div>
+ <h2>[[Which designs need another look?||下一步，先查哪几份？]]</h2></div>
+ <div class="review-tools"><button id="public-save" class="flat">[[Export list||导出清单]] ↓</button><button class="flat" id="source-to-mine">[[Check all 188 rows below||用下方工具复算 188 条]] ↓</button></div></div>
+ <p class="introcopy">[[All 67 matched designs from the first two levels. Of the 49 that crossed at least once, 37 have three wins, 6 have a recorded miss, and 6 have only wins but fewer than three records.||前两级共匹配 67 个设计。其中 49 个至少成功过一次。若要求三次全过，37 个达标，6 个已有失败，6 个只见成功但未满三条。]]</p>
+ <div class="review">
+   <div class="bar">
+     <div class="control"><span class="key">[[Of three||三条里]]</span>
+       <div id="audit-rule" class="segments" role="group" aria-label="[[Review pass rule||复查条件]]">
+        <button data-k="1" aria-pressed="false">[[1+||至少 1 次]]</button><button data-k="2" aria-pressed="false">[[2+||至少 2 次]]</button><button data-k="3" aria-pressed="true">[[All 3||3 次全过]]</button>
+       </div>
+     </div>
+     <label class="check"><input type="checkbox" checked id="passed">[[Only designs that crossed once or more (49)||只看至少成功一次的 49 个]]</label>
+   </div>
+   <div id="main-stats" class="tiles"></div>
+   <div id="what"></div>
+   <div id="case-list"></div>
+   <div class="foot">[[The original verdict uses the tries actually run. Here the question is what a fixed three-record requirement would establish. A missing slot may never have been run.||原始判定看已经执行的尝试。这里假设要凭三条记录验收。空位有可能从未试过，不能直接当作失败。]]</div>
+ </div>
+</section>
+<section id="mine">
+ <div class="section-title"><div><div class="eyebrow">02　/　[[Your records||自己试]]</div>
+ <h2>[[Check a table on your device||把自己的表放在本机核对]]</h2></div>
+ <span class="local">[[Local only · no uploads||只在本机处理 · 不上传]]</span></div>
+ <div class="work">
+  <div class="segments switch" role="group" id="mode" aria-label="[[Record type||记录类型]]">
+    <button data-mode="repeat" aria-pressed="true">[[Repeat tests||同一设计重复测]]</button><button data-mode="flow" aria-pressed="false">[[Retries & handoffs||失败重试与接手]]</button>
+  </div>
+  <p id="usage"></p>
+  <div class="toolbar">
+   <button class="small" id="demo">[[Example||试示例]]</button>
+   <button class="plain" id="template">[[CSV sample||示例 CSV]] ↓</button>
+   <button class="plain" id="browse">[[Open CSV / TSV||打开 CSV / TSV]]</button>
+   <input type="file" hidden id="upload" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values">
+   <button class="plain" id="clear">[[Clear both||全部清空]]</button>
+  </div>
+  <div id="drop">
+   <label class="sr" for="raw">[[Paste table including headers||粘贴含表头的表格]]</label>
+   <textarea id="raw" rows="6" maxlength="1000001" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="limits"></textarea>
+  </div>
+  <div class="info"><span id="limits">[[Use anonymous codes. UTF-8 · up to 1 MB or 12,000 rows.||请用匿名编号。UTF-8，最多 1 MB、12,000 行。]]</span><span id="kind"></span></div>
+  <details><summary>[[Headers, rules and privacy||表头、规则与隐私]]</summary><div id="help"></div></details>
+  <label id="plan-line" for="plan"><span>[[Planned IDs <small>optional</small>||计划编号总数 <small>可选</small>]]</span>
+  <input id="plan" type="text" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="[[Total IDs||总个数]]" aria-describedby="plan-note">
+  <small id="plan-note">[[Count distinct cases or jobs, not rows. The total cannot verify which IDs were planned.||填不同样本或工单的计划总数，按编号去重。总数一致也无法确认具体名单。]]</small></label>
+  <div class="run">
+    <div class="control" id="own-choice"><span class="key">[[Of three||三条里]]</span><div class="segments" id="own-rule" role="group" aria-label="[[My pass rule||我的通过条件]]"><button data-k="1" aria-pressed="false">[[1+||至少 1 次]]</button><button data-k="2" aria-pressed="false">[[2+||至少 2 次]]</button><button data-k="3" aria-pressed="true">[[All 3||3 次全过]]</button></div></div>
+    <button id="check" class="dark">[[Check table||核对表格]] →</button>
+  </div>
+  <div id="error" role="alert" hidden></div>
+  <div id="own" hidden>
+    <div class="section-title"><h3 id="own-heading" role="status"></h3><div class="toolbar"><button class="small" id="save-note">[[Summary without IDs||无编号摘要]] ↓</button><button class="small" id="save-my">[[Details with IDs||带编号明细]] ↓</button></div></div>
+    <p id="coverage"></p><div class="tiles" id="own-stats"></div>
+    <p id="own-text"></p>
+    <div id="own-table"></div>
+  </div>
+ </div>
+</section>
+<section id="method">
+ <div class="section-title"><div><div class="eyebrow">03　/　[[Method||口径]]</div><h2>[[Which records count?||哪些记录算在里面？]]</h2></div><button class="flat" id="raw-study">[[67 designs · CSV||67 个设计 · CSV]] ↓</button></div>
+ <div class="sources">@METHOD@</div>
+</section>
+</main>
+<footer><div class="wrap bottom">
+ <span>[[Three Tries||三次都过吗]]　·　ShiftMix</span>
+ <a href="[[../index.html#en||../../index.html#zh]]">[[Task mix||换任务占比]] ↗</a>
+ <a href="[[../clock/index.html||../../clock/zh/index.html]]">[[Time limits||换截止时间]] ↗</a>
+ <a href="https://github.com/tryu-ai/robot-shiftmix/tree/main/tries" rel="noreferrer noopener" target="_blank">GitHub ↗</a>
+</div></footer>
+<script id="attribution" type="text/plain">@LICENSE@</script>
+<script>@CORE@</script>
+<script>@DATA@
+@UI@</script>
+</body></html>

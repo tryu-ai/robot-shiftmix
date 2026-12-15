@@ -1,0 +1,17 @@
+job_id,step,route,result
+J01,1,primary,pass
+J02,1,primary,fail
+J02,2,primary,pass
+J03,1,primary,fail
+J03,2,backup,pass
+J04,1,primary,fail
+J04,2,backup,fail
+J04,3,human,pass
+J05,1,primary,fail
+J05,2,backup,fail
+J06,1,primary,fail
+J06,2,human,unknown
+J07,1,primary,pass
+J08,1,primary,pass
+J09,1,primary,pass
+J10,1,primary,pass

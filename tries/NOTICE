@@ -1,0 +1,21 @@
+Three Tries · an independent ShiftMix analysis
+
+Software, interface and original examples are under the repository's Apache License 2.0.
+The data below retain their separate attribution and license.
+
+RoboBuilder: Agentic Robot Co-Design with Real-world Video Feedback in the Loop
+Ghadi Nehme, Dahyun Nam, Akshay Govind Srinivasan and Faez Ahmed, 2026
+https://arxiv.org/abs/2611.23855
+Copyright (c) 2026 Ghadi Nehme, reference results.
+https://github.com/ghadinehme/RoboBuilder/blob/5d8ebfc07a7e99ed870d1777f53cd2ef59fec84a/LICENSE-DATA
+https://huggingface.co/datasets/DeCoDELab/RoboBuilder/tree/55b80cf4a125ba760c37f1a4894f7ce37fb64ce1
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Adapted. Selected accepted initial crossing designs for levels 1 and 2 and matched
+them to public trial metadata. Reduced, joined and regrouped records. Added rule
+comparisons, missing-outcome checks, linked source identifiers and visual summaries.
+The CSVs in study/, public example rows embedded in the two pages, and their
+illustrations use this adapted CC BY 4.0 data. No raw video, hardware files, model
+weights or third-party software are bundled. The separate user-input samples are
+fictional. No endorsement or affiliation is implied.

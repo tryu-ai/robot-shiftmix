@@ -1,0 +1,61 @@
+cohort,agent,required,met,ruled_out,open,designs
+all,All,1,49,16,2,67
+all,All,2,41,21,5,67
+all,All,3,37,24,6,67
+all,GPT-6 Astra,1,15,3,1,19
+all,GPT-6 Astra,2,11,6,2,19
+all,GPT-6 Astra,3,9,6,4,19
+all,GPT-6.1 Sol,1,12,4,1,17
+all,GPT-6.1 Sol,2,10,5,2,17
+all,GPT-6.1 Sol,3,10,6,1,17
+all,Opus 5.5,1,12,6,0,18
+all,Opus 5.5,2,10,7,1,18
+all,Opus 5.5,3,10,7,1,18
+all,Sonnet 5.5,1,10,3,0,13
+all,Sonnet 5.5,2,10,3,0,13
+all,Sonnet 5.5,3,8,5,0,13
+complete,All,1,33,11,0,44
+complete,All,2,30,14,0,44
+complete,All,3,29,15,0,44
+complete,GPT-6 Astra,1,8,3,0,11
+complete,GPT-6 Astra,2,6,5,0,11
+complete,GPT-6 Astra,3,6,5,0,11
+complete,GPT-6.1 Sol,1,8,3,0,11
+complete,GPT-6.1 Sol,2,8,3,0,11
+complete,GPT-6.1 Sol,3,8,3,0,11
+complete,Opus 5.5,1,9,2,0,11
+complete,Opus 5.5,2,8,3,0,11
+complete,Opus 5.5,3,8,3,0,11
+complete,Sonnet 5.5,1,8,3,0,11
+complete,Sonnet 5.5,2,8,3,0,11
+complete,Sonnet 5.5,3,7,4,0,11
+consecutive_ids,All,1,28,8,0,36
+consecutive_ids,All,2,27,9,0,36
+consecutive_ids,All,3,26,10,0,36
+consecutive_ids,GPT-6 Astra,1,7,2,0,9
+consecutive_ids,GPT-6 Astra,2,6,3,0,9
+consecutive_ids,GPT-6 Astra,3,6,3,0,9
+consecutive_ids,GPT-6.1 Sol,1,7,2,0,9
+consecutive_ids,GPT-6.1 Sol,2,7,2,0,9
+consecutive_ids,GPT-6.1 Sol,3,7,2,0,9
+consecutive_ids,Opus 5.5,1,7,2,0,9
+consecutive_ids,Opus 5.5,2,7,2,0,9
+consecutive_ids,Opus 5.5,3,7,2,0,9
+consecutive_ids,Sonnet 5.5,1,7,2,0,9
+consecutive_ids,Sonnet 5.5,2,7,2,0,9
+consecutive_ids,Sonnet 5.5,3,6,3,0,9
+shared,All,1,41,11,0,52
+shared,All,2,36,14,2,52
+shared,All,3,33,16,3,52
+shared,GPT-6 Astra,1,10,3,0,13
+shared,GPT-6 Astra,2,7,5,1,13
+shared,GPT-6 Astra,3,6,5,2,13
+shared,GPT-6.1 Sol,1,10,3,0,13
+shared,GPT-6.1 Sol,2,9,3,1,13
+shared,GPT-6.1 Sol,3,9,3,1,13
+shared,Opus 5.5,1,11,2,0,13
+shared,Opus 5.5,2,10,3,0,13
+shared,Opus 5.5,3,10,3,0,13
+shared,Sonnet 5.5,1,10,3,0,13
+shared,Sonnet 5.5,2,10,3,0,13
+shared,Sonnet 5.5,3,8,5,0,13

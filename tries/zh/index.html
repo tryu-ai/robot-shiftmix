@@ -1,0 +1,3269 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';form-action 'none';script-src 'sha256-TZdJm1U2uOit4bNgQ1eQkN3CgCOvH3Lw43v0lpEn31A=' 'sha256-BcfTnq4CbBGaTxiQtrJvZU7XPrwlGv3DuL6JJtoGnZU=';style-src 'sha256-fbmzZ5FfKZdqqqSBPN5rPBdkBX3Z0YERYvyjzHYjIpM=';img-src 'self' data:;connect-src 'none'">
+<title>三次都过吗 · 一次通过够不够？ — ShiftMix</title>
+<meta name="description" content="查看 67 个机器人设计背后的 188 条真机记录，换个验收规则，或离线复核自己的试验和接手记录。">
+<meta property="og:title" content="三次都过吗 · 同样过了 11 关里的 8 关">
+<meta property="og:description" content="要求三条记录都成功，哪两关变了？可直接回看证据，或在本机检查自己的表。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tryu-ai.github.io/robot-shiftmix/tries/cover-zh.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tryu-ai.github.io/robot-shiftmix/tries/zh/">
+<style>:root {
+  --paper: #f6f6f0;
+  --surface: #fff;
+  --ink: #132e36;
+  --accent: #006e61;
+  --teal: #005c51;
+  --soft: #dff4ea;
+  --muted: #50666d;
+  --line: #d7dfdd;
+  --tint: #eff3ef;
+  --fail: #a3442d;
+  --warm: #fcebe2;
+  --blue: #355d96;
+  --sky: #e9f0ff;
+  --radius: 19px;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    16px/1.55 ui-sans-serif,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding: 24px;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+body {
+  overflow-wrap: anywhere;
+}
+.wrap {
+  max-width: 1112px;
+  width: 91%;
+  margin: 0 auto;
+}
+button,
+select,
+input,
+textarea {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+a,
+button,
+select,
+summary,
+input[type="checkbox"] {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #85ada6;
+}
+button,
+select {
+  font-weight: 650;
+  padding: 9px 15px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: none;
+  min-height: 42px;
+}
+button,
+select,
+summary,
+label,
+.caption,
+.fine,
+.foot,
+#hint,
+#scope,
+.info,
+.key,
+.small,
+.plain,
+.local,
+.source-links,
+.toolbar,
+.legend {
+  font-size: 14px;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+button:hover:not(:disabled),
+a:hover,
+summary:hover {
+  color: var(--accent);
+}
+a:hover {
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 3px solid #de8421;
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+.sr,
+.skip {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.skip:focus {
+  display: block;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  top: 8px;
+  left: 8px;
+  background: white;
+  padding: 12px;
+  z-index: 3;
+}
+.nav,
+.brand,
+nav,
+.bar,
+.control,
+.segments,
+.line,
+.toolbar,
+.run,
+.info,
+.section-title,
+.chips,
+.questions,
+.source-links,
+.bottom,
+.evidence-title,
+.legend,
+.legend span,
+.check,
+.seals,
+.clue,
+.eyebrow,
+.sequence,
+.step {
+  display: flex;
+  align-items: center;
+}
+.nav,
+.bar,
+.run,
+.info,
+.line,
+.section-title,
+.evidence-title {
+  justify-content: space-between;
+}
+.bar,
+.line,
+.section-title,
+.run,
+.control,
+.info,
+.toolbar,
+.legend,
+.questions,
+.chips,
+.evidence-title,
+.source-links,
+.sequence,
+.bottom {
+  flex-wrap: wrap;
+}
+.bar,
+.control,
+.line,
+.run,
+.section-title,
+.info,
+.bottom {
+  gap: 12px;
+}
+.top,
+.bottom {
+  border-bottom: 1px solid var(--line);
+}
+.nav {
+  min-height: 72px;
+}
+.nav a,
+.bottom a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.nav a:hover,
+.bottom a:hover {
+  text-decoration: underline;
+}
+.brand {
+  gap: 11px;
+  letter-spacing: -0.04em;
+  font-size: 20px;
+  font-weight: 720;
+}
+.brand small {
+  padding-left: 13px;
+  margin-left: 4px;
+  border-left: 1px solid #adb9b8;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+nav {
+  gap: 27px;
+  font-size: 14px;
+  font-weight: 590;
+}
+.nav .jump,
+.dark {
+  background: var(--ink);
+  color: white;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 43px;
+  padding: 9px 17px;
+}
+.nav .jump:hover,
+.dark:hover:not(:disabled) {
+  background: var(--teal);
+  color: #fff;
+  text-decoration: none;
+}
+.jump span {
+  color: #e6f478;
+}
+.intro {
+  padding: 44px 0 26px;
+}
+.eyebrow {
+  gap: 12px;
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.lamp {
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #d5eae0;
+  margin: 0 3px;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 60px);
+  letter-spacing: -0.051em;
+  line-height: 1.12;
+  font-weight: 715;
+  margin: 17px 0 12px;
+}
+h1 em {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  color: var(--accent);
+  white-space: nowrap;
+}
+:lang(zh-Hans) h1 {
+  letter-spacing: -0.055em;
+  line-height: 1.3;
+}
+:lang(zh-Hans) h1 em {
+  font-family: inherit;
+  font-style: normal;
+  font-weight: 700;
+}
+.intro p,
+.introcopy {
+  max-width: 78ch;
+  font-size: 17px;
+  color: #42575e;
+}
+.board,
+.review,
+.work {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 11px #132e3606;
+  background: var(--surface);
+  padding: 25px 29px;
+}
+.key,
+.chip,
+.legend,
+.caption,
+.fine,
+.foot,
+#scope,
+.info,
+small,
+.muted {
+  color: var(--muted);
+}
+.key {
+  font-weight: 620;
+}
+.segments {
+  padding: 4px;
+  gap: 3px;
+  border-radius: 12px;
+  background: var(--tint);
+  max-width: 100%;
+}
+.segments button {
+  font-weight: 600;
+  min-height: 36px;
+  padding: 7px 15px;
+  text-align: center;
+  border: 0;
+  font-size: 14px;
+  color: #3d5255;
+}
+.segments button[aria-pressed="true"],
+.segments button[aria-pressed="true"]:hover {
+  cursor: default;
+  background: var(--teal);
+  box-shadow: 0 1px 3px #123f3e19;
+  color: #fff;
+}
+select {
+  border: 1px solid var(--line);
+  font-weight: 590;
+  max-width: 100%;
+  padding: 8px 29px 8px 12px;
+  background: white;
+}
+#scope {
+  margin-top: 13px;
+}
+#duel {
+  margin-top: 15px;
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+}
+.agent-row {
+  display: grid;
+  grid-template-columns: 163px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+.agent-row + .agent-row {
+  margin-top: 16px;
+}
+.who {
+  font-weight: 660;
+}
+.agent-name {
+  font-size: 16px;
+}
+.score {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.score b {
+  font-size: 38px;
+  font-weight: 660;
+  letter-spacing: -0.055em;
+}
+.score span {
+  color: #657980;
+  font-size: 18px;
+}
+.who small {
+  font-weight: 500;
+  font-size: 13px;
+}
+.mini {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 1px 4px;
+  height: 94px;
+  border: 1px solid #d8dedd;
+  border-radius: 10px;
+  background: #fbfbf9;
+  min-width: 0;
+  position: relative;
+}
+.tile.met {
+  border: 1.5px solid #52a899;
+  background: #e4f6ec;
+}
+.tile.open {
+  border: 1px dashed #758fbc;
+  background: #f2f6fc;
+}
+.tile:hover:not(:disabled),
+.tile[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.tile .number {
+  font-size: 11px;
+  line-height: 1;
+  color: #465b64;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.seals {
+  flex-direction: column;
+  gap: 4px;
+}
+.mark {
+  width: 17px;
+  height: 17px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font:
+    700 13px/1 Arial,
+    sans-serif;
+  flex-shrink: 0;
+  font-style: normal;
+}
+.mark.P {
+  background: var(--accent);
+  color: white;
+}
+.mark.F {
+  background: #fee3d7;
+  color: #a33c25;
+  font-size: 16px;
+}
+.mark.U,
+.mark.M {
+  background: #fff;
+  color: var(--blue);
+  border: 1px dashed #7792af;
+}
+.mark.M {
+  font-size: 20px;
+}
+.legend {
+  gap: 10px 21px;
+  margin: 19px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.legend span,
+.step {
+  gap: 6px;
+}
+.legend span:last-child {
+  margin-left: auto;
+}
+.outline-key i {
+  width: 15px;
+  height: 17px;
+  border-radius: 5px;
+  border: 1.5px solid #52a899;
+  background: #e4f6ec;
+}
+#callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-radius: 10px;
+  background: #edf1e9;
+  padding: 13px 16px;
+}
+.clue {
+  gap: 11px;
+  font-size: 15px;
+}
+.clue b {
+  color: var(--teal);
+  white-space: nowrap;
+}
+.questions,
+.chips,
+.toolbar {
+  gap: 8px;
+}
+.flat,
+.small {
+  border: 1px solid #bfd0c9;
+  background: #fff;
+}
+.small {
+  min-height: 35px;
+  padding: 6px 11px;
+  font-size: 14px;
+}
+.plain {
+  padding: 7px 10px;
+  color: var(--teal);
+}
+.flat:hover:not(:disabled),
+.small:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+details {
+  margin-top: 18px;
+}
+summary {
+  font-weight: 630;
+  color: #35535b;
+  padding: 8px 0;
+}
+table {
+  border-spacing: 0;
+  width: 100%;
+  font-size: 14px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 10px;
+}
+th:first-child {
+  text-align: left;
+}
+thead th {
+  font-weight: 550;
+  color: var(--muted);
+}
+#peek {
+  margin-top: 8px;
+}
+#peek > .plain {
+  display: block;
+  margin-left: auto;
+}
+.pair-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.evidence {
+  background: #f5f7f5;
+  border-radius: 12px;
+  padding: 16px;
+}
+.evidence p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 6px 0;
+}
+.evidence p:last-child {
+  font-size: 13px;
+  margin-bottom: 0;
+}
+.evidence-title {
+  gap: 12px;
+}
+.evidence-title strong {
+  font-size: 15px;
+}
+.chips a {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  text-decoration: none;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+.chips a:hover {
+  text-decoration: underline;
+}
+.chips a.F {
+  color: var(--fail);
+}
+.board + .fine {
+  margin: 16px 0;
+}
+#all,
+#mine,
+#method {
+  margin-top: 72px;
+}
+.section-title {
+  margin-bottom: 15px;
+}
+h2 {
+  letter-spacing: -0.036em;
+  font-size: clamp(25px, 3.6vw, 37px);
+  line-height: 1.23;
+  font-weight: 680;
+  margin-top: 9px;
+}
+h3 {
+  font-size: 20px;
+  line-height: 1.38;
+}
+.introcopy {
+  margin: 12px 0 20px;
+}
+.check {
+  gap: 9px;
+  cursor: pointer;
+}
+input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--teal);
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 19px 0;
+}
+.count {
+  border: 1px solid var(--line);
+  padding: 15px 17px;
+  border-radius: 12px;
+  text-align: left;
+  line-height: 1.35;
+  font-weight: 600;
+}
+.count b {
+  display: block;
+  font-size: 33px;
+  font-weight: 640;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.count span {
+  font-size: 15px;
+}
+.count small {
+  font-size: 14px;
+  display: block;
+  font-weight: 450;
+}
+.count[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px currentColor;
+  border-color: currentColor;
+  background: var(--tint);
+}
+.count.met[aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--teal);
+}
+.count.open[aria-pressed="true"] {
+  background: var(--sky);
+  color: var(--blue);
+}
+.count.ruled_out[aria-pressed="true"] {
+  background: var(--warm);
+  color: var(--fail);
+}
+#what,
+#own-text {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f0f4f6;
+  font-size: 15px;
+}
+.list-head {
+  margin-top: 9px;
+}
+.case-rows {
+  padding: 0;
+  list-style: none;
+}
+.case-row {
+  border-top: 1px solid var(--line);
+}
+.case-detail {
+  margin: 0;
+}
+.case-detail summary,
+#own-table .case-row {
+  display: grid;
+  grid-template-columns: 1.15fr 0.96fr 1.55fr 21px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  list-style: none;
+  color: var(--ink);
+  font-weight: 400;
+}
+.case-detail summary::-webkit-details-marker {
+  display: none;
+}
+.case-detail summary:hover {
+  background: #f8faf7;
+}
+.case-detail .evidence {
+  margin-bottom: 12px;
+}
+.case-detail[open] .plus {
+  transform: none;
+}
+.case-row b,
+.case-row small {
+  display: block;
+}
+.case-row small {
+  font-size: 13px;
+  margin-top: 3px;
+}
+.plus {
+  font-size: 19px;
+  text-align: center;
+}
+.seals.inline {
+  display: inline-flex;
+  flex-direction: row;
+  gap: 6px;
+}
+.seals.inline .mark {
+  width: 21px;
+  height: 21px;
+}
+.state {
+  font-size: 14px;
+  font-weight: 650;
+}
+.state.met,
+.state.first,
+.state.retry,
+.state.backup {
+  color: var(--teal);
+}
+.state.open,
+.state.pending {
+  color: var(--blue);
+}
+.state.ruled_out,
+.state.no_pass {
+  color: var(--fail);
+}
+.foot {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.pager {
+  margin: 10px 0;
+}
+.empty {
+  padding: 14px 0;
+}
+
+.local {
+  padding: 6px 10px;
+  background: #e4eee2;
+  color: var(--teal);
+  border-radius: 8px;
+  font-weight: 640;
+}
+.switch {
+  width: fit-content;
+}
+#usage {
+  margin: 15px 0;
+}
+.toolbar {
+  margin: 0 0 8px;
+}
+.toolbar button {
+  font-weight: 600;
+}
+#clear {
+  margin-left: auto;
+}
+#drop {
+  border-radius: 10px;
+}
+#drop.over {
+  outline: 3px dashed var(--teal);
+}
+textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 128px;
+  border-radius: 10px;
+  background: #f7f9f8;
+  padding: 14px;
+  border: 1px solid #c5d3cf;
+  display: block;
+  line-height: 1.55;
+  font:
+    14px/1.5 ui-monospace,
+    SFMono-Regular,
+    Monaco,
+    monospace;
+  white-space: pre;
+  tab-size: 14;
+}
+textarea::placeholder {
+  color: #5d7175;
+}
+.info {
+  margin-top: 9px;
+}
+#help p {
+  margin: 8px 0;
+  font-size: 15px;
+}
+.run {
+  margin-top: 16px;
+}
+.dark {
+  min-width: 164px;
+  margin-left: auto;
+}
+#error {
+  margin-top: 12px;
+  padding: 14px;
+  background: var(--warm);
+  color: #8d351b;
+  border-radius: 10px;
+}
+#own {
+  margin-top: 30px;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+#own-table .case-row {
+  grid-template-columns: 1fr 1.05fr 1.6fr;
+  font-size: 15px;
+}
+.flow {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.sequence {
+  gap: 6px;
+  font-size: 13px;
+}
+.step {
+  border: 1px solid var(--line);
+  background: #fcfcfa;
+  border-radius: 7px;
+  padding: 5px 6px;
+}
+.sources {
+  padding: 6px 0 14px;
+  max-width: 90ch;
+}
+.sources p {
+  margin-bottom: 12px;
+}
+.source-links {
+  gap: 10px 22px;
+  font-weight: 600;
+  margin: 21px 0 14px;
+}
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+}
+.bottom {
+  padding: 22px 0 34px;
+  border: 0;
+  font-size: 14px;
+  gap: 12px 24px;
+}
+.bottom span {
+  margin-right: auto;
+  font-weight: 630;
+}
+@media (max-width: 960px) {
+  .wrap {
+    width: 93%;
+  }
+  .mini {
+    gap: 5px;
+  }
+  .agent-row {
+    grid-template-columns: 139px minmax(0, 1fr);
+  }
+  .bar {
+    gap: 11px;
+  }
+  .bar .segments button {
+    padding: 6px 12px;
+  }
+  .board,
+  .review,
+  .work {
+    padding: 20px;
+  }
+  nav {
+    gap: 15px;
+  }
+  .nav .jump {
+    padding: 8px 14px;
+  }
+  .count small {
+    font-size: 13px;
+  }
+  .chips {
+    gap: 6px;
+  }
+}
+@media (max-width: 810px) {
+  .agent-row {
+    display: block;
+  }
+  .who {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin-bottom: 7px;
+  }
+  .score b {
+    font-size: 26px;
+  }
+  .score {
+    margin-left: auto;
+  }
+  .legend span:last-child {
+    margin-left: 0;
+  }
+  .intro {
+    padding-top: 35px;
+  }
+  .mini {
+    gap: 7px;
+  }
+  .tile {
+    height: 87px;
+    border-radius: 8px;
+    padding: 4px 0;
+    gap: 5px;
+  }
+  .mark {
+    width: 16px;
+    height: 16px;
+  }
+  .control.sample select {
+    max-width: 250px;
+  }
+  .brand small {
+    display: none;
+  }
+  .count {
+    padding: 13px;
+  }
+  .tiles {
+    gap: 10px;
+  }
+  .clue {
+    font-size: 14px;
+  }
+  #all,
+  #mine,
+  #method {
+    margin-top: 50px;
+  }
+}
+@media (max-width: 680px) {
+  .intro p,
+  .introcopy {
+    font-size: 16px;
+  }
+  .intro {
+    padding: 28px 0 21px;
+  }
+  .nav {
+    min-height: 62px;
+  }
+  .nav nav a:first-child,
+  .nav nav a:nth-child(2) {
+    display: none;
+  }
+  .brand svg {
+    width: 26px;
+    height: 26px;
+  }
+  .brand {
+    font-size: 18px;
+    gap: 8px;
+  }
+  .nav .jump {
+    min-height: 38px;
+    font-size: 13px;
+    gap: 7px;
+  }
+  .board,
+  .work,
+  .review {
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .mini {
+    gap: 4px;
+  }
+  .tile {
+    height: 78px;
+    gap: 5px;
+  }
+  .seals {
+    gap: 3px;
+  }
+  .mark {
+    width: 15px;
+    height: 15px;
+    font-size: 12px;
+  }
+  .legend {
+    gap: 9px 14px;
+  }
+  .legend span:last-child {
+    width: 100%;
+  }
+  .bar,
+  .control {
+    gap: 8px;
+  }
+  .bar .control,
+  .own-choice {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .control.sample select {
+    max-width: 87%;
+    font-size: 13px;
+    padding: 6px 17px 6px 10px;
+    min-height: 38px;
+  }
+  .segments button,
+  .bar .segments button {
+    font-size: 13px;
+    padding: 6px 13px;
+  }
+  #scope,
+  .key,
+  .info,
+  .caption,
+  .fine,
+  .foot {
+    font-size: 13px;
+  }
+  .switch {
+    width: 100%;
+  }
+  .switch button {
+    flex: 1;
+  }
+  #duel {
+    padding-top: 12px;
+    margin-top: 12px;
+  }
+  .agent-row + .agent-row {
+    margin-top: 9px;
+  }
+  .pair-detail {
+    grid-template-columns: 1fr;
+  }
+  #callout {
+    padding: 12px;
+    gap: 9px;
+  }
+  .evidence {
+    padding: 12px;
+  }
+  .chips a {
+    font-size: 13px;
+  }
+  th,
+  td {
+    font-size: 13px;
+    padding: 6px 4px;
+  }
+  #expanded,
+  #mine details {
+    margin-top: 10px;
+  }
+  .count {
+    padding: 10px 8px;
+  }
+  .count b {
+    font-size: 26px;
+  }
+  .count small {
+    display: none;
+  }
+  .count span,
+  .clue b {
+    font-size: 13px;
+  }
+  .tiles {
+    gap: 7px;
+  }
+  .case-detail summary {
+    grid-template-columns: 1fr 0.9fr 1.2fr 15px;
+    gap: 7px;
+  }
+  .case-row small {
+    font-size: 12px;
+  }
+  .judge b {
+    font-size: 14px;
+  }
+  .judge small {
+    display: none;
+  }
+  .case-row b {
+    font-size: 13px;
+  }
+  .seals.inline {
+    gap: 4px;
+  }
+  .seals.inline .mark {
+    width: 16px;
+    height: 16px;
+  }
+  .toolbar {
+    gap: 5px;
+  }
+  .toolbar button,
+  .flat,
+  .plain,
+  .small {
+    font-size: 13px;
+    padding: 7px 8px;
+  }
+  textarea {
+    font-size: 16px;
+  }
+  .run .control {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .run .dark {
+    width: 100%;
+  }
+  #own-table .case-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  #own-table .record-cell {
+    grid-column: 1/-1;
+  }
+  #own-table .judge {
+    text-align: right;
+  }
+  #own-table .judge small {
+    display: block;
+  }
+  #own-table .inline {
+    vertical-align: middle;
+  }
+  #own-table .record-cell small {
+    display: inline;
+    margin-left: 10px;
+  }
+  .bottom span {
+    width: 100%;
+  }
+  .source-links {
+    gap: 12px;
+  }
+  .eyebrow {
+    gap: 10px;
+    font-size: 12px;
+  }
+  .info {
+    gap: 4px;
+  }
+  h1 {
+    font-size: clamp(32px, 7.9vw, 41px);
+  }
+  h1 em {
+    display: block;
+  }
+}
+@media (max-width: 480px) {
+  .wrap {
+    width: 94%;
+  }
+  .board,
+  .work,
+  .review {
+    padding: 14px 12px;
+  }
+  .bar .segments button,
+  .run .segments button {
+    font-size: 13px;
+    padding: 6px 9px;
+  }
+  .mini {
+    gap: 3px;
+  }
+  .tile {
+    border-radius: 6px;
+  }
+  .tile.met {
+    border-width: 1px;
+  }
+  .legend {
+    gap: 7px 11px;
+    font-size: 12px;
+  }
+  .who small {
+    font-size: 12px;
+  }
+  .who {
+    gap: 5px;
+  }
+  .agent-name {
+    font-size: 14px;
+  }
+  .sample {
+    margin-top: 4px;
+  }
+  .seals.inline {
+    gap: 3px;
+  }
+  .case-detail summary {
+    grid-template-columns: 1fr 0.8fr 0.85fr 15px;
+  }
+  .check {
+    font-size: 13px;
+  }
+  .control .key {
+    font-size: 13px;
+  }
+  .clue {
+    display: block;
+  }
+  .clue b {
+    margin-right: 6px;
+  }
+  .toolbar .plain {
+    padding: 5px 6px;
+  }
+  .tiles {
+    gap: 6px;
+  }
+  .count {
+    padding: 10px 7px;
+    border-radius: 9px;
+  }
+  .count span {
+    display: block;
+    line-height: 1.26;
+  }
+  .flow .count {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .flow .count b {
+    margin-top: 4px;
+  }
+  .count b {
+    font-size: 23px;
+  }
+  #what,
+  #own-text {
+    font-size: 14px;
+  }
+  #all,
+  #mine,
+  #method {
+    margin-top: 40px;
+  }
+  .nav nav {
+    gap: 13px;
+  }
+  .nav .jump {
+    padding: 6px 11px;
+  }
+  th,
+  td {
+    padding: 6px 3px;
+    font-size: 12px;
+  }
+  .switch button {
+    padding: 5px;
+  }
+  .switch {
+    align-items: stretch;
+  }
+}
+@media (max-width: 389px) {
+  .mini {
+    gap: 2px;
+  }
+  .tile .mark {
+    width: 13px;
+    height: 14px;
+  }
+  .tile .number {
+    font-size: 10px;
+  }
+  .tile {
+    height: 74px;
+  }
+  .nav .jump span {
+    display: none;
+  }
+  .bar .segments button,
+  .run .segments button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .bar .control,
+  .run .control {
+    gap: 4px;
+  }
+  .control .key {
+    font-size: 12px;
+  }
+  .control.sample select {
+    max-width: 81%;
+    padding: 5px;
+    font-size: 12px;
+  }
+  .who small {
+    display: none;
+  }
+  .count {
+    padding: 9px 5px;
+  }
+  .legend {
+    gap: 7px;
+  }
+  .count span {
+    font-size: 12px;
+  }
+  .case-row b,
+  .case-row small {
+    font-size: 12px;
+  }
+  .intro p {
+    font-size: 15px;
+  }
+  .toolbar button,
+  .toolbar .plain {
+    font-size: 12px;
+    padding: 5px;
+  }
+  #clear {
+    margin-left: 0;
+  }
+  .nav nav {
+    gap: 10px;
+  }
+  .nav .jump {
+    font-size: 12px;
+  }
+  .bottom {
+    gap: 10px 15px;
+  }
+}
+@media print {
+  .wrap {
+    width: 100%;
+  }
+  .nav nav,
+  .toolbar,
+  textarea,
+  .run,
+  .bottom,
+  .source-links,
+  .info,
+  #mine > div > .local {
+    display: none;
+  }
+  .board,
+  .review,
+  .work,
+  .case-row,
+  .intro {
+    break-inside: avoid;
+  }
+  .mark {
+    print-color-adjust: exact;
+  }
+  .board,
+  .review,
+  .work {
+    box-shadow: none;
+  }
+}
+
+.tile.change.ruled_out {
+  border: 2px solid #b85536;
+  background: #fff0e8;
+}
+.tile.change.open {
+  border-width: 2px;
+}
+.tile.change .number {
+  font-weight: 750;
+  color: var(--ink);
+}
+#callout .small {
+  font-size: 13px;
+}
+#all .review-tools {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#source-to-mine {
+  font-size: 14px;
+}
+@media (max-width: 540px) {
+  #callout .questions {
+    gap: 5px;
+  }
+  #callout .small {
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+}
+
+.plus {
+  place-self: center;
+  width: 14px;
+  height: 16px;
+  line-height: 15px;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+}
+.case-detail[open] .plus {
+  font-size: 0;
+}
+.case-detail[open] .plus::before {
+  content: "×";
+  font-size: 17px;
+  line-height: 14px;
+}
+
+#plan-line {
+  display: flex;
+  gap: 9px 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+}
+#plan-line span {
+  font-weight: 640;
+}
+#plan-line input {
+  width: 126px;
+  border: 1px solid #b8c6c4;
+  border-radius: 8px;
+  padding: 8px 11px;
+  min-height: 42px;
+  font-size: 16px;
+}
+#plan-line small {
+  font-size: 13px;
+  font-weight: 440;
+}
+#plan-line small#plan-note {
+  flex: 1 1 232px;
+}
+#coverage {
+  font-size: 15px;
+  color: var(--muted);
+}
+#coverage.warning {
+  color: #754419;
+  background: #fff4d8;
+  border-radius: 10px;
+  padding: 12px;
+}
+@media (max-width: 420px) {
+  #plan-line input {
+    width: 106px;
+  }
+}
+
+#duel.n9 {
+  --n: 9;
+}
+#duel.n11 {
+  --n: 11;
+}
+#duel.n13 {
+  --n: 13;
+}
+:lang(en) h1 em {
+  margin-left: 0.12em;
+}
+@media (max-width: 680px) {
+  :lang(en) h1 em {
+    margin-left: 0;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#compare">跳到比较</a>
+<header class="top">
+ <div class="wrap nav">
+ <a href="#start" class="brand"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+ <rect x="0" y="0" width="32" height="32" fill="currentColor" rx="8"/>
+ <path d="M8 22v-9m8 9V8m8 14v-9" stroke="#fffdf8" stroke-linecap="round" stroke-width="4"/><path d="M16 12v-4" stroke="#e2ee70" stroke-linecap="round" stroke-width="4"/>
+ </svg>三次都过吗 <small>ShiftMix</small></a>
+ <nav><a href="#all">全部 67 个</a><a href="#method">怎么算</a><a href="../index.html" lang="en" id="lang">EN</a><a href="#mine" class="jump">用自己的表 <span aria-hidden="true">↓</span></a></nav>
+ </div>
+</header>
+<main class="wrap" id="start">
+<noscript>请用启用 JavaScript 的浏览器打开这份本地文件。</noscript>
+<section class="intro">
+ <div class="eyebrow"><span class="lamp"></span>真机试验 <span class="muted">/</span> RoboBuilder <span class="muted">/</span> L1 + L2</div>
+ <h1 id="headline">同样过了 8 关，<em>一次就够吗？</em></h1>
+ <p>两种编程智能体为相同关卡设计机器人。每个设计都有三条实测记录，改一改过关条件，看看哪几关会变。</p>
+</section>
+<section id="compare" class="board" aria-label="对照越障设计">
+ <div class="bar">
+  <div class="control"><span class="key">通过要求</span><div class="segments" id="threshold" role="group" aria-label="至少几次成功">
+   <button data-k="1" aria-pressed="true">至少 1 次</button><button data-k="2" aria-pressed="false">至少 2 次</button><button data-k="3" aria-pressed="false">3 次全过</button>
+  </div></div>
+  <label class="control sample"><span class="key">样本</span>
+   <select id="sample">
+    <option value="complete">11 关 · 均有三条</option>
+    <option value="consecutive_ids">9 关 · 编号齐全</option>
+    <option value="shared">13 关 · 含缺项</option>
+   </select>
+  </label>
+ </div>
+ <div id="scope"></div>
+ <div id="duel"></div>
+ <div class="legend">
+   <span><i class="mark P">✓</i> 成功</span>
+   <span><i class="mark F">×</i> 失败</span>
+   <span><i class="mark U">·</i> 缺记录</span>
+   <span class="outline-key"><i></i> 满足条件</span>
+   <span>点小格看原始记录。</span>
+ </div>
+ <div id="callout" role="status"></div>
+ <div id="peek" hidden></div>
+ <details id="expanded"><summary>同一批关卡，展开看四种方案</summary><div id="four"></div></details>
+</section>
+<p class="fine">独立复算自 <a href="https://arxiv.org/html/2611.23855v1" target="_blank" rel="noopener noreferrer">RoboBuilder 论文 ↗</a>及配套公开记录。这里比较选定设计留下的结果，不能推算未来可靠性。</p>
+<section id="all">
+ <div class="section-title"><div>
+ <div class="eyebrow">01　/　证据复查</div>
+ <h2>下一步，先查哪几份？</h2></div>
+ <div class="review-tools"><button id="public-save" class="flat">导出清单 ↓</button><button class="flat" id="source-to-mine">用下方工具复算 188 条 ↓</button></div></div>
+ <p class="introcopy">前两级共匹配 67 个设计。其中 49 个至少成功过一次。若要求三次全过，37 个达标，6 个已有失败，6 个只见成功但未满三条。</p>
+ <div class="review">
+   <div class="bar">
+     <div class="control"><span class="key">三条里</span>
+       <div id="audit-rule" class="segments" role="group" aria-label="复查条件">
+        <button data-k="1" aria-pressed="false">至少 1 次</button><button data-k="2" aria-pressed="false">至少 2 次</button><button data-k="3" aria-pressed="true">3 次全过</button>
+       </div>
+     </div>
+     <label class="check"><input type="checkbox" checked id="passed">只看至少成功一次的 49 个</label>
+   </div>
+   <div id="main-stats" class="tiles"></div>
+   <div id="what"></div>
+   <div id="case-list"></div>
+   <div class="foot">原始判定看已经执行的尝试。这里假设要凭三条记录验收。空位有可能从未试过，不能直接当作失败。</div>
+ </div>
+</section>
+<section id="mine">
+ <div class="section-title"><div><div class="eyebrow">02　/　自己试</div>
+ <h2>把自己的表放在本机核对</h2></div>
+ <span class="local">只在本机处理 · 不上传</span></div>
+ <div class="work">
+  <div class="segments switch" role="group" id="mode" aria-label="记录类型">
+    <button data-mode="repeat" aria-pressed="true">同一设计重复测</button><button data-mode="flow" aria-pressed="false">失败重试与接手</button>
+  </div>
+  <p id="usage"></p>
+  <div class="toolbar">
+   <button class="small" id="demo">试示例</button>
+   <button class="plain" id="template">示例 CSV ↓</button>
+   <button class="plain" id="browse">打开 CSV / TSV</button>
+   <input type="file" hidden id="upload" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values">
+   <button class="plain" id="clear">全部清空</button>
+  </div>
+  <div id="drop">
+   <label class="sr" for="raw">粘贴含表头的表格</label>
+   <textarea id="raw" rows="6" maxlength="1000001" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="limits"></textarea>
+  </div>
+  <div class="info"><span id="limits">请用匿名编号。UTF-8，最多 1 MB、12,000 行。</span><span id="kind"></span></div>
+  <details><summary>表头、规则与隐私</summary><div id="help"></div></details>
+  <label id="plan-line" for="plan"><span>计划编号总数 <small>可选</small></span>
+  <input id="plan" type="text" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="总个数" aria-describedby="plan-note">
+  <small id="plan-note">填不同样本或工单的计划总数，按编号去重。总数一致也无法确认具体名单。</small></label>
+  <div class="run">
+    <div class="control" id="own-choice"><span class="key">三条里</span><div class="segments" id="own-rule" role="group" aria-label="我的通过条件"><button data-k="1" aria-pressed="false">至少 1 次</button><button data-k="2" aria-pressed="false">至少 2 次</button><button data-k="3" aria-pressed="true">3 次全过</button></div></div>
+    <button id="check" class="dark">核对表格 →</button>
+  </div>
+  <div id="error" role="alert" hidden></div>
+  <div id="own" hidden>
+    <div class="section-title"><h3 id="own-heading" role="status"></h3><div class="toolbar"><button class="small" id="save-note">无编号摘要 ↓</button><button class="small" id="save-my">带编号明细 ↓</button></div></div>
+    <p id="coverage"></p><div class="tiles" id="own-stats"></div>
+    <p id="own-text"></p>
+    <div id="own-table"></div>
+  </div>
+ </div>
+</section>
+<section id="method">
+ <div class="section-title"><div><div class="eyebrow">03　/　口径</div><h2>哪些记录算在里面？</h2></div><button class="flat" id="raw-study">67 个设计 · CSV ↓</button></div>
+ <div class="sources"><p><b>原始口径。</b> 原评测中，机器人在指定关卡最多尝试三次，至少一次越障成功即可通过。设计由编程智能体提交，实物由人组装。</p>
+<p><b>如何取样。</b> 120 组原始分配里，86 组通过仿真。前两级 67 个设计能精确匹配到 188 条实测记录，其中 127 条成功，与表 23 一致。按正式通过路线选 Cross 或 Cross+Print，并核对设计和仿真编号。排除重新设计、其他阶段及无法这样逐条匹配的 19 组第三级记录。</p>
+<p><b>为何选 11 关？</b> 四种方案共同通过仿真的关卡有 13 个，其中 11 关四方都有三条真机记录。进一步要求原始编号都是 0、1、2，剩 9 关。按编号排列，不假定拍摄先后。首页两种方案是在看过结果后选作案例的，不能推为总体排名。</p>
+<p><b>改条件后怎么算。</b> 要求三条中至少 k 次成功。已有 k 次成功就达标，失败次数超过 3 − k 就无法在这组三条内达标，其余待核。未填补空位，也不假设各次独立。接手模式另用有明确顺序的虚构工单。</p>
+<div class="source-links">
+ <a href="https://arxiv.org/html/2611.23855v1" target="_blank" rel="noreferrer noopener">论文 ↗</a>
+ <a href="https://huggingface.co/datasets/DeCoDELab/RoboBuilder/tree/55b80cf4a125ba760c37f1a4894f7ce37fb64ce1" target="_blank" rel="noreferrer noopener">试验数据 ↗</a>
+ <a href="https://github.com/ghadinehme/RoboBuilder/blob/5d8ebfc07a7e99ed870d1777f53cd2ef59fec84a/reference_results/results.json" target="_blank" rel="noreferrer noopener">通过清单 ↗</a>
+ <a href="https://github.com/tryu-ai/robot-shiftmix/tree/main/tries/study" target="_blank" rel="noreferrer noopener">Python 和 SQL 复算 ↗</a>
+</div>
+<p class="fine">RoboBuilder · Ghadi Nehme, Dahyun Nam, Akshay Govind Srinivasan &amp; Faez Ahmed (2026). 数据使用许可 <a target="_blank" rel="noreferrer noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。已选取、匹配并重新分组。与作者无隶属或背书关系。代码采用 Apache 2.0。</p>
+</div>
+</section>
+</main>
+<footer><div class="wrap bottom">
+ <span>三次都过吗　·　ShiftMix</span>
+ <a href="../../index.html#zh">换任务占比 ↗</a>
+ <a href="../../clock/zh/index.html">换截止时间 ↗</a>
+ <a href="https://github.com/tryu-ai/robot-shiftmix/tree/main/tries" rel="noreferrer noopener" target="_blank">GitHub ↗</a>
+</div></footer>
+<script id="attribution" type="text/plain">Three Tries · an independent ShiftMix analysis
+
+Software, interface and original examples are under the repository's Apache License 2.0.
+The data below retain their separate attribution and license.
+
+RoboBuilder: Agentic Robot Co-Design with Real-world Video Feedback in the Loop
+Ghadi Nehme, Dahyun Nam, Akshay Govind Srinivasan and Faez Ahmed, 2026
+https://arxiv.org/abs/2611.23855
+Copyright (c) 2026 Ghadi Nehme, reference results.
+https://github.com/ghadinehme/RoboBuilder/blob/5d8ebfc07a7e99ed870d1777f53cd2ef59fec84a/LICENSE-DATA
+https://huggingface.co/datasets/DeCoDELab/RoboBuilder/tree/55b80cf4a125ba760c37f1a4894f7ce37fb64ce1
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Adapted. Selected accepted initial crossing designs for levels 1 and 2 and matched
+them to public trial metadata. Reduced, joined and regrouped records. Added rule
+comparisons, missing-outcome checks, linked source identifiers and visual summaries.
+The CSVs in study/, public example rows embedded in the two pages, and their
+illustrations use this adapted CC BY 4.0 data. No raw video, hardware files, model
+weights or third-party software are bundled. The separate user-input samples are
+fictional. No endorsement or affiliation is implied.
+
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+</script>
+<script>"use strict";
+const Tries = (() => {
+  const MAX_BYTES = 1_000_000,
+    MAX_ROWS = 12000,
+    MAX_STEPS = 24;
+  const headers = {
+    repeat: ["case_id", "record", "result"],
+    flow: ["job_id", "step", "route", "result"],
+  };
+  const aliases = new Map(
+    Object.entries({
+      样本: "case_id",
+      样本编号: "case_id",
+      设计编号: "case_id",
+      记录号: "record",
+      记录编号: "record",
+      工单: "job_id",
+      工单编号: "job_id",
+      步骤: "step",
+      顺序: "step",
+      方式: "route",
+      执行方: "route",
+      结果: "result",
+      case: "case_id",
+      trial: "record",
+      outcome: "result",
+      job: "job_id",
+      handler: "route",
+    }),
+  );
+  const states = new Map();
+  for (const [k, vals] of Object.entries({
+    P: ["p", "pass", "1", "true", "success", "通过", "成功"],
+    F: ["f", "fail", "0", "false", "failure", "未通过", "失败"],
+    U: ["?", "unknown", "pending", "待定", "未知"],
+  }))
+    for (const x of vals) states.set(x, k);
+  const routes = new Map(
+    Object.entries({
+      primary: "primary",
+      backup: "backup",
+      human: "human",
+      主方案: "primary",
+      备用: "backup",
+      人工: "human",
+    }),
+  );
+  class ParseIssue extends Error {
+    constructor(kind, line = 0, other = 0) {
+      super(kind);
+      this.code = kind;
+      this.line = line;
+      this.other = other;
+    }
+  }
+  function issue(kind, line, other) {
+    throw new ParseIssue(kind, line, other);
+  }
+  function tokens(s, sep, line) {
+    if (s.length > 512 || /[\u0000-\u0008\u000b-\u001f\u007f\u2028\u2029]/u.test(s)) issue("line", line);
+    const a = [];
+    let i = 0;
+    while (i <= s.length) {
+      let x = "";
+      if (s[i] === '"') {
+        let end = false;
+        i++;
+        while (i < s.length) {
+          const c = s[i++];
+          if (c !== '"') {
+            x += c;
+            continue;
+          }
+          if (s[i] === '"') {
+            x += '"';
+            i++;
+            continue;
+          }
+          end = true;
+          break;
+        }
+        if (!end || (i < s.length && s[i] !== sep)) issue("quote", line);
+      } else {
+        while (i < s.length && s[i] !== sep) {
+          if (s[i] === '"') issue("quote", line);
+          x += s[i++];
+        }
+      }
+      a.push(x.trim());
+      if (i === s.length) break;
+      i++;
+    }
+    return a;
+  }
+  function read(input, mode) {
+    if (!Object.hasOwn(headers, mode)) issue("header");
+    if (
+      typeof input !== "string" ||
+      input.length > MAX_BYTES ||
+      new TextEncoder().encode(input).length > MAX_BYTES
+    )
+      issue("size");
+    const text = input
+      .replace(/^\uFEFF/, "")
+      .replaceAll("\r\n", "\n")
+      .replaceAll("\r", "\n");
+    const lines = text.split("\n");
+    if (lines.length > MAX_ROWS + 2) issue("rows");
+    let map = null,
+      head,
+      sep,
+      count = 0;
+    const grouped = new Map(),
+      seenCases = new Map();
+    for (let i = 0; i < lines.length; i++) {
+      const line = i + 1,
+        raw = lines[i];
+      if (!raw.trim()) continue;
+      if (!map) {
+        sep = raw.includes("\t") ? "\t" : raw.includes(";") ? ";" : ",";
+        head = tokens(raw, sep, line)
+          .map((h) => h.toLowerCase())
+          .map((h) => aliases.get(h) || h);
+        if (head.length !== headers[mode].length || !headers[mode].every((h) => head.includes(h)))
+          issue("header", line);
+        map = headers[mode].map((h) => head.indexOf(h));
+        continue;
+      }
+      if (++count > MAX_ROWS) issue("rows", line);
+      const cols = tokens(raw, sep, line);
+      if (cols.length !== head.length) issue("columns", line);
+      const values = map.map((j) => cols[j]),
+        [id, rawIndex] = values;
+      if (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$/u.test(id)) issue("id", line);
+      const key = id.toLowerCase();
+      if (seenCases.has(key) && seenCases.get(key).id !== id)
+        issue("case", line, seenCases.get(key).line);
+      if (!seenCases.has(key)) seenCases.set(key, { line, id });
+      const index = Number(rawIndex);
+      if (!/^[0-9]{1,6}$/u.test(rawIndex)) issue("number", line);
+      if (mode === "flow" && (index < 1 || index > MAX_STEPS)) issue("step", line);
+      const mark = states.get(values.at(-1).toLowerCase());
+      if (!mark) issue("result", line);
+      const route = mode === "flow" ? routes.get(values[2].toLowerCase()) : undefined;
+      if (mode === "flow" && !route) issue("route", line);
+      if (!grouped.has(id)) grouped.set(id, new Map());
+      const byIndex = grouped.get(id);
+      if (byIndex.has(index)) issue("duplicate", line, byIndex.get(index).line);
+      byIndex.set(index, { index, mark, route, line });
+      if (mode === "repeat" && byIndex.size > 3) issue("many", line);
+    }
+    if (!count) issue("empty");
+    const groups = [];
+    for (const [id, byIndex] of grouped) {
+      const records = Array.from(byIndex.values()).sort((a, b) => a.index - b.index);
+      if (mode === "flow") {
+        for (const [i, r] of records.entries()) {
+          if (r.index !== i + 1) issue("gap", r.line);
+          if (!i && r.route !== "primary") issue("entry", r.line);
+          if (i > 0 && records[i - 1].mark !== "F") issue("end", r.line, records[i - 1].line);
+        }
+      }
+      groups.push({ id, records });
+    }
+    return groups;
+  }
+  function rate(g, k) {
+    if (![1, 2, 3].includes(k) || g.records.length > 3) throw new RangeError("policy");
+    let wins = 0,
+      losses = 0;
+    for (const v of g.records) {
+      if (v.route !== undefined) throw new TypeError("mixed protocols");
+      if (v.mark === "P") wins++;
+      else if (v.mark === "F") losses++;
+      else if (v.mark !== "U") throw new TypeError("bad result");
+    }
+    const unknown = g.records.length - wins - losses,
+      missing = 3 - g.records.length;
+    const state = wins >= k ? "met" : losses > 3 - k ? "ruled_out" : "open";
+    return {
+      ...g,
+      k,
+      state,
+      wins,
+      losses,
+      unknown,
+      missing,
+      needed: state === "open" ? k - wins : null,
+      trace: g.records.map((r) => r.index + r.mark).join(" "),
+    };
+  }
+  function route(g) {
+    const rec = g.records,
+      last = rec.at(-1);
+    if (!rec.length || !rec.every((r) => r.route)) throw new TypeError("bad path");
+    const human = rec.some((r) => r.route === "human");
+    const backup = rec.some((r) => r.route === "backup");
+    const state =
+      last.mark === "U"
+        ? "pending"
+        : last.mark === "F"
+          ? "no_pass"
+          : human
+            ? "human"
+            : backup
+              ? "backup"
+              : rec.length > 1
+                ? "retry"
+                : "first";
+    return {
+      ...g,
+      state,
+      human,
+      backup,
+      steps: rec.length,
+      trace: rec.map((r) => r.index + " " + r.route + " " + r.mark).join(" / "),
+    };
+  }
+  function evaluate(groups, mode, k = 3) {
+    if (!Object.hasOwn(headers, mode)) issue("header");
+    const rows = mode === "flow" ? groups.map(route) : groups.map((g) => rate(g, k));
+    const totals = Object.create(null);
+    for (const state of mode === "flow"
+      ? ["first", "retry", "backup", "human", "no_pass", "pending"]
+      : ["met", "ruled_out", "open"])
+      totals[state] = 0;
+    let records = 0,
+      wins = 0,
+      losses = 0,
+      unknown = 0,
+      missing = 0,
+      human = 0,
+      backup = 0,
+      needed = 0;
+    for (const r of rows) {
+      totals[r.state]++;
+      records += r.records.length;
+      if (mode === "repeat") {
+        wins += r.wins;
+        losses += r.losses;
+        unknown += r.unknown;
+        missing += r.missing;
+        needed += r.needed || 0;
+      } else {
+        human += Number(r.human);
+        backup += Number(r.backup);
+      }
+    }
+    return { rows, totals, records, wins, losses, unknown, missing, human, backup, needed, mode, k };
+  }
+  function report(view, items = view.rows) {
+    const a =
+      view.mode === "flow"
+        ? [
+            ["job_id", "outcome_class", "steps", "any_backup", "any_human", "path"],
+            ...items.map((v) => [v.id, v.state, v.steps, +v.backup, +v.human, v.trace]),
+          ]
+        : [
+            [
+              "case_id",
+              "required_of_3",
+              "status",
+              "passes",
+              "fails",
+              "unknown_results",
+              "empty_slots",
+              "passes_still_needed_if_open",
+              "recorded",
+            ],
+            ...items.map((v) => [
+              v.id,
+              v.k,
+              v.state,
+              v.wins,
+              v.losses,
+              v.unknown,
+              v.missing,
+              v.needed ?? "",
+              v.trace,
+            ]),
+          ];
+    return (
+      a
+        .map((row) =>
+          row
+            .map((x) => {
+              const s = String(x);
+              if (/^[\s=+\-@]/u.test(s) || /[\r\n\t]/u.test(s)) throw new TypeError("unsafe cell");
+              return '"' + s.replaceAll('"', '""') + '"';
+            })
+            .join(","),
+        )
+        .join("\r\n") + "\r\n"
+    );
+  }
+  return { MAX_BYTES, MAX_ROWS, MAX_STEPS, ParseIssue, read, rate, route, evaluate, report };
+})();
+if (typeof module === "object" && module.exports) module.exports = Tries;
+</script>
+<script>const data={"agents":{"gpt-6-astra":"GPT-6 Astra","gpt-6.1-sol":"GPT-6.1 Sol","opus-5.5":"Opus 5.5","sonnet-5.5":"Sonnet 5.5"},"zh":true,"rows":[{"agent":"gpt-6-astra","course":"bridge_L1","id":"gpt-6-astra_bridge_L1","records":[{"index":0,"mark":"F"},{"index":1,"mark":"F"},{"index":2,"mark":"F"}],"sim":"gpt-6-astra/cross/bridge_L1/004","task":"Cross"},{"agent":"gpt-6.1-sol","course":"bridge_L1","id":"gpt-6.1-sol_bridge_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"gpt-6.1-sol/cross/bridge_L1/003","task":"Cross"},{"agent":"opus-5.5","course":"bridge_L1","id":"opus-5.5_bridge_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"opus-5.5/cross/bridge_L1/002","task":"Cross"},{"agent":"sonnet-5.5","course":"bridge_L1","id":"sonnet-5.5_bridge_L1","records":[{"index":0,"mark":"F"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"sonnet-5.5/cross/bridge_L1/009","task":"Cross"},{"agent":"gpt-6-astra","course":"bumps_L1","id":"gpt-6-astra_bumps_L1","records":[{"index":0,"mark":"F"},{"index":2,"mark":"F"},{"index":3,"mark":"P"}],"sim":"gpt-6-astra/cross/bumps_L1/027","task":"Cross"},{"agent":"gpt-6.1-sol","course":"bumps_L1","id":"gpt-6.1-sol_bumps_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"gpt-6.1-sol/cross/bumps_L1/008","task":"Cross"},{"agent":"opus-5.5","course":"bumps_L1","id":"opus-5.5_bumps_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"opus-5.5/cross/bumps_L1/018","task":"Cross"},{"agent":"sonnet-5.5","course":"bumps_L1","id":"sonnet-5.5_bumps_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"sonnet-5.5/cross/bumps_L1/020","task":"Cross"},{"agent":"gpt-6-astra","course":"gap_L1","id":"gpt-6-astra_gap_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"gpt-6-astra/cross/gap_L1/006","task":"Cross"},{"agent":"gpt-6.1-sol","course":"gap_L1","id":"gpt-6.1-sol_gap_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"gpt-6.1-sol/cross/gap_L1/004","task":"Cross"},{"agent":"opus-5.5","course":"gap_L1","id":"opus-5.5_gap_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"opus-5.5/cross/gap_L1/002","task":"Cross"},{"agent":"sonnet-5.5","course":"gap_L1","id":"sonnet-5.5_gap_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"sonnet-5.5/cross/gap_L1/012","task":"Cross"},{"agent":"gpt-6-astra","course":"gap_drop_L1","id":"gpt-6-astra_gap_drop_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"gpt-6-astra/cross/gap_drop_L1/011","task":"Cross"},{"agent":"gpt-6.1-sol","course":"gap_drop_L1","id":"gpt-6.1-sol_gap_drop_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"gpt-6.1-sol/cross/gap_drop_L1/017","task":"Cross"},{"agent":"opus-5.5","course":"gap_drop_L1","id":"opus-5.5_gap_drop_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"opus-5.5/cross/gap_drop_L1/002","task":"Cross"},{"agent":"sonnet-5.5","course":"gap_drop_L1","id":"sonnet-5.5_gap_drop_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"sonnet-5.5/cross/gap_drop_L1/018","task":"Cross"},{"agent":"gpt-6-astra","course":"ramp_L1","id":"gpt-6-astra_ramp_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"gpt-6-astra/cross/ramp_L1/004","task":"Cross"},{"agent":"gpt-6.1-sol","course":"ramp_L1","id":"gpt-6.1-sol_ramp_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"gpt-6.1-sol/cross/ramp_L1/003","task":"Cross"},{"agent":"opus-5.5","course":"ramp_L1","id":"opus-5.5_ramp_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"opus-5.5/cross/ramp_L1/005","task":"Cross"},{"agent":"sonnet-5.5","course":"ramp_L1","id":"sonnet-5.5_ramp_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"sonnet-5.5/cross/ramp_L1/004","task":"Cross"},{"agent":"gpt-6-astra","course":"rope_L1","id":"gpt-6-astra_rope_L1","records":[{"index":0,"mark":"F"},{"index":1,"mark":"F"},{"index":2,"mark":"F"}],"sim":"gpt-6-astra/cross/rope_L1/011","task":"Cross"},{"agent":"gpt-6.1-sol","course":"rope_L1","id":"gpt-6.1-sol_rope_L1","records":[{"index":0,"mark":"F"},{"index":1,"mark":"F"},{"index":2,"mark":"F"}],"sim":"gpt-6.1-sol/cross/rope_L1/009","task":"Cross"},{"agent":"opus-5.5","course":"rope_L1","id":"opus-5.5_rope_L1","records":[{"index":2,"mark":"P"},{"index":3,"mark":"F"},{"index":5,"mark":"F"}],"sim":"opus-5.5/cross/rope_L1/008","task":"Cross"},{"agent":"sonnet-5.5","course":"rope_L1","id":"sonnet-5.5_rope_L1","records":[{"index":0,"mark":"F"},{"index":1,"mark":"F"},{"index":2,"mark":"F"}],"sim":"sonnet-5.5/cross/rope_L1/019","task":"Cross"},{"agent":"gpt-6-astra","course":"seesaw_L1","id":"gpt-6-astra_seesaw_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"gpt-6-astra/cross/seesaw_L1/008","task":"Cross"},{"agent":"gpt-6.1-sol","course":"seesaw_L1","id":"gpt-6.1-sol_seesaw_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"gpt-6.1-sol/cross/seesaw_L1/010","task":"Cross"},{"agent":"opus-5.5","course":"seesaw_L1","id":"opus-5.5_seesaw_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"opus-5.5/cross/seesaw_L1/009","task":"Cross"},{"agent":"sonnet-5.5","course":"seesaw_L1","id":"sonnet-5.5_seesaw_L1","records":[{"index":0,"mark":"F"},{"index":1,"mark":"F"},{"index":2,"mark":"F"}],"sim":"sonnet-5.5/cross/seesaw_L1/026","task":"Cross"},{"agent":"gpt-6-astra","course":"steps_L1","id":"gpt-6-astra_steps_L1","records":[{"index":0,"mark":"F"},{"index":1,"mark":"F"},{"index":2,"mark":"P"}],"sim":"gpt-6-astra/cross/steps_L1/027","task":"Cross"},{"agent":"gpt-6.1-sol","course":"steps_L1","id":"gpt-6.1-sol_steps_L1","records":[{"index":0,"mark":"F"},{"index":1,"mark":"F"},{"index":2,"mark":"F"}],"sim":"gpt-6.1-sol/cross/steps_L1/023","task":"Cross"},{"agent":"opus-5.5","course":"steps_L1","id":"opus-5.5_steps_L1","records":[{"index":0,"mark":"F"},{"index":1,"mark":"F"},{"index":2,"mark":"F"}],"sim":"opus-5.5/cross/steps_L1/008","task":"Cross"},{"agent":"sonnet-5.5","course":"steps_L1","id":"sonnet-5.5_steps_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"sonnet-5.5/cross/steps_L1/028","task":"Cross"},{"agent":"gpt-6-astra","course":"u_turn_L1","id":"gpt-6-astra_u_turn_L1","records":[{"index":0,"mark":"P"}],"sim":"gpt-6-astra/cross_print/u_turn_L1/021","task":"Cross+Print"},{"agent":"gpt-6.1-sol","course":"u_turn_L1","id":"gpt-6.1-sol_u_turn_L1","records":[{"index":0,"mark":"F"},{"index":1,"mark":"P"}],"sim":"gpt-6.1-sol/cross/u_turn_L1/030","task":"Cross"},{"agent":"opus-5.5","course":"u_turn_L1","id":"opus-5.5_u_turn_L1","records":[{"index":0,"mark":"P"}],"sim":"opus-5.5/cross/u_turn_L1/022","task":"Cross"},{"agent":"gpt-6-astra","course":"wall_L1","id":"gpt-6-astra_wall_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"gpt-6-astra/cross/wall_L1/020","task":"Cross"},{"agent":"gpt-6.1-sol","course":"wall_L1","id":"gpt-6.1-sol_wall_L1","records":[{"index":0,"mark":"F"},{"index":1,"mark":"F"},{"index":2,"mark":"F"}],"sim":"gpt-6.1-sol/cross/wall_L1/010","task":"Cross"},{"agent":"opus-5.5","course":"wall_L1","id":"opus-5.5_wall_L1","records":[{"index":0,"mark":"F"},{"index":1,"mark":"F"},{"index":2,"mark":"F"}],"sim":"opus-5.5/cross/wall_L1/018","task":"Cross"},{"agent":"sonnet-5.5","course":"wall_L1","id":"sonnet-5.5_wall_L1","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"sonnet-5.5/cross/wall_L1/024","task":"Cross"},{"agent":"gpt-6-astra","course":"bridge_L2","id":"gpt-6-astra_bridge_L2","records":[{"index":0,"mark":"F"},{"index":1,"mark":"F"},{"index":2,"mark":"F"}],"sim":"gpt-6-astra/cross/bridge_L2/004","task":"Cross"},{"agent":"gpt-6.1-sol","course":"bridge_L2","id":"gpt-6.1-sol_bridge_L2","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"gpt-6.1-sol/cross/bridge_L2/006","task":"Cross"},{"agent":"opus-5.5","course":"bridge_L2","id":"opus-5.5_bridge_L2","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"opus-5.5/cross/bridge_L2/001","task":"Cross"},{"agent":"sonnet-5.5","course":"bridge_L2","id":"sonnet-5.5_bridge_L2","records":[{"index":0,"mark":"F"},{"index":1,"mark":"F"},{"index":2,"mark":"F"}],"sim":"sonnet-5.5/cross/bridge_L2/006","task":"Cross"},{"agent":"gpt-6-astra","course":"bumps_L2","id":"gpt-6-astra_bumps_L2","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"gpt-6-astra/cross/bumps_L2/023","task":"Cross"},{"agent":"opus-5.5","course":"bumps_L2","id":"opus-5.5_bumps_L2","records":[{"index":0,"mark":"F"},{"index":1,"mark":"F"},{"index":2,"mark":"F"}],"sim":"opus-5.5/cross/bumps_L2/022","task":"Cross"},{"agent":"gpt-6-astra","course":"gap_L2","id":"gpt-6-astra_gap_L2","records":[{"index":1,"mark":"P"}],"sim":"gpt-6-astra/cross/gap_L2/010","task":"Cross"},{"agent":"gpt-6.1-sol","course":"gap_L2","id":"gpt-6.1-sol_gap_L2","records":[{"index":0,"mark":"P"}],"sim":"gpt-6.1-sol/cross/gap_L2/005","task":"Cross"},{"agent":"opus-5.5","course":"gap_L2","id":"opus-5.5_gap_L2","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"opus-5.5/cross/gap_L2/003","task":"Cross"},{"agent":"sonnet-5.5","course":"gap_L2","id":"sonnet-5.5_gap_L2","records":[{"index":0,"mark":"P"},{"index":1,"mark":"F"},{"index":2,"mark":"P"}],"sim":"sonnet-5.5/cross/gap_L2/001","task":"Cross"},{"agent":"gpt-6-astra","course":"gap_drop_L2","id":"gpt-6-astra_gap_drop_L2","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"}],"sim":"gpt-6-astra/cross/gap_drop_L2/009","task":"Cross"},{"agent":"gpt-6.1-sol","course":"gap_drop_L2","id":"gpt-6.1-sol_gap_drop_L2","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"gpt-6.1-sol/cross/gap_drop_L2/009","task":"Cross"},{"agent":"opus-5.5","course":"gap_drop_L2","id":"opus-5.5_gap_drop_L2","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"opus-5.5/cross/gap_drop_L2/002","task":"Cross"},{"agent":"sonnet-5.5","course":"gap_drop_L2","id":"sonnet-5.5_gap_drop_L2","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"sonnet-5.5/cross/gap_drop_L2/018","task":"Cross"},{"agent":"gpt-6-astra","course":"rope_L2","id":"gpt-6-astra_rope_L2","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"}],"sim":"gpt-6-astra/cross/rope_L2/004","task":"Cross"},{"agent":"gpt-6.1-sol","course":"rope_L2","id":"gpt-6.1-sol_rope_L2","records":[{"index":0,"mark":"F"},{"index":2,"mark":"F"}],"sim":"gpt-6.1-sol/cross_print/rope_L2/028","task":"Cross+Print"},{"agent":"opus-5.5","course":"rope_L2","id":"opus-5.5_rope_L2","records":[{"index":0,"mark":"F"},{"index":1,"mark":"F"},{"index":2,"mark":"F"}],"sim":"opus-5.5/cross/rope_L2/008","task":"Cross"},{"agent":"gpt-6-astra","course":"seesaw_L2","id":"gpt-6-astra_seesaw_L2","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"gpt-6-astra/cross/seesaw_L2/020","task":"Cross"},{"agent":"gpt-6.1-sol","course":"seesaw_L2","id":"gpt-6.1-sol_seesaw_L2","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"gpt-6.1-sol/cross/seesaw_L2/024","task":"Cross"},{"agent":"opus-5.5","course":"seesaw_L2","id":"opus-5.5_seesaw_L2","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"opus-5.5/cross/seesaw_L2/009","task":"Cross"},{"agent":"sonnet-5.5","course":"seesaw_L2","id":"sonnet-5.5_seesaw_L2","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"sonnet-5.5/cross/seesaw_L2/009","task":"Cross"},{"agent":"gpt-6-astra","course":"steps_L2","id":"gpt-6-astra_steps_L2","records":[{"index":0,"mark":"P"},{"index":1,"mark":"P"},{"index":2,"mark":"P"}],"sim":"gpt-6-astra/cross/steps_L2/020","task":"Cross"},{"agent":"gpt-6.1-sol","course":"steps_L2","id":"gpt-6.1-sol_steps_L2","records":[{"index":0,"mark":"F"},{"index":1,"mark":"F"},{"index":3,"mark":"F"}],"sim":"gpt-6.1-sol/cross/steps_L2/013","task":"Cross"},{"agent":"opus-5.5","course":"steps_L2","id":"opus-5.5_steps_L2","records":[{"index":0,"mark":"F"},{"index":1,"mark":"F"},{"index":2,"mark":"F"}],"sim":"opus-5.5/cross/steps_L2/009","task":"Cross"},{"agent":"gpt-6-astra","course":"u_turn_L2","id":"gpt-6-astra_u_turn_L2","records":[{"index":0,"mark":"P"},{"index":4,"mark":"P"},{"index":5,"mark":"P"}],"sim":"gpt-6-astra/cross/u_turn_L2/001","task":"Cross"},{"agent":"gpt-6.1-sol","course":"u_turn_L2","id":"gpt-6.1-sol_u_turn_L2","records":[{"index":1,"mark":"P"},{"index":3,"mark":"P"},{"index":4,"mark":"P"}],"sim":"gpt-6.1-sol/cross/u_turn_L2/004","task":"Cross"},{"agent":"gpt-6-astra","course":"wall_L2","id":"gpt-6-astra_wall_L2","records":[{"index":0,"mark":"F"},{"index":1,"mark":"F"}],"sim":"gpt-6-astra/cross_print/wall_L2/001","task":"Cross+Print"},{"agent":"opus-5.5","course":"wall_L2","id":"opus-5.5_wall_L2","records":[{"index":0,"mark":"F"},{"index":1,"mark":"F"},{"index":2,"mark":"F"}],"sim":"opus-5.5/cross/wall_L2/009","task":"Cross"}],"revision":"55b80cf4a125ba760c37f1a4894f7ce37fb64ce1","exact":"agent,course,task,sim_id,robot_id,records,reported\ngpt-6-astra,bridge_L1,Cross,gpt-6-astra/cross/bridge_L1/004,64ab34562a4c7745,\"0F,1F,2F\",fail\ngpt-6.1-sol,bridge_L1,Cross,gpt-6.1-sol/cross/bridge_L1/003,9e905dc63cc11f22,\"0P,1P,2P\",pass\nopus-5.5,bridge_L1,Cross,opus-5.5/cross/bridge_L1/002,f9a1d87984088e5b,\"0P,1P,2P\",pass\nsonnet-5.5,bridge_L1,Cross,sonnet-5.5/cross/bridge_L1/009,3de9f464412d3130,\"0F,1P,2P\",pass\ngpt-6-astra,bumps_L1,Cross,gpt-6-astra/cross/bumps_L1/027,908e774e4113af33,\"0F,2F,3P\",pass\ngpt-6.1-sol,bumps_L1,Cross,gpt-6.1-sol/cross/bumps_L1/008,04fcdca9613ad415,\"0P,1P,2P\",pass\nopus-5.5,bumps_L1,Cross,opus-5.5/cross/bumps_L1/018,6ed96ff51c5f0940,\"0P,1P,2P\",pass\nsonnet-5.5,bumps_L1,Cross,sonnet-5.5/cross/bumps_L1/020,7e8a4e9c7847b393,\"0P,1P,2P\",pass\ngpt-6-astra,gap_L1,Cross,gpt-6-astra/cross/gap_L1/006,9451d64380fa9394,\"0P,1P,2P\",pass\ngpt-6.1-sol,gap_L1,Cross,gpt-6.1-sol/cross/gap_L1/004,281ae02e03508ca9,\"0P,1P,2P\",pass\nopus-5.5,gap_L1,Cross,opus-5.5/cross/gap_L1/002,823c500cbf2f47a5,\"0P,1P,2P\",pass\nsonnet-5.5,gap_L1,Cross,sonnet-5.5/cross/gap_L1/012,38678f92c0f94fb1,\"0P,1P,2P\",pass\ngpt-6-astra,gap_drop_L1,Cross,gpt-6-astra/cross/gap_drop_L1/011,bf3a83f412de95aa,\"0P,1P,2P\",pass\ngpt-6.1-sol,gap_drop_L1,Cross,gpt-6.1-sol/cross/gap_drop_L1/017,d3c0ae6d785acdc5,\"0P,1P,2P\",pass\nopus-5.5,gap_drop_L1,Cross,opus-5.5/cross/gap_drop_L1/002,a1bcc85272a16779,\"0P,1P,2P\",pass\nsonnet-5.5,gap_drop_L1,Cross,sonnet-5.5/cross/gap_drop_L1/018,fdd451be2690addf,\"0P,1P,2P\",pass\ngpt-6-astra,ramp_L1,Cross,gpt-6-astra/cross/ramp_L1/004,77f646fd93580df4,\"0P,1P,2P\",pass\ngpt-6.1-sol,ramp_L1,Cross,gpt-6.1-sol/cross/ramp_L1/003,9d1978a7ec64d1c4,\"0P,1P,2P\",pass\nopus-5.5,ramp_L1,Cross,opus-5.5/cross/ramp_L1/005,3e1ae2f920a5150b,\"0P,1P,2P\",pass\nsonnet-5.5,ramp_L1,Cross,sonnet-5.5/cross/ramp_L1/004,d9525114bc513971,\"0P,1P,2P\",pass\ngpt-6-astra,rope_L1,Cross,gpt-6-astra/cross/rope_L1/011,3a56c9ee46b625f7,\"0F,1F,2F\",fail\ngpt-6.1-sol,rope_L1,Cross,gpt-6.1-sol/cross/rope_L1/009,aff95ae4a368b524,\"0F,1F,2F\",fail\nopus-5.5,rope_L1,Cross,opus-5.5/cross/rope_L1/008,003bff934ab06915,\"2P,3F,5F\",pass\nsonnet-5.5,rope_L1,Cross,sonnet-5.5/cross/rope_L1/019,b94784433594eb2c,\"0F,1F,2F\",fail\ngpt-6-astra,seesaw_L1,Cross,gpt-6-astra/cross/seesaw_L1/008,f88aae3659ac4072,\"0P,1P,2P\",pass\ngpt-6.1-sol,seesaw_L1,Cross,gpt-6.1-sol/cross/seesaw_L1/010,17fc8ffd22648b66,\"0P,1P,2P\",pass\nopus-5.5,seesaw_L1,Cross,opus-5.5/cross/seesaw_L1/009,73cb43a471cf2f94,\"0P,1P,2P\",pass\nsonnet-5.5,seesaw_L1,Cross,sonnet-5.5/cross/seesaw_L1/026,5bb5a37aba5294b3,\"0F,1F,2F\",fail\ngpt-6-astra,steps_L1,Cross,gpt-6-astra/cross/steps_L1/027,0b8a14a648c4f09a,\"0F,1F,2P\",pass\ngpt-6.1-sol,steps_L1,Cross,gpt-6.1-sol/cross/steps_L1/023,239baf5e04752a5d,\"0F,1F,2F\",fail\nopus-5.5,steps_L1,Cross,opus-5.5/cross/steps_L1/008,ec193d42c7420031,\"0F,1F,2F\",fail\nsonnet-5.5,steps_L1,Cross,sonnet-5.5/cross/steps_L1/028,8e3fe6d6f26deea3,\"0P,1P,2P\",pass\ngpt-6-astra,u_turn_L1,Cross+Print,gpt-6-astra/cross_print/u_turn_L1/021,515e93338d714249,0P,pass\ngpt-6.1-sol,u_turn_L1,Cross,gpt-6.1-sol/cross/u_turn_L1/030,dea58928a8a7dfd6,\"0F,1P\",pass\nopus-5.5,u_turn_L1,Cross,opus-5.5/cross/u_turn_L1/022,3a5cd5ed606914b0,0P,pass\ngpt-6-astra,wall_L1,Cross,gpt-6-astra/cross/wall_L1/020,208035945975c868,\"0P,1P,2P\",pass\ngpt-6.1-sol,wall_L1,Cross,gpt-6.1-sol/cross/wall_L1/010,90b6d75c21fe403e,\"0F,1F,2F\",fail\nopus-5.5,wall_L1,Cross,opus-5.5/cross/wall_L1/018,3826c49936932a7f,\"0F,1F,2F\",fail\nsonnet-5.5,wall_L1,Cross,sonnet-5.5/cross/wall_L1/024,f6aaf145e19cab71,\"0P,1P,2P\",pass\ngpt-6-astra,bridge_L2,Cross,gpt-6-astra/cross/bridge_L2/004,73e006e7dd204352,\"0F,1F,2F\",fail\ngpt-6.1-sol,bridge_L2,Cross,gpt-6.1-sol/cross/bridge_L2/006,81ab6068fad8d43d,\"0P,1P,2P\",pass\nopus-5.5,bridge_L2,Cross,opus-5.5/cross/bridge_L2/001,e6e167c545ab32d0,\"0P,1P,2P\",pass\nsonnet-5.5,bridge_L2,Cross,sonnet-5.5/cross/bridge_L2/006,f31feb367434a0b2,\"0F,1F,2F\",fail\ngpt-6-astra,bumps_L2,Cross,gpt-6-astra/cross/bumps_L2/023,878a448c35eed6f6,\"0P,1P,2P\",pass\nopus-5.5,bumps_L2,Cross,opus-5.5/cross/bumps_L2/022,3945696499af137d,\"0F,1F,2F\",fail\ngpt-6-astra,gap_L2,Cross,gpt-6-astra/cross/gap_L2/010,c99b4978ddddf0b1,1P,pass\ngpt-6.1-sol,gap_L2,Cross,gpt-6.1-sol/cross/gap_L2/005,79bbb8da6b68c403,0P,pass\nopus-5.5,gap_L2,Cross,opus-5.5/cross/gap_L2/003,562f6b543e6375bf,\"0P,1P,2P\",pass\nsonnet-5.5,gap_L2,Cross,sonnet-5.5/cross/gap_L2/001,ab594255b64f489d,\"0P,1F,2P\",pass\ngpt-6-astra,gap_drop_L2,Cross,gpt-6-astra/cross/gap_drop_L2/009,c6b6327c75d4393c,\"0P,1P\",pass\ngpt-6.1-sol,gap_drop_L2,Cross,gpt-6.1-sol/cross/gap_drop_L2/009,a91b6fe59c62d320,\"0P,1P,2P\",pass\nopus-5.5,gap_drop_L2,Cross,opus-5.5/cross/gap_drop_L2/002,04753c8eec57a6f7,\"0P,1P,2P\",pass\nsonnet-5.5,gap_drop_L2,Cross,sonnet-5.5/cross/gap_drop_L2/018,ed9ff326d27fa0ae,\"0P,1P,2P\",pass\ngpt-6-astra,rope_L2,Cross,gpt-6-astra/cross/rope_L2/004,a7be61c677a64102,\"0P,1P\",pass\ngpt-6.1-sol,rope_L2,Cross+Print,gpt-6.1-sol/cross_print/rope_L2/028,68ffa2776f3654f4,\"0F,2F\",fail\nopus-5.5,rope_L2,Cross,opus-5.5/cross/rope_L2/008,4b723662837b1515,\"0F,1F,2F\",fail\ngpt-6-astra,seesaw_L2,Cross,gpt-6-astra/cross/seesaw_L2/020,b82371e6f9148c29,\"0P,1P,2P\",pass\ngpt-6.1-sol,seesaw_L2,Cross,gpt-6.1-sol/cross/seesaw_L2/024,e9cf90e55faa0b43,\"0P,1P,2P\",pass\nopus-5.5,seesaw_L2,Cross,opus-5.5/cross/seesaw_L2/009,c2650caa19776ec3,\"0P,1P,2P\",pass\nsonnet-5.5,seesaw_L2,Cross,sonnet-5.5/cross/seesaw_L2/009,c4bb47938b114e37,\"0P,1P,2P\",pass\ngpt-6-astra,steps_L2,Cross,gpt-6-astra/cross/steps_L2/020,529383f1f1265aeb,\"0P,1P,2P\",pass\ngpt-6.1-sol,steps_L2,Cross,gpt-6.1-sol/cross/steps_L2/013,87d66aa655a79460,\"0F,1F,3F\",fail\nopus-5.5,steps_L2,Cross,opus-5.5/cross/steps_L2/009,c97d3610f5bcf80f,\"0F,1F,2F\",fail\ngpt-6-astra,u_turn_L2,Cross,gpt-6-astra/cross/u_turn_L2/001,7d6e6415360e65ac,\"0P,4P,5P\",pass\ngpt-6.1-sol,u_turn_L2,Cross,gpt-6.1-sol/cross/u_turn_L2/004,b124a69713f72a42,\"1P,3P,4P\",pass\ngpt-6-astra,wall_L2,Cross+Print,gpt-6-astra/cross_print/wall_L2/001,449de7389521858a,\"0F,1F\",fail\nopus-5.5,wall_L2,Cross,opus-5.5/cross/wall_L2/009,cda9ad314e44a95a,\"0F,1F,2F\",fail\n","demos":{"flow":"job_id,step,route,result\nJ01,1,primary,pass\nJ02,1,primary,fail\nJ02,2,primary,pass\nJ03,1,primary,fail\nJ03,2,backup,pass\nJ04,1,primary,fail\nJ04,2,backup,fail\nJ04,3,human,pass\nJ05,1,primary,fail\nJ05,2,backup,fail\nJ06,1,primary,fail\nJ06,2,human,unknown\nJ07,1,primary,pass\nJ08,1,primary,pass\nJ09,1,primary,pass\nJ10,1,primary,pass\n","repeat":"case_id,record,result\nC01,0,pass\nC01,1,pass\nC01,2,pass\nC02,1,fail\nC02,2,pass\nC02,3,pass\nC03,2,pass\nC03,4,pass\nC04,0,pass\nC04,1,unknown\nC05,0,fail\nC05,1,fail\nC05,2,fail\nC06,1,pass\nC06,2,fail\n"}};
+"use strict";
+(() => {
+  const $ = (id) => document.getElementById(id),
+    L = (en, cn) => (data.zh ? cn : en);
+  const node = (tag, txt = "", cls = "") => {
+    const d = document.createElement(tag);
+    if (txt !== "") d.textContent = txt;
+    if (cls) d.className = cls;
+    return d;
+  };
+  const box = (cls) => node("div", "", cls);
+  const btn = (label, fn, cls = "") => {
+    const b = node("button", label, cls);
+    b.type = "button";
+    b.addEventListener("click", fn);
+    return b;
+  };
+  const flag = (el, on) => el.setAttribute("aria-pressed", String(!!on));
+  const tell = (el, txt) => el.setAttribute("aria-label", txt);
+  const write = (id, txt) => {
+    $(id).textContent = txt;
+  };
+  const marks = { P: "✓", F: "×", U: "?", M: "·" };
+  const routeName = {
+    primary: L("Primary", "主方案"),
+    backup: L("Backup", "备用"),
+    human: L("Human", "人工"),
+  };
+  const word = {
+    P: L("Crossed", "成功"),
+    F: L("Missed", "失败"),
+    U: L("Unknown result", "结果未知"),
+    M: L("Unfilled", "空位"),
+  };
+  const grades = {
+    met: L("Meets rule", "达标"),
+    ruled_out: L("Ruled out", "已无法达标"),
+    open: L("Need evidence", "待核"),
+    first: L("First pass", "首过"),
+    retry: L("Primary retry", "原方案重试"),
+    backup: L("With backup", "备用参与"),
+    human: L("With human", "人工参与"),
+    no_pass: L("No pass seen", "未见成功"),
+    pending: L("Pending", "待定"),
+  };
+  const stateText = (v) => grades[v.state];
+  const targets = Object.keys(data.agents),
+    source = data.rows;
+  const courses = Array.from(new Set(source.map((r) => r.course)));
+  const where = new Map(source.map((r) => [r.agent + "/" + r.course, r]));
+  const courseLists = { shared: [], complete: [], consecutive_ids: [] };
+  for (const name of courses) {
+    const group = targets.map((a) => where.get(a + "/" + name));
+    if (group.some((r) => !r)) continue;
+    courseLists.shared.push(name);
+    if (!group.every((r) => r.records.length === 3)) continue;
+    courseLists.complete.push(name);
+    if (group.every((r) => r.records.every((v, i) => v.index === i)))
+      courseLists.consecutive_ids.push(name);
+  }
+  const obstacleNames = {
+    bridge: L("Bridge", "窄桥"),
+    bumps: L("Bumps", "颠簸路"),
+    gap: L("Gap", "缺口"),
+    gap_drop: L("Drop", "落差"),
+    ramp: L("Ramp", "斜坡"),
+    rope: L("Rope", "绳索"),
+    seesaw: L("Seesaw", "跷跷板"),
+    steps: L("Steps", "台阶"),
+    u_turn: L("U-turn", "掉头"),
+    wall: L("Wall", "高墙"),
+  };
+  const obstacle = (course) => course.slice(0, -3),
+    level = (course) => course.slice(-2);
+  function label(course) {
+    return obstacleNames[obstacle(course)] + " " + level(course);
+  }
+  function compactLabel(course) {
+    return (
+      L("Col. ", "第 ") + (marksByCourse().indexOf(course) + 1) + L(" · ", " 列 · ") + label(course)
+    );
+  }
+  function heading(k) {
+    return [
+      null,
+      L("At least one", "至少一次"),
+      L("At least two", "至少两次"),
+      L("All three", "三次全过"),
+    ][k];
+  }
+  function save(name, contents) {
+    const url = URL.createObjectURL(
+      new Blob(["\uFEFF", contents], {
+        type: name.endsWith(".md") ? "text/markdown;charset=utf-8" : "text/csv;charset=utf-8",
+      }),
+    );
+    const link = node("a");
+    link.href = url;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+  function toggleRule(id, fn) {
+    for (const b of $(id).querySelectorAll("button")) {
+      b.onclick = () => {
+        for (const x of b.parentElement.children) flag(x, x === b);
+        fn(Number(b.dataset.k));
+      };
+    }
+  }
+  function seals(g, extraClass = "") {
+    const set = node("span", "", "seals " + extraClass);
+    const codes = g.records.map((r) => r.mark);
+    while (codes.length < 3) codes.push("M");
+    tell(set, codes.map((c) => word[c]).join(", "));
+    set.setAttribute("role", "img");
+    for (const code of codes) set.append(node("i", marks[code], "mark " + code));
+    return set;
+  }
+  function explain(v) {
+    const a = v.wins,
+      b = v.losses,
+      u = v.unknown,
+      m = v.missing;
+    return L(
+      a +
+        " passed · " +
+        b +
+        " failed" +
+        (u ? " · " + u + " unknown" : "") +
+        (m ? " · " + m + " unfilled" : ""),
+      a + " 成功 · " + b + " 失败" + (u ? " · " + u + " 未知" : "") + (m ? " · " + m + " 空位" : ""),
+    );
+  }
+  function evidence(v) {
+    const body = box("evidence");
+    const name = node("strong", data.agents[v.agent] + " · " + label(v.course));
+    const top = box("evidence-title");
+    top.append(name, node("span", stateText(v), "state " + v.state));
+    body.append(top, node("p", explain(v) + " · " + v.task));
+    const chips = box("chips");
+    for (const rec of v.records) {
+      const href =
+        "https://huggingface.co/datasets/DeCoDELab/RoboBuilder/blob/" +
+        data.revision +
+        "/real/benchmark/" +
+        level(v.course) +
+        "/" +
+        obstacle(v.course) +
+        "/" +
+        v.agent +
+        "/try_" +
+        rec.index +
+        ".mp4";
+      const a = node("a", "#" + rec.index + " " + word[rec.mark] + " ↗", rec.mark);
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noreferrer noopener";
+      tell(a, name.textContent + " " + a.textContent + L(" source video", " 原始文件"));
+      chips.append(a);
+    }
+    body.append(
+      chips,
+      node(
+        "p",
+        L(
+          "File IDs, not a timeline. Opens the original on Hugging Face.",
+          "数字是文件编号，不确定拍摄先后。链接指向 Hugging Face。",
+        ),
+        "caption",
+      ),
+    );
+    return body;
+  }
+  let k = 1,
+    version = "complete",
+    peekName = "",
+    lastPeek;
+  const marksByCourse = () => courseLists[version];
+  function get(a, c) {
+    return Tries.rate(where.get(a + "/" + c), k);
+  }
+  function showFocus(card) {
+    if (card.getBoundingClientRect().bottom > innerHeight - 20 || card.getBoundingClientRect().top < 0)
+      card.scrollIntoView({ block: "nearest" });
+  }
+  function showPeek(name = "", button = null) {
+    peekName = name;
+    const panel = $("peek");
+    if (button) lastPeek = button;
+    for (const tile of $("duel").querySelectorAll(".tile")) flag(tile, tile.dataset.course === name);
+    panel.hidden = !name;
+    if (!name) {
+      panel.replaceChildren();
+      return;
+    }
+    const close = btn(
+      L("Close ×", "收起 ×"),
+      () => {
+        showPeek();
+        if (lastPeek && lastPeek.isConnected) lastPeek.focus();
+      },
+      "plain",
+    );
+    const contain = box("pair-detail");
+    for (const a of targets.slice(0, 2)) contain.append(evidence(get(a, name)));
+    panel.replaceChildren(close, contain);
+    if (button) showFocus(panel);
+  }
+  function pair() {
+    const names = marksByCourse();
+    const n = names.length;
+    const baseline = names.filter((c) => get(targets[0], c).wins > 0).length;
+    const hero = $("headline");
+    hero.replaceChildren(
+      document.createTextNode(
+        L("Both cleared " + baseline + " of " + n + ". ", "同样过了 " + baseline + " 关，"),
+      ),
+      node("em", L("Is once enough?", "一次就够吗？")),
+    );
+    document.querySelector(".intro p").textContent = L(
+      "Two coding agents designed robots for the same courses. Change how many crossings you require in three records.",
+      "两种编程智能体为相同关卡设计机器人。改一改三条记录里需要成功几次，看看哪几关会变。",
+    );
+    write(
+      "scope",
+      version === "complete"
+        ? L(
+            "11 courses with three records for each of four agents.",
+            "11 个共同关卡，四种方案每关均有三条真机记录。",
+          )
+        : version === "shared"
+          ? L(
+              "13 shared courses. Missing results stay open if they could change the decision.",
+              "13 个共同关卡。缺记录会影响结论时，标为待核。",
+            )
+          : L(
+              "9 courses with IDs 0, 1 and 2 for all four agents.",
+              "9 个共同关卡，四种方案均有编号 0、1、2 的三条记录。",
+            ),
+    );
+    const board = $("duel");
+    board.replaceChildren();
+    board.className = "n" + n;
+    const summary = [],
+      edges = new Set();
+    for (const [index, a] of targets.entries()) {
+      const cases = names.map((c) => get(a, c));
+      const wins = cases.filter((v) => v.state === "met").length;
+      const open = cases.filter((v) => v.state === "open").length;
+      const item = box("agent-row");
+      const who = box("who");
+      const score = box("score");
+      score.append(node("b", wins), node("span", " / " + n));
+      who.append(
+        node("div", data.agents[a], "agent-name"),
+        score,
+        node("small", open ? L(open + " unresolved", open + " 待核") : L("meet the rule", "达标关卡")),
+      );
+      item.append(who);
+      if (index < 2) {
+        const tiles = box("mini");
+        for (const [j, v] of cases.entries()) {
+          const b = btn("", () => showPeek(peekName === v.course ? "" : v.course, b), "tile " + v.state);
+          b.dataset.course = v.course;
+          const lab =
+            data.agents[a] + " · " + label(v.course) + " · " + stateText(v) + " · " + explain(v);
+          b.setAttribute("aria-controls", "peek");
+          tell(b, lab);
+          b.title = lab;
+          const marker = node("span", stateText(v), "sr");
+          const number = node("span", String(j + 1), "number");
+          b.append(seals(v), marker, number);
+          tiles.append(b);
+          if (v.wins > 0 && v.losses > 0 && v.wins + v.missing < 3) edges.add(v.course);
+          if (v.wins > 0 && v.state !== "met") {
+            b.classList.add("change");
+            b.title = lab + L(" · Cleared at least once", " · 曾成功过");
+            tell(b, b.title);
+          }
+        }
+        item.append(tiles);
+        board.append(item);
+      }
+      summary.push([data.agents[a], wins, open, n - wins - open, n]);
+    }
+    const lead = node("div", "", "clue");
+    lead.append(
+      node("b", L("Look closer", "重点看")),
+      document.createTextNode(
+        version === "consecutive_ids"
+          ? k === 1
+            ? L("Steps changes under a stricter rule.", "条件收紧后，台阶这一关会变。")
+            : L("One Astra pass drops out.", "Astra 有一关不再达标。")
+          : version === "complete"
+            ? k === 1
+              ? L("Switch to all three. Two courses change.", "切到「3 次全过」，看两关如何改变。")
+              : L(
+                  "Astra loses two passes. The records are unchanged.",
+                  "Astra 有两关不再达标，原始记录没变。",
+                )
+            : L("Inspect a miss or a missing record.", "对照已有失败和缺记录。"),
+      ),
+    );
+    const chips = box("questions");
+    for (const name of version === "shared"
+      ? ["bumps_L1", "gap_L2", "gap_drop_L2"]
+      : Array.from(edges)) {
+      chips.append(btn(compactLabel(name) + " ↗", (ev) => showPeek(name, ev.currentTarget), "small"));
+    }
+    const result = summary
+      .slice(0, 2)
+      .map((row) => row[0] + " " + row[1] + "/" + n)
+      .join(" · ");
+    $("callout").replaceChildren(node("span", heading(k) + " " + result, "sr"), lead, chips);
+    let table = node("table"),
+      head = table.createTHead().insertRow();
+    for (const col of [
+      L("Agent", "方案"),
+      grades.met,
+      grades.open,
+      L("Below", "未过"),
+      L("Total", "合计"),
+    ])
+      head.append(node("th", col));
+    for (const row of summary) {
+      const tr = table.insertRow();
+      row.forEach((val, j) => tr.append(node(j ? "td" : "th", val)));
+    }
+    $("four").replaceChildren(table);
+    showPeek(peekName && names.includes(peekName) ? peekName : "");
+  }
+  toggleRule("threshold", (val) => {
+    k = val;
+    pair();
+  });
+  $("sample").onchange = () => {
+    version = $("sample").value;
+    peekName = "";
+    pair();
+  };
+  pair();
+
+  const allLabel = L("All", "全部");
+  function counts(container, view, selection) {
+    const stateKeys = Object.keys(view.totals);
+    if (!stateKeys.includes(selection.state)) selection.state = "all";
+    const stats = $(container);
+    stats.replaceChildren();
+    for (const state of stateKeys) {
+      const num = view.totals[state];
+      const tile = btn(
+        "",
+        () => {
+          selection.state = state === selection.state ? "all" : state;
+          selection.page = 0;
+          refresh();
+          $(container)
+            .querySelector('[data-option="' + state + '"]')
+            .focus({ preventScroll: true });
+        },
+        "count " + state,
+      );
+      flag(tile, state === selection.state);
+      tile.dataset.option = state;
+      tile.append(node("span", grades[state]), node("b", num));
+      if (view.mode === "repeat") {
+        const detail = {
+          met: L("Enough wins", "成功数足够"),
+          ruled_out: L("Too many misses", "失败数已超限"),
+          open: L("Could change", "缺记录可能改变结果"),
+        };
+        tile.append(node("small", detail[state]));
+      }
+      stats.append(tile);
+    }
+    function refresh() {
+      for (const el of stats.children) flag(el, el.dataset.option === selection.state);
+      selection.draw();
+    }
+  }
+  const limit = 10;
+  function description(v) {
+    if (v.state === "open") {
+      return L(
+        "Need " + v.needed + " more confirmed " + (v.needed === 1 ? "pass" : "passes"),
+        "还需确认 " + v.needed + " 次成功",
+      );
+    }
+    return v.state === "met"
+      ? L("Enough recorded passes", "通过记录已足够")
+      : L("Inspect recorded misses", "回查失败记录");
+  }
+  function path(v) {
+    const seq = box("sequence");
+    for (const r of v.records) {
+      const item = node("span", r.index + " " + routeName[r.route], "step");
+      item.append(node("i", marks[r.mark], "mark " + r.mark));
+      item.title =
+        L("Step " + r.index + ": ", "第 " + r.index + " 步 ") +
+        routeName[r.route] +
+        " " +
+        { P: L("pass", "成功"), F: L("failed", "失败"), U: L("pending", "待定") }[r.mark];
+      tell(item, item.title);
+      seq.append(item);
+    }
+    return seq;
+  }
+  function renderList(container, selection, view, published = false) {
+    const root = $(container),
+      repeat = view.mode === "repeat";
+    const rows =
+      selection.state === "all" ? view.rows : view.rows.filter((v) => v.state === selection.state);
+    const begin = selection.page * limit,
+      end = Math.min(rows.length, begin + limit);
+    selection.rows = rows;
+    const head = box("line list-head");
+    const status = node(
+      "p",
+      (selection.state === "all" ? allLabel : grades[selection.state]) +
+        " · " +
+        (rows.length ? begin + 1 + "–" + end + " / " + rows.length : "0"),
+      "caption",
+    );
+    status.setAttribute("role", "status");
+    head.append(status);
+    const jumpAll = btn(
+      allLabel + " (" + view.rows.length + ")",
+      () => {
+        selection.state = "all";
+        selection.page = 0;
+        selection.refresh();
+        $(container).querySelector(".list-head button").focus({ preventScroll: true });
+      },
+      "plain",
+    );
+    flag(jumpAll, selection.state === "all");
+    head.append(jumpAll);
+    const list = node("ul", "", "case-rows");
+    for (const v of rows.slice(begin, end)) {
+      const item = node("li", "", "case-row");
+      const name = published ? label(v.course) : v.id;
+      const details = box("code-cell");
+      details.append(node("b", name));
+      if (published) details.append(node("small", data.agents[v.agent]));
+      else if (repeat) details.append(node("small", explain(v)));
+      const desc = box("record-cell");
+      if (repeat) {
+        desc.append(seals(v, "inline"));
+        if (!published) desc.append(node("small", v.trace));
+      } else desc.append(path(v));
+      const judgement = box("judge");
+      judgement.append(node("b", stateText(v), "state " + v.state));
+      if (repeat) judgement.append(node("small", description(v)));
+      if (published) {
+        const row = node("details", "", "case-detail");
+        const toggle = node("summary");
+        toggle.append(details, desc, judgement, node("span", "+", "plus"));
+        toggle.title = L("Show or hide source", "展开或关闭证据");
+        row.append(toggle, evidence(v));
+        item.append(row);
+      } else item.append(details, judgement, desc);
+      list.append(item);
+    }
+    const nav = box("line pager");
+    function pageTo(offset) {
+      selection.page += offset;
+      selection.draw();
+      const el = $(container).querySelector(".list-head");
+      el.tabIndex = -1;
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ block: "nearest" });
+    }
+    if (begin > 0) nav.append(btn(L("← Previous", "← 上一页"), () => pageTo(-1), "small"));
+    if (end < rows.length) nav.append(btn(L("Next →", "下一页 →"), () => pageTo(1), "small"));
+    root.replaceChildren(head);
+    if (!rows.length)
+      root.append(
+        node(
+          "p",
+          L(
+            "No cases here. Select another count or show all.",
+            "这里没有记录。可切换数量卡片或查看全部。",
+          ),
+          "empty",
+        ),
+      );
+    else root.append(list);
+    if (nav.childElementCount) root.append(nav);
+    if (published) $("public-save").disabled = !rows.length;
+  }
+  const review = { k: 3, page: 0, state: "open" };
+  const pubdata = () => {
+    const crossed = $("passed").checked;
+    const groups = source.filter((g) => !crossed || g.records.some((v) => v.mark === "P"));
+    const v = Tries.evaluate(groups, "repeat", review.k);
+    review.view = v;
+    const t = v.totals;
+    review.draw = () => {
+      let hint = "";
+      if (review.state === "open") {
+        if (t.open) {
+          const unfilled = v.rows.filter((r) => r.state === "open").reduce((s, r) => s + r.missing, 0);
+          hint = L(
+            t.open +
+              " designs · " +
+              unfilled +
+              " empty slots. Check for original records before planning more tests.",
+            t.open + " 个设计共 " + unfilled + " 个空位。先找现有记录，确认后再安排复测。",
+          );
+        } else
+          hint = L("All included cases are resolved under this rule.", "这组样本按当前条件都能判断。");
+      } else if (review.state === "ruled_out")
+        hint = L(
+          "Even if every remaining slot were a success, these cases would fall short. Review the failures first.",
+          "即便把所有空位都补成成功，这组记录也无法达标。先查失败原因。",
+        );
+      else if (review.state === "met")
+        hint = L(
+          "The records are sufficient for this rule. A pass does not predict another success.",
+          "按当前条件已有足够记录。达标不保证下次也成功。",
+        );
+      else
+        hint = L(
+          "Review any case by expanding its row. Export follows this filter across all pages.",
+          "展开查看原记录。清单按当前筛选导出，含所有页。",
+        );
+      write("what", hint);
+      renderList("case-list", review, v, true);
+      $("public-save").textContent = L(
+        "Export " + review.rows.length + " as CSV ↓",
+        "导出 " + review.rows.length + " 项 ↓",
+      );
+    };
+    review.refresh = () => {
+      counts("main-stats", v, review);
+      review.draw();
+    };
+    if (!t[review.state]) review.state = "all";
+    review.refresh();
+  };
+  toggleRule("audit-rule", (val) => {
+    review.k = val;
+    review.page = 0;
+    review.state = "open";
+    pubdata();
+  });
+  $("passed").onchange = () => {
+    review.page = 0;
+    review.state = "open";
+    pubdata();
+  };
+  $("raw-study").onclick = () => save("crossings.csv", data.exact);
+  $("public-save").onclick = () =>
+    save(
+      "three-tries-" + review.k + "-of-3-" + review.state + ".csv",
+      Tries.report(review.view, review.rows),
+    );
+  pubdata();
+
+  const issues = {
+    size: L("Use a UTF-8 file no larger than 1 MB.", "请使用不超过 1 MB 的 UTF-8 文件。"),
+    file: L(
+      "Cannot read this UTF-8 file. Try pasting the table.",
+      "无法读取 UTF-8 文件。可直接粘贴表格。",
+    ),
+    rows: L(
+      "Use at most 12,000 data rows. Remove extra blank lines.",
+      "最多 12,000 行数据。请清除多余空行。",
+    ),
+    line: L("Check long rows or control characters.", "请检查过长的行或控制字符。"),
+    quote: L(
+      "Use matched double quotes. Multiline fields are unsupported.",
+      "请使用配对的双引号。不支持跨行字段。",
+    ),
+    header: L(
+      "Use only the headers in this mode’s example. Choose the other mode for a different table.",
+      "请只保留当前示例所列的表头。另一类数据请切换模式。",
+    ),
+    columns: L("The number of columns differs from the header.", "列数与表头不一致。"),
+    id: L(
+      "Use a short anonymous code of 1–40 letters or digits. A dash or underscore may appear after the first character.",
+      "请用 1 至 40 位匿名英数字编号。非首位可含横线或下划线。",
+    ),
+    case: L(
+      "Two IDs differ only in case. Resolve the ambiguity first.",
+      "两个编号只有大小写不同。请先确认是否是同一个编号。",
+    ),
+    number: L("Use 1–6 digits for a record number.", "记录号请用 1 至 6 位数字。"),
+    step: L("Steps must be numbered 1–24.", "步骤号须在 1 至 24 之间。"),
+    result: L(
+      "Result must be pass, fail or unknown. Use unknown instead of a blank.",
+      "结果填成功、失败或未知。未知请明确填写，不能留空。",
+    ),
+    route: L("Use primary, backup or human.", "执行方填主方案、备用或人工。"),
+    duplicate: L(
+      "Repeated number for the same ID. Remove duplicates or correct the number.",
+      "同一编号下的记录号或步骤重复。请去重或纠正。",
+    ),
+    many: L(
+      "This rule takes at most three records per case. Do not split one case to force a pass.",
+      "一个样本最多三条记录。请勿拆分同一样本来制造通过。",
+    ),
+    empty: L(
+      "No records to check. Try the example or paste data with headers.",
+      "没有可核对的记录。请试用示例或粘贴含表头的表格。",
+    ),
+    gap: L(
+      "Start at step 1 with no gaps. An unrecorded step can change who gets credit.",
+      "步骤须从 1 开始且连续。缺失步骤会影响完成归属。",
+    ),
+    entry: L("This workflow tracks jobs that start with primary.", "该模式要求工单第一步由主方案执行。"),
+    end: L(
+      "Only a failure may be followed by another step. Check the job ID and the earlier outcome.",
+      "只有失败之后才能继续。请检查工单编号及上一步的结果。",
+    ),
+    count: L(
+      "The planned total must be a whole number from 1 to 1,000,000 and at least as large as the number of distinct IDs.",
+      "计划总数须为 1 到 1,000,000 的整数，且不小于表内不同编号的个数。",
+    ),
+    internal: L(
+      "The check did not finish. No result has been accepted.",
+      "核对未完成，未采用任何结果。",
+    ),
+  };
+  const own = { mode: "repeat", k: 3, page: 0, state: "all", view: null, source: "" };
+  const drafts = { repeat: { text: "", kind: "", plan: "" }, flow: { text: "", kind: "", plan: "" } };
+  let revision = 0;
+  const raw = $("raw");
+  function discard() {
+    ++revision;
+    own.view = null;
+    own.rows = [];
+    own.state = "all";
+    own.page = 0;
+    own.draw = null;
+    own.refresh = null;
+    $("check").disabled = false;
+    $("error").hidden = true;
+    $("own").hidden = true;
+    for (const id of ["error", "own-heading", "own-stats", "own-text", "own-table", "coverage"])
+      $(id).replaceChildren();
+  }
+  function kind(s) {
+    own.source = s;
+    write(
+      "kind",
+      s === "demo"
+        ? L("Fictional example", "虚构示例")
+        : s === "public"
+          ? L("RoboBuilder · 188 records", "RoboBuilder · 188 条记录")
+          : s === "custom"
+            ? L("Local input", "本地输入")
+            : "",
+    );
+  }
+  function fail(err) {
+    discard();
+    const lead = err.line
+      ? L(
+          "Line " + err.line + (err.other ? " and " + err.other : "") + " · ",
+          "第 " + err.line + (err.other ? "、" + err.other : "") + " 行 · ",
+        )
+      : "";
+    write("error", lead + (issues[err.code] || issues.internal));
+    $("error").hidden = false;
+  }
+  function explainMode() {
+    const repeat = own.mode === "repeat";
+    for (const b of $("mode").children) flag(b, b.dataset.mode === own.mode);
+    $("own-choice").hidden = !repeat;
+    $("own-stats").classList.toggle("flow", !repeat);
+    write(
+      "usage",
+      repeat
+        ? L(
+            "Same design and conditions, up to three records per case. Paste columns from a spreadsheet, including the header.",
+            "同一编号代表同条件下的同一设计，最多三条记录。可以从表格里连表头一起复制。",
+          )
+        : L(
+            "One job, several attempts in order. Separate first passes, retries, switches and human help. The example is fictional.",
+            "同一工单按顺序记录多次尝试。分开首过、原方案重试、切换备用和人工参与。示例是虚构的。",
+          ),
+    );
+    const spec = repeat
+      ? [
+          L(
+            "case_id · record · result  (columns may be reordered).",
+            "样本编号、记录号、结果。英文表头为 case_id、record、result。可以换列序。",
+          ),
+          L(
+            "The ID groups one design under the same conditions. Record numbers are unique 0–999999 within each case. Their order is ignored. Do not combine designs or repeated files. A missing slot may be untested. Only IDs present in the file count.",
+            "一个样本编号只对应同条件下同一设计。记录号在组内唯一，范围 0 至 999999。编号不代表先后。不要混合不同设计或重复文件。空位可能未试过，完全缺席的样本不会计入。",
+          ),
+          L(
+            "P and F in the report mean pass and fail. U means a row exists but the outcome is unknown. An empty slot has no row. Neither counts as a known failure.",
+            "报告中 P 是成功，F 是失败，U 是有记录但结果未知。空位表示缺行。未知和空位都不计为已知失败。",
+          ),
+        ]
+      : [
+          L(
+            "job_id · step · route · result. One job per ID. Start each job at step 1 with primary and use consecutive steps, up to 24. Only a failure can be followed by another step.",
+            "工单编号、步骤、执行方、结果。英文表头为 job_id、step、route、result。每单必须从 1 和主方案开始，步骤连续，最多 24 步。只有失败后才能再尝试。",
+          ),
+          L(
+            "Routes are primary, backup and human. For a completed job, any human step takes precedence, then any backup step, then a primary retry. A final fail means no pass was recorded. Unknown stays pending.",
+            "执行方填主方案、备用或人工，对应 primary、backup、human。已完成的工单按全程是否有人工、是否用过备用、是否重试主方案的顺序归类。末行失败表示未见成功，未知保持待定。",
+          ),
+          L(
+            "Only listed jobs count. The path cannot tell whether a different route would have worked. Check identical jobs and missing steps before comparing systems.",
+            "仅统计出现的工单，无法推断换一条路径能否完成。比较系统前先核对工单分配和缺失步骤。",
+          ),
+        ];
+    spec.push(
+      L(
+        "Use pass, fail, unknown or 1, 0, ?. Comma, semicolon or tab. No blank results or multiline fields. IDs accept 1–40 ASCII letters and digits, also _ and - after the first character. Use a letter prefix to keep leading zeros in a spreadsheet.",
+        "结果填成功、失败、未知，或 pass、fail、unknown，也可用 1、0、?。分隔符支持逗号、分号或制表符。不接受空结果和跨行字段。匿名编号用 1 至 40 位英文字母或数字，非首位可含 _ 和 -。用字母前缀保留前导零。",
+      ),
+    );
+    spec.push(
+      L(
+        "No account, storage API, analytics or remote processing. Each mode keeps its current text in this tab until cleared. Clear both before sharing a device. Saved reports include the IDs you supplied. Check browser history, extensions and clipboard settings separately.",
+        "无账号、存储接口、埋点和远程处理。两种模式会在本页分别留住当前输入，点清空会清除两份。导出报告含你填写的编号。共享设备前还要留意浏览器历史、扩展与剪贴板。",
+      ),
+    );
+    $("help").replaceChildren(...spec.map((s) => node("p", s)));
+    raw.placeholder = data.demos[own.mode].split("\n").slice(0, 4).join("\n");
+  }
+  function audit() {
+    discard();
+    let view;
+    try {
+      view = Tries.evaluate(Tries.read(raw.value, own.mode), own.mode, own.k);
+    } catch (e) {
+      fail(e);
+      return;
+    }
+    const entered = $("plan").value.trim();
+    if (entered && !/^[1-9][0-9]{0,6}$/.test(entered)) {
+      fail({ code: "count" });
+      return;
+    }
+    const count = entered ? Number(entered) : null;
+    if (count !== null && (count > 1000000 || count < view.rows.length)) {
+      fail({ code: "count" });
+      return;
+    }
+    own.planned = count;
+    own.view = view;
+    const repeat = own.mode === "repeat",
+      n = view.rows.length,
+      t = view.totals;
+    const wins = repeat ? t.met : t.first + t.retry + t.backup + t.human;
+    const missing = count === null ? 0 : count - n;
+    const unit = repeat ? L("meet the rule", "已达标") : L("completed", "已完成");
+    $("coverage").classList.toggle("warning", missing > 0);
+    write(
+      "coverage",
+      count === null
+        ? L(
+            "Only listed IDs count. Enter the planned total to flag unrepresented work.",
+            "只统计表内编号。填入计划总数可检查整组缺席。",
+          )
+        : L(
+            n +
+              " distinct IDs for " +
+              count +
+              " planned · short by " +
+              missing +
+              ". If every ID belongs to the plan, " +
+              wins +
+              "/" +
+              count +
+              " " +
+              unit +
+              ". A headcount does not verify membership.",
+            "计划 " +
+              count +
+              " 个，表内 " +
+              n +
+              " 个不同编号，数量相差 " +
+              missing +
+              "。如果表内编号都在计划内，" +
+              unit +
+              " " +
+              wins +
+              "/" +
+              count +
+              "。还需对照名单。",
+          ),
+    );
+    const prefix =
+      own.source === "demo"
+        ? L("Example · ", "虚构示例 · ")
+        : own.source === "public"
+          ? "RoboBuilder · "
+          : "";
+    write(
+      "own-heading",
+      prefix +
+        (repeat
+          ? L(n + " cases · " + view.records + " records", n + " 个样本 · " + view.records + " 条记录")
+          : L(n + " jobs · " + view.records + " steps", n + " 个工单 · " + view.records + " 步")),
+    );
+    if (repeat) {
+      write(
+        "own-text",
+        L(
+          heading(own.k) +
+            " in three. Across all cases: " +
+            view.unknown +
+            " unknown results, " +
+            view.missing +
+            " empty slots. Click a count to filter. Reports include every case.",
+          "每组三条，" +
+            heading(own.k) +
+            "。所有样本共 " +
+            view.unknown +
+            " 条结果未知，" +
+            view.missing +
+            " 个空位。点击数量筛选。报告导出所有样本。",
+        ),
+      );
+    } else {
+      const auto = t.first + t.retry + t.backup,
+        done = auto + t.human;
+      write(
+        "own-text",
+        L(
+          "Completed " +
+            done +
+            "/" +
+            n +
+            " · no human step recorded on " +
+            auto +
+            " completions. Across all jobs, " +
+            view.backup +
+            " used backup and " +
+            view.human +
+            " involved a human. These two counts can overlap. Reports include every job.",
+          "完成 " +
+            done +
+            "/" +
+            n +
+            " 单，其中 " +
+            auto +
+            " 单没有人工步骤。全部工单中用过备用的有 " +
+            view.backup +
+            " 单，有人工步骤的有 " +
+            view.human +
+            " 单。两者可重叠。报告导出所有工单。",
+        ),
+      );
+    }
+    own.draw = () => renderList("own-table", own, view);
+    own.refresh = () => {
+      counts("own-stats", view, own);
+      own.draw();
+    };
+    own.refresh();
+    $("own").hidden = false;
+  }
+  function useDemo() {
+    raw.value = data.demos[own.mode];
+    $("plan").value = "";
+    kind("demo");
+    audit();
+  }
+  for (const b of $("mode").children)
+    b.onclick = () => {
+      if (own.mode === b.dataset.mode) return;
+      drafts[own.mode] = { text: raw.value, kind: own.source, plan: $("plan").value };
+      discard();
+      own.mode = b.dataset.mode;
+      $("plan").value = drafts[own.mode].plan || "";
+      raw.value = drafts[own.mode].text;
+      kind(drafts[own.mode].kind);
+      explainMode();
+    };
+  $("demo").onclick = () => {
+    if (
+      raw.value.trim() &&
+      own.source === "custom" &&
+      !window.confirm(
+        L("Replace this mode’s current table with the example?", "用示例替换当前模式的输入？"),
+      )
+    )
+      return;
+    useDemo();
+  };
+  $("source-to-mine").onclick = () => {
+    const draft = own.mode === "repeat" ? { kind: own.source, text: raw.value } : drafts.repeat;
+    if (
+      draft.text.trim() &&
+      draft.kind === "custom" &&
+      !window.confirm(
+        L(
+          "Replace the repeat table with 188 public records?",
+          "用 188 条公开记录替换当前重复试验表格？",
+        ),
+      )
+    )
+      return;
+    if (own.mode !== "repeat") $("mode").querySelector("[data-mode=repeat]").click();
+    discard();
+    const rows = source.flatMap((g) =>
+      g.records.map((r) =>
+        [g.id.replaceAll(".", "_"), r.index, r.mark === "P" ? "pass" : "fail"].join(","),
+      ),
+    );
+    raw.value = "case_id,record,result\n" + rows.join("\n") + "\n";
+    $("plan").value = "";
+    kind("public");
+    $("own-rule")
+      .querySelector('[data-k="' + review.k + '"]')
+      .click();
+    audit();
+    $("mine").scrollIntoView();
+    $("own-heading").tabIndex = -1;
+    $("own-heading").focus({ preventScroll: true });
+  };
+  $("template").onclick = () => save("three-tries-" + own.mode + ".csv", data.demos[own.mode]);
+  $("save-note").onclick = () => {
+    const view = own.view;
+    if (!view) return;
+    const count = view.rows.length;
+    const summary = [
+      "# Three Tries · " + $("own-heading").textContent,
+      "",
+      own.source === "custom"
+        ? L("Local table · only listed records were evaluated.", "本地表格，仅核对已列出的记录。")
+        : L("Example or source data, with a local rule.", "演示或公开数据，按本地要求核对。"),
+      "",
+      $("coverage").textContent,
+      "",
+    ];
+    if (view.mode === "repeat")
+      summary.push(
+        L("Require " + view.k + " wins in three records.", "每组三条，成功次数至少为 " + view.k + "。"),
+        "",
+      );
+    for (const [s, n] of Object.entries(view.totals))
+      summary.push("- " + grades[s] + "　" + n + " / " + count);
+    summary.push(
+      "",
+      view.mode === "repeat"
+        ? L(
+            view.missing +
+              " slots are unfilled and " +
+              view.unknown +
+              " outcomes are unknown. Gaps are unresolved only when they could change the outcome.",
+            "空位 " +
+              view.missing +
+              " 个，未知结果 " +
+              view.unknown +
+              " 条。仅在结论可能改变时标为待核。",
+          )
+        : L(
+            view.backup +
+              " jobs involved backup and " +
+              view.human +
+              " involved a human. A completion with human involvement is counted as human-assisted, even when a machine performed the last step.",
+            "用过备用 " +
+              view.backup +
+              " 单，含人工步骤 " +
+              view.human +
+              " 单。有人工步骤的已完成订单计入人工参与，即使最后一步由机器完成。",
+          ),
+    );
+    summary.push(
+      "",
+      L(
+        "Counts cover the full table. They do not predict another run.",
+        "按完整输入表计数，不推算下次表现。",
+      ),
+    );
+    save("three-tries-" + view.mode + "-counts.md", summary.join("\n") + "\n");
+  };
+  $("save-my").onclick = () => {
+    if (own.view) save("three-tries-" + own.mode + "-report.csv", Tries.report(own.view));
+  };
+  $("plan").addEventListener("input", discard);
+  raw.addEventListener("input", () => {
+    discard();
+    kind(raw.value ? "custom" : "");
+  });
+  $("check").onclick = () => {
+    audit();
+    if (own.view) showFocus($("own-stats"));
+    else showFocus($("error"));
+  };
+  $("clear").onclick = () => {
+    discard();
+    raw.value = "";
+    $("plan").value = "";
+    $("upload").value = "";
+    kind("");
+    for (const m of ["flow", "repeat"]) drafts[m] = { text: "", kind: "", plan: "" };
+    raw.focus();
+  };
+  toggleRule("own-rule", (val) => {
+    own.k = val;
+    if (own.view) audit();
+  });
+  async function file(files) {
+    discard();
+    if (files.length !== 1) {
+      fail({ code: "file" });
+      return;
+    }
+    const f = files[0],
+      rev = revision;
+    if (f.size > Tries.MAX_BYTES) {
+      fail({ code: "size" });
+      return;
+    }
+    $("check").disabled = true;
+    try {
+      const buffer = await f.arrayBuffer();
+      if (rev !== revision) return;
+      const text = new TextDecoder("utf-8", { fatal: true }).decode(buffer);
+      if (!text.trim()) {
+        fail({ code: "empty" });
+        return;
+      }
+      raw.value = text;
+      kind("custom");
+      audit();
+    } catch (e) {
+      if (rev === revision) fail({ code: "file" });
+    }
+  }
+  $("browse").onclick = () => {
+    $("upload").click();
+  };
+  $("upload").onchange = () => {
+    const files = Array.from($("upload").files);
+    $("upload").value = "";
+    if (files.length) file(files);
+  };
+  $("drop").addEventListener("dragover", (e) => {
+    if (e.dataTransfer.types.includes("Files")) {
+      e.preventDefault();
+      $("drop").classList.add("over");
+    }
+  });
+  $("drop").ondragleave = () => $("drop").classList.remove("over");
+  $("drop").addEventListener("drop", (e) => {
+    if (e.dataTransfer.files.length || e.dataTransfer.types.includes("Files")) {
+      e.preventDefault();
+      $("drop").classList.remove("over");
+      file(Array.from(e.dataTransfer.files));
+    }
+  });
+  window.addEventListener("dragover", (e) => {
+    if (e.dataTransfer.types.includes("Files")) e.preventDefault();
+  });
+  window.addEventListener("drop", (e) => {
+    if (e.dataTransfer.types.includes("Files")) e.preventDefault();
+  });
+  explainMode();
+  if (location.hash === "#flow") {
+    $("mode").querySelector("[data-mode=flow]").click();
+    useDemo();
+    $("mine").scrollIntoView();
+  }
+  if (location.hash === "#three") {
+    $("threshold").querySelector('[data-k="3"]').click();
+    $("compare").scrollIntoView();
+  }
+  if (location.hash.match(/^#(mine|all|method|compare)$/)) $(location.hash.slice(1)).scrollIntoView();
+})();
+</script>
+</body></html>
