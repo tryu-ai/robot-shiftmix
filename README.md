@@ -2,14 +2,15 @@
 
 Open LeRobot evaluation folders, compare checkpoints and replay the wins that disappeared. For real-world trials, change the task mix, retry rule or time limit and see which results change. Everything runs locally.
 
-**[Play the 2.6 s demo](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/)** · [**Add speed and capture time to a clip**](https://tryu-ai.github.io/robot-shiftmix/minute/) · [Open my evaluation](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/#mine) · [Try the task mixer](https://tryu-ai.github.io/robot-shiftmix/#en) · [中文说明](README.zh.md)
+**[Same push. Different finish?](https://tryu-ai.github.io/robot-shiftmix/sideways/)** · [Play the 2.6 s demo](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/) · [Add speed and capture time to a clip](https://tryu-ai.github.io/robot-shiftmix/minute/) · [Open my evaluation](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/#mine) · [Try the task mixer](https://tryu-ai.github.io/robot-shiftmix/#en) · [中文说明](README.zh.md)
 
-[![Replay a lost win. Same start in two scripted simulations. One push lands inside the target.](starts/pairs/replay/cover.png)](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/)
+[![Stop on the last target. The same distance in two directions gives 87 passes and zero.](sideways/cover.png)](https://tryu-ai.github.io/robot-shiftmix/sideways/)
 
 ## Start with the decision
 
 | Question | Open | What we checked |
 |---|---|---|
+| Does a recorded push survive a shift? | [Move the T](https://tryu-ai.github.io/robot-shiftmix/sideways/) · [One more step?](https://tryu-ai.github.io/robot-shiftmix/sideways/#v2=10,-10,10,10,50,95,71,1,0) | At A the count goes from 87 to 98 with one more step. [Test your own path](sideways/README.md) · [Offline kit](https://tryu-ai.github.io/robot-shiftmix/sideways/classroom.zip) |
 | What fits in one minute? | [Label an MP4](https://tryu-ai.github.io/robot-shiftmix/minute/) · [Change the cutoff](https://tryu-ai.github.io/robot-shiftmix/minute/#study) | The same 869 successful trials give 869 within 60 seconds by nominal playback, 207 by capture span and 89 by logged interval. [Reproduce](minute/study/README.md) · [CLI](minute/README.md) |
 | Which clips do I need? | [Replay](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/replay/) · [Collect selected videos](starts/pairs/replay/README.md) | Ten references called `eval_episode_1.mp4` split four passes and six misses across task folders. [Playback check and data](starts/pairs/replay/study/README.md) |
 | Where did the gains come from? | [Compare reports](https://tryu-ai.github.io/robot-shiftmix/starts/pairs/#mine) · [CLI](starts/pairs/README.md) | Two public reports improved from 73 to 82 wins in 100 attempts. On shared keys, 22 trials improved and 13 regressed. [Recount and 400 resets](starts/pairs/study/README.md) |

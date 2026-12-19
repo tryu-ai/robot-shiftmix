@@ -29,3 +29,6 @@ video references in public reports. See starts/pairs/replay/NOTICE.
 Frame Clock uses counts computed from RoboColosseum 25K, the puck
 simulation from Replay and a bundle of Mediabunny 1.66.7 under MPL-2.0.
 See minute/NOTICE and minute/vendor/README.md for sources and licenses.
+
+Sideways adds numerical simulations from the Push-T Controlled Bimodal
+Teleop Dataset by Hao Wang. See sideways/NOTICE for source and MIT terms.

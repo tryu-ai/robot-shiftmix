@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f7f5ee">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>{{title}} · ShiftMix</title>
+<meta name="description" content="{{desc}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tryu-ai.github.io/robot-shiftmix/sideways/{{cover}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="ShiftMix">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,{{icon}}">
+<style>{{css}}</style>
+</head>
+<body>
+<header class="bar wrap">
+ <a class="brand" href="https://tryu-ai.github.io/robot-shiftmix/{{home}}" aria-label="ShiftMix">{{logo}}<b>ShiftMix</b></a>
+ <div class="headlinks">
+  <a href="#method">{{method}}</a>
+  <a id="lang" hreflang="{{otherlang}}" href="{{other}}">{{language}}</a>
+  <button type="button" id="share">{{chain}}<span>{{share}}</span></button>
+ </div>
+</header>
+<main class="wrap">
+<section class="intro">
+ <div><h1>{{title}}</h1><p>{{sub}}</p></div>
+ <div id="take-pick" class="take-pick">
+   <span>{{action}}</span>
+   <div role="group" aria-label="{{action}}">
+   <button type="button" data-tape="0" aria-pressed="true">00</button>
+   <button type="button" data-tape="1" aria-pressed="false">01</button>
+   <button type="button" data-tape="50" aria-pressed="false">50</button>
+   <button type="button" data-tape="65" aria-pressed="false">65</button>
+   <button type="button" data-tape="86" aria-pressed="false">86</button>
+   <label class="pickall"><span id="pick-label">{{more}} {{down}}</span><select aria-label="{{choose}}" id="choose"></select></label>
+   </div>
+ </div>
+</section>
+<div id="loading" role="status">{{loading}}</div>
+<noscript><p>{{nojs}}</p></noscript>
+<div id="desk" aria-busy="true" inert>
+ <div class="shell">
+ <div class="films">
+  <div class="endbar">
+   <div class="endmodes" role="group" aria-labelledby="endprompt">
+    <span id="endprompt">{{after}}</span>
+    <div class="ends">
+     <button type="button" data-end="0" aria-pressed="true">{{atend}}</button>
+     <button type="button" data-end="1" aria-pressed="false">{{morestep}}</button>
+     <button type="button" data-end="2" aria-pressed="false">{{continue}}</button>
+    </div>
+   </div>
+   <button type="button" id="example" title="{{moment}}"><span>{{moment}}</span><span class="short">{{small}}</span><i aria-hidden="true">↗</i></button>
+  </div>
+  <div class="pair">{{panes}}</div>
+  <div class="transport">
+    <button type="button" id="play" class="primary" aria-label="{{play}}">{{playicon}}<span>{{play}}</span></button>
+    <div class="seek">
+     <input type="range" id="seek" min="0" max="150" step="1" value="0" aria-label="{{timeline}}">
+     <div id="ticks"></div>
+    </div>
+    <output id="time" for="seek">0.0 / 15.0 s</output>
+    <button type="button" id="rate" title="{{speed}}" aria-label="{{speed}}">2×</button>
+  </div>
+  <div class="jumps">
+   <div role="group" aria-label="{{seek}}">
+     <button id="begin" type="button">{{start}}</button><button id="touch" type="button">{{contact}}</button><button id="last" type="button">{{end}}</button>
+   </div>
+   <label for="trail"><input type="checkbox" id="trail" checked>{{trace}}</label>
+  </div>
+ </div>
+ <div class="controls">
+  <div class="controltop">
+   <h2>{{move}}</h2>
+   <button type="button" id="reset">{{reseticon}}{{reset}}</button>
+  </div>
+  <div class="controlgrid">
+   <div class="plot">
+    <div class="mapwrap">
+     <canvas id="map" width="620" height="620" tabindex="0" role="group" aria-label="{{grid}}" aria-describedby="move-hint"></canvas>
+    </div>
+    <div class="scale"><span>0</span><i></i><span>100</span></div>
+   </div>
+   <div class="options">
+    <p id="move-hint">{{hint}}</p>
+    <div class="presets" role="group" aria-label="{{locations}}">
+     <button data-pos="10,-10" type="button"><i>↗</i>{{near}}</button>
+     <button data-pos="10,10" type="button"><i>↘</i>{{cross}}</button>
+     <button data-pos="-10,10" type="button"><i>↙</i>{{far}}</button>
+     <button data-pos="0,0" type="button"><i>⊙</i>{{base}}</button>
+    </div>
+    <button class="keep" type="button" id="keep">{{pin}}</button>
+   </div>
+  </div>
+ </div>
+ </div>
+ <p id="announce" class="visually" role="status" aria-live="polite"></p>
+ <div class="footnote"><span id="rule">{{rule}}</span>
+   <button type="button" id="save">{{arrow}}{{photo}}</button>
+ </div>
+ <section id="batch" aria-labelledby="look">
+  <div class="rowlead"><h2 id="look">{{which}}</h2>
+  <div class="cut"><label for="cut">{{threshold}}</label><select id="cut"><option value="3">&gt; 95%</option><option value="2">&gt; 90%</option><option value="1">&gt; 80%</option></select></div>
+  </div>
+  <p id="headline"></p>
+  <div class="legend">{{groups}}</div>
+  <div class="strips" aria-label="{{choose}}" role="group" id="clips"></div>
+  <p id="explain">{{note}}</p>
+  <div class="switchline" hidden>
+   <span id="switch-label">{{switch}}</span>
+   <div id="changed" role="group" aria-labelledby="switch-label"></div>
+  </div>
+  <p id="files" hidden>{{files}}</p>
+  <div class="saves">
+   <button type="button" id="csv">{{arrow}}{{csv}}</button>
+   <button type="button" id="data">{{arrow}}{{data}}</button>
+   {{kit}}
+  </div>
+ </section>
+</div>
+<section id="explainer">
+ <article>
+  <h2>{{why}}</h2>
+  <p>{{answer}}</p>
+  <p>{{extra}}</p>
+ </article>
+ <article>
+  <h2>{{use}}</h2>
+  <p>{{test}}</p>
+  <p>{{limit}}</p>
+ </article>
+</section>
+<details id="method">
+ <summary>{{method}}<span>+</span></summary>
+ <div class="inner">
+  <p>{{study}}</p><p>{{metric}}</p><p>{{stop}}</p>
+  <p>{{about}}</p>
+  <p>{{replicate}}</p>
+ </div>
+</details>
+<footer><span>ShiftMix · tryu-ai</span><a href="https://github.com/tryu-ai/robot-shiftmix/tree/main/sideways">{{repo}} ↗</a><a href="https://huggingface.co/datasets/haohw/pusht-controlled-mixed/tree/b62ef52359f143c33b9745e5dac4a83bb8fbd51f">{{source}} ↗</a></footer>
+</main>
+<dialog id="manual"><form method="dialog"><button type="button" id="dismiss" aria-label="{{close}}">×</button>
+ <label for="url">{{manual}}</label><input type="text" readonly id="url"></form>
+</dialog>
+<div role="status" id="toast" hidden></div>
+<script>
+"use strict";
+const ZH={{bool}},DATA_ROOT="{{root}}",PACK={{embedded}},BOOK={{book}},ICONS={{icons}};
+{{code}}
+</script>
+<!-- {{credit}} -->
+</body>
+</html>

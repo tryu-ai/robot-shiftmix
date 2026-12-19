@@ -81,6 +81,7 @@ function controls(){
  });
 }
 function paint(){
+ $("pushTape").href=en?"sideways/index.html":"sideways/zh/index.html";
  $("clock").href=en?"clock/index.html":"clock/zh/index.html";
  $("clock").hidden=data!==sample;
  $("trialPairs").href=en?"starts/pairs/index.html":"starts/pairs/zh/index.html";
